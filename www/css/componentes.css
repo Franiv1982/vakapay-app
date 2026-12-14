@@ -161,3 +161,7 @@ input[readonly]{opacity:.65;cursor:not-allowed}
 .opciones-tema button.activa{border-color:var(--gold);background:var(--gold-soft)}
 .opciones-tema button.activa::after{content:"✓";color:var(--gold-text);font-weight:900;font-size:var(--fs-lg)}
 .opciones-tema button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* Ventana «¿Ya te vas?»: casilla para cerrar también las demás sesiones */
+.cerrar-todas{display:flex;gap:10px;align-items:center;justify-content:center;margin:0 0 20px;font-size:var(--fs-sm);color:var(--text2);cursor:pointer;text-align:left}
+.cerrar-todas input{width:18px;height:18px;flex-shrink:0;accent-color:var(--gold)}

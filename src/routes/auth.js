@@ -4,17 +4,21 @@ const bcrypt   = require('bcryptjs');
 const { normalizarTelefono } = require('../utils/telefono');
 const db       = require('../db/database');
 const crypto   = require('crypto');
-const { signToken, requireAuth, textoBloqueo, olvidarEstado, firmarBillete, leerBillete } = require('../middleware/auth');
+const { signToken, requireAuth, textoBloqueo, olvidarEstado, firmarBillete, leerBillete, revocarSesion } = require('../middleware/auth');
+const seg = require('../utils/seguridad');
 
 const router = express.Router();
 
 // Emails siempre en minúsculas y sin espacios: "Ana@X.com " y "ana@x.com" son la misma cuenta
 const normEmail = e => String(e || '').trim().toLowerCase();
 const emailValido = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) && e.length <= 254;
-// Mismo mínimo que pide la app al registrarse o cambiar la contraseña
+// Las mismas reglas que pide la app al registrarse o cambiar la contraseña:
+// mínimo 8 caracteres, con mayúscula, minúscula, número y símbolo. El servidor
+// las comprueba también, para que nadie se las salte llamando directamente a la API.
 const MIN_PASSWORD = 8;
-const passwordValida = p => typeof p === 'string' && p.length >= MIN_PASSWORD && p.length <= 200;
-const ERROR_PASSWORD = `La contraseña debe tener al menos ${MIN_PASSWORD} caracteres`;
+const passwordValida = p => typeof p === 'string' && p.length >= MIN_PASSWORD && p.length <= 200
+  && /[a-z]/.test(p) && /[A-Z]/.test(p) && /\d/.test(p) && /[^A-Za-z0-9]/.test(p);
+const ERROR_PASSWORD = `La contraseña debe tener al menos ${MIN_PASSWORD} caracteres, con una mayúscula, una minúscula, un número y un símbolo`;
 const { validarTextoPerfil } = require('../utils/perfil');
 const escHtml = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -33,6 +37,7 @@ router.post('/register', async (req, res, next) => {
     }
     if (!emailValido(email)) return res.status(400).json({ error: 'El email no es válido' });
     if (!passwordValida(password)) return res.status(400).json({ error: ERROR_PASSWORD });
+    if (await seg.vecesFiltrada(password)) return res.status(400).json({ error: seg.ERROR_FILTRADA, campo: 'password' });
     // Teléfono obligatorio, con prefijo y válido para su país
     const telefono = normalizarTelefono(req.body.tel);
     if (!telefono.ok) return res.status(400).json({ error: telefono.error, campo: 'tel' });
@@ -66,10 +71,7 @@ const MAX_FALLOS        = 5;
 const MAX_FALLOS_CUENTA = 30;
 const BLOQUEO_MIN       = 15;
 // IP del cliente. En Vercel la pone la propia plataforma (no se puede falsificar)
-function ipCliente(req) {
-  const xff = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
-  return String(req.headers['x-real-ip'] || xff || req.socket?.remoteAddress || 'desconocida').slice(0, 64);
-}
+const ipCliente = seg.ipCliente;
 const textoEspera = m => `Demasiados intentos fallidos. Vuelve a intentarlo en ${m} minuto${m === 1 ? '' : 's'} o restablece tu contraseña.`;
 
 router.post('/login', async (req, res, next) => {
@@ -80,6 +82,10 @@ router.post('/login', async (req, res, next) => {
     }
     const correo = normEmail(email);
     const ip = ipCliente(req);
+
+    // ¿Esta conexión ha fallado demasiadas veces, con cualquier cuenta?
+    const esperaIp = await seg.esperaIp(ip, 'login');
+    if (esperaIp > 0) return res.status(429).json({ error: seg.textoEsperaIp(esperaIp), minutos: esperaIp });
 
     // ¿Esta conexión está esperando por fallos anteriores con este email?
     const intento = (await db.query(
@@ -111,6 +117,8 @@ router.post('/login', async (req, res, next) => {
           bloqueado_hasta = NULL, actualizado = NOW()
         RETURNING fallos`, [correo, ip]);
       const fallos = r.rows[0].fallos;
+      const bloqueoIp = await seg.falloIp(ip, 'login');
+      if (bloqueoIp) return res.status(429).json({ error: seg.textoEsperaIp(bloqueoIp), minutos: bloqueoIp });
       if (user) {
         const totales = (user.login_fallos || 0) + 1;
         if (totales >= MAX_FALLOS_CUENTA) {
@@ -235,8 +243,19 @@ router.post('/google/registro', async (req, res, next) => {
 });
 
 // ── POST /auth/logout ────────────────────────────────────────────
-router.post('/logout', requireAuth, (req, res) => {
-  res.status(204).end();
+// Cerrar sesión: esta sesión deja de valer en el servidor (no solo en el móvil)
+router.post('/logout', requireAuth, async (req, res, next) => {
+  try { await revocarSesion(req.user); res.status(204).end(); } catch (err) { next(err); }
+});
+
+// Cerrar sesión en todos los dispositivos (móvil perdido, ordenador ajeno…):
+// todas las sesiones anteriores a este momento dejan de valer
+router.post('/logout-todos', requireAuth, async (req, res, next) => {
+  try {
+    await db.query('UPDATE users SET sesiones_desde = NOW() WHERE id = $1', [req.user.id]);
+    olvidarEstado(req.user.id);
+    res.status(204).end();
+  } catch (err) { next(err); }
 });
 
 // ── POST /auth/send-confirmation ────────────────────────────────
@@ -372,13 +391,17 @@ router.post('/forgot-password', async (req, res, next) => {
 // Máximo 5 intentos por código: después hay que pedir uno nuevo.
 // Evita que alguien pruebe los 6 dígitos uno a uno hasta acertar.
 const MAX_INTENTOS_CODIGO = 5;
-async function comprobarCodigo(email, codigo) {
+async function comprobarCodigo(email, codigo, ip) {
+  // Quien prueba códigos de muchas personas desde la misma conexión también espera
+  const espera = await seg.esperaIp(ip, 'codigo');
+  if (espera > 0) return { status: 429, error: seg.textoEsperaIp(espera) };
   const r = await db.query(
     'SELECT id, reset_otp, reset_attempts, (reset_otp_expires > NOW()) AS vigente FROM users WHERE LOWER(TRIM(email)) = $1 ORDER BY id LIMIT 1',
     [normEmail(email)]
   );
   const u = r.rows[0];
   if (!u || !u.reset_otp || !u.vigente) {
+    await seg.falloIp(ip, 'codigo');
     return { status: 400, error: 'El código no es válido o ha expirado. Solicita uno nuevo.' };
   }
   if ((u.reset_attempts || 0) >= MAX_INTENTOS_CODIGO) {
@@ -386,6 +409,7 @@ async function comprobarCodigo(email, codigo) {
   }
   if (String(codigo) !== String(u.reset_otp)) {
     await db.query('UPDATE users SET reset_attempts = COALESCE(reset_attempts, 0) + 1 WHERE id = $1', [u.id]);
+    await seg.falloIp(ip, 'codigo');
     return { status: 400, error: 'El código ingresado no es válido o ha expirado' };
   }
   return { user: { id: u.id } };
@@ -398,7 +422,7 @@ router.post('/verify-reset-code', async (req, res, next) => {
     if (!email || !codigo) return res.status(400).json({ error: 'Email y código son obligatorios' });
 
     // Validar el código, su expiración y el número de intentos
-    const check = await comprobarCodigo(email, codigo);
+    const check = await comprobarCodigo(email, codigo, ipCliente(req));
     if (check.error) return res.status(check.status).json({ error: check.error });
 
     res.json({ ok: true, message: 'Código verificado correctamente' });
@@ -415,7 +439,8 @@ router.post('/reset-password', async (req, res, next) => {
 
     // 1. Verificar nuevamente que el código sea válido y no haya expirado
     if (!passwordValida(newPassword)) return res.status(400).json({ error: ERROR_PASSWORD });
-    const check = await comprobarCodigo(email, codigo);
+    if (await seg.vecesFiltrada(newPassword)) return res.status(400).json({ error: seg.ERROR_FILTRADA });
+    const check = await comprobarCodigo(email, codigo, ipCliente(req));
     if (check.error) return res.status(check.status).json({ error: check.error });
     const user = check.user;
 

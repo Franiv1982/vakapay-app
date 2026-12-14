@@ -38,6 +38,20 @@ async function estadoCuenta(userId) {
   return e;
 }
 
+// ¿Esta sesión se cerró? (cada sesión lleva un identificador, «jti», que se
+// apunta en sesiones_revocadas al cerrar sesión). También 20 s en memoria.
+const _revocadas = new Map();
+async function sesionRevocada(jti) {
+  if (!jti) return false;   // sesiones de antes de este cambio: valen hasta que caduquen
+  const c = _revocadas.get(jti);
+  if (c && (c.revocada || Date.now() - c.t < 20000)) return c.revocada;
+  const r = await db.query('SELECT 1 FROM sesiones_revocadas WHERE jti = $1', [jti]);
+  const revocada = !!r.rows[0];
+  _revocadas.set(jti, { t: Date.now(), revocada });
+  if (_revocadas.size > 5000) _revocadas.clear();
+  return revocada;
+}
+
 async function requireAuth(req, res, next) {
   const header = req.headers['authorization'] || '';
   const token  = header.startsWith('Bearer ') ? header.slice(7) : null;
@@ -58,19 +72,32 @@ async function requireAuth(req, res, next) {
     if (e.bloqueado) return res.status(403).json({ error: textoBloqueo(e.motivo), cuenta_bloqueada: true });
     // Sesiones anteriores a un cambio de contraseña ya no valen
     if (e.desde && (payload.iat || 0) < e.desde) return res.status(401).json({ error: 'Tu sesión ha caducado. Vuelve a iniciar sesión.', sesion_invalida: true });
+    // Sesión cerrada con «Cerrar sesión»
+    if (await sesionRevocada(payload.jti)) return res.status(401).json({ error: 'Esta sesión se cerró. Vuelve a iniciar sesión.', sesion_invalida: true });
   } catch (err) {
     return next(err);
   }
-  req.user = { id: payload.sub, email: payload.email };
+  req.user = { id: payload.sub, email: payload.email, jti: payload.jti || null, exp: payload.exp || null };
   next();
 }
 
+// Cada sesión lleva un identificador propio (jti) para poder cerrarla sola
 function signToken(user) {
   return jwt.sign(
     { sub: user.id, email: user.email },
     JWT_SECRET,
-    { expiresIn: '30d' }
+    { expiresIn: '30d', jwtid: require('crypto').randomUUID() }
   );
+}
+
+// Cerrar ESTA sesión: su identificador queda anulado hasta que habría caducado
+async function revocarSesion(user) {
+  if (!user || !user.jti) return;
+  const expira = user.exp ? new Date(user.exp * 1000) : new Date(Date.now() + 30 * 864e5);
+  await db.query('INSERT INTO sesiones_revocadas (jti, user_id, expira) VALUES ($1, $2, $3) ON CONFLICT (jti) DO NOTHING', [user.jti, user.id, expira]);
+  _revocadas.set(user.jti, { t: Date.now(), revocada: true });
+  // De paso, se limpian las anuladas que ya habrían caducado
+  await db.query('DELETE FROM sesiones_revocadas WHERE expira < NOW()').catch(() => {});
 }
 
 // Olvida el estado guardado de una cuenta (tras cambiar la contraseña, por ejemplo)
@@ -85,4 +112,4 @@ function leerBillete(billete) {
   catch (_) { return null; }
 }
 
-module.exports = { requireAuth, signToken, textoBloqueo, olvidarEstado, firmarBillete, leerBillete };
+module.exports = { requireAuth, signToken, textoBloqueo, olvidarEstado, firmarBillete, leerBillete, revocarSesion };
