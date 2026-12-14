@@ -1018,7 +1018,9 @@
   <div class="ventana u-t-center u-c-text">
     <div class="u-w-56 u-h-56 u-m-0-auto-16 u-r-50p u-bg-x3cc9f u-d-flex u-ai-center u-jc-center"><svg class="u-c-gold-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
     <h3 class="u-mb-10 u-c-text" id="logoutGreeting">¿Ya te vas?</h3>
-    <p class="u-c-text u-fs-md u-mb-24 u-op-0_9" id="logoutMessage"></p>
+    <p class="u-c-text u-fs-md u-mb-16 u-op-0_9" id="logoutMessage"></p>
+    <!-- Móvil perdido, ordenador ajeno…: cierra también las demás sesiones -->
+    <label class="cerrar-todas"><input type="checkbox" id="logoutTodos"><span>Cerrar sesión también en mis otros dispositivos</span></label>
     
     <div class="u-d-flex u-gap-10">
       <button type="button" onclick="closeLogoutModal()" class="btn btn-outline u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="14 7 9 12 14 17"/><line x1="21" y1="12" x2="9" y2="12"/></svg> No, volver</button>

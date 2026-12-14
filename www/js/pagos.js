@@ -544,6 +544,7 @@ function handleLogout() {
     // Personalizamos el mensaje con el nombre detectado
     msg.innerText = `${nombreFinal}, ¿estás seguro de que quieres cerrar tu sesión ahora?`;
     
+    const todas = document.getElementById('logoutTodos'); if (todas) todas.checked = false;
     modal.style.display = 'flex';
 }
 
@@ -556,8 +557,17 @@ function closeLogoutModal() {
 }
 
 async function confirmLogout() {
-  // Este móvil deja de recibir los avisos de la cuenta (no se espera más de 2 s)
-  if (typeof olvidarMovilParaAvisos === 'function') await Promise.race([olvidarMovilParaAvisos(), new Promise(r => setTimeout(r, 2000))]);
+  const espera2s = p => Promise.race([p, new Promise(r => setTimeout(r, 2000))]);   // sin conexión no se bloquea la salida
+  // Este móvil deja de recibir los avisos de la cuenta
+  if (typeof olvidarMovilParaAvisos === 'function') await espera2s(olvidarMovilParaAvisos());
+  // La sesión deja de valer también en el servidor (y, si se marcó, todas las demás)
+  const todas = document.getElementById('logoutTodos')?.checked;
+  const token = vakaData.getToken();
+  if (token) {
+    await espera2s(fetch(`${API_BASE}/api/v1/auth/${todas ? 'logout-todos' : 'logout'}`, {
+      method: 'POST', headers: { Authorization: `Bearer ${token}` },
+    }).catch(() => {}));
+  }
   localStorage.setItem('intentional_logout', 'true');
   vakaData.setToken(null);
   { // Se conservan el tema y cuántos grupos tenía cada cuenta (para las tarjetas grises de carga)

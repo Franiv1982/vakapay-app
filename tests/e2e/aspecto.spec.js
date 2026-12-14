@@ -1,5 +1,5 @@
 // Detalles de aspecto que ya fallaron una vez
-const { test, expect, crearUsuario, crearGrupo, entrar } = require('./ayudas');
+const { test, expect, api, crearUsuario, crearGrupo, entrar, CLAVE } = require('./ayudas');
 
 test('tema claro: «Descargar» del visor del comprobante se ve (texto claro sobre negro)', async ({ page, request }) => {
   await page.emulateMedia({ colorScheme: 'light' });
@@ -32,7 +32,9 @@ test('tras cerrar sesión, la carga muestra tantas tarjetas grises como grupos',
   await page.waitForURL(/login\.html/);
   // Servidor lento para ver la carga
   await page.route('**/api/v1/groups', async route => { await new Promise(r => setTimeout(r, 2500)); await route.fallback(); });
-  await page.evaluate(t => localStorage.setItem('vp_token', t), ana.token);
+  // Cerrar sesión anula esa sesión en el servidor: se vuelve a entrar con una nueva
+  const { datos } = await api(request, 'POST', '/auth/login', { email: ana.email, password: CLAVE });
+  await page.evaluate(t => localStorage.setItem('vp_token', t), datos.token);
   await page.goto('https://vakapay-app.vercel.app/index.html');
   await expect(page.locator('#groupsList .sk-card')).toHaveCount(2);
 });

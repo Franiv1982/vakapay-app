@@ -238,6 +238,21 @@ const initSchema = async () => {
       );
       CREATE INDEX IF NOT EXISTS dispositivos_usuario ON dispositivos (user_id);
       ALTER TABLE users ADD COLUMN IF NOT EXISTS avisos JSONB NOT NULL DEFAULT '{}'::jsonb;  -- {"chat": false} = desactivado
+      -- Sesiones cerradas con «Cerrar sesión» (se borran solas cuando habrían caducado)
+      CREATE TABLE IF NOT EXISTS sesiones_revocadas (
+        jti     TEXT PRIMARY KEY,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        expira  TIMESTAMPTZ NOT NULL
+      );
+      -- Intentos fallidos por IP (contra cualquier cuenta), para frenar a quien prueba muchas
+      CREATE TABLE IF NOT EXISTS intentos_ip (
+        ip             TEXT NOT NULL,
+        tipo           TEXT NOT NULL,              -- 'login' · 'codigo'
+        fallos         INTEGER NOT NULL DEFAULT 0,
+        desde          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        bloqueado_hasta TIMESTAMPTZ,
+        PRIMARY KEY (ip, tipo)
+      );
       ALTER TABLE users ADD COLUMN IF NOT EXISTS google_sub TEXT;   -- cuenta de Google vinculada (#69)
       CREATE UNIQUE INDEX IF NOT EXISTS users_google_sub ON users (google_sub) WHERE google_sub IS NOT NULL;
       ALTER TABLE friends DROP COLUMN IF EXISTS notes;   -- las notas de amigos se quitaron (solo las veía su dueño)
