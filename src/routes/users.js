@@ -52,7 +52,7 @@ const upload = multer({
 router.get('/me', requireAuth, async (req, res, next) => {
   try {
     const result = await db.query(`
-      SELECT id, nombre, apellido, email, tel, bio, avatar_url, (avatar_mini IS NOT NULL) AS tiene_mini, pago_bizum, pago_iban, created_at, updated_at
+      SELECT id, nombre, apellido, email, tel, bio, avatar_url, (avatar_mini IS NOT NULL) AS tiene_mini, pago_bizum, pago_iban, idioma, created_at, updated_at
       FROM users WHERE id = $1
     `, [req.user.id]);
     if (!result.rows[0]) return res.status(404).json({ error: 'Usuario no encontrado' });
@@ -86,6 +86,12 @@ router.patch('/me', requireAuth, async (req, res, next) => {
     let i = 1;
     if (bizum.valor !== undefined) { fields.push(`pago_bizum = $${i++}`); values.push(bizum.valor); }
     if (iban.valor  !== undefined) { fields.push(`pago_iban = $${i++}`);  values.push(iban.valor); }
+    // Idioma de la app (#72): 'es', 'en' o null (el del dispositivo)
+    if (req.body.idioma !== undefined) {
+      const idioma = req.body.idioma === null || req.body.idioma === '' ? null : String(req.body.idioma);
+      if (idioma !== null && !['es', 'en'].includes(idioma)) return res.status(400).json({ error: 'Idioma no válido' });
+      fields.push(`idioma = $${i++}`); values.push(idioma);
+    }
     if (nombre   !== undefined) { fields.push(`nombre = $${i++}`);   values.push(nombre); }
     if (apellido !== undefined) { fields.push(`apellido = $${i++}`); values.push(apellido); }
     if (email !== undefined) {
@@ -122,7 +128,7 @@ router.patch('/me', requireAuth, async (req, res, next) => {
     values.push(req.user.id);
 
     const result = await db.query(`
-      UPDATE users SET ${fields.join(', ')} WHERE id = $${i} RETURNING id, nombre, apellido, email, tel, bio, avatar_url, pago_bizum, pago_iban, created_at, updated_at
+      UPDATE users SET ${fields.join(', ')} WHERE id = $${i} RETURNING id, nombre, apellido, email, tel, bio, avatar_url, pago_bizum, pago_iban, idioma, created_at, updated_at
     `, values);
     // Si cambió su nombre, en sus grupos pasa a aparecer con el nuevo
     if (nombre !== undefined || apellido !== undefined) await ponerNombreDeCuentaEnTodos(req.user.id);

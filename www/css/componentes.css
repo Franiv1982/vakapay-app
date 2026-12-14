@@ -165,3 +165,7 @@ input[readonly]{opacity:.65;cursor:not-allowed}
 /* Ventana «¿Ya te vas?»: casilla para cerrar también las demás sesiones */
 .cerrar-todas{display:flex;gap:10px;align-items:center;justify-content:center;margin:0 0 20px;font-size:var(--fs-sm);color:var(--text2);cursor:pointer;text-align:left}
 .cerrar-todas input{width:18px;height:18px;flex-shrink:0;accent-color:var(--gold)}
+
+/* Idioma: opción aún no disponible («Muy pronto») */
+.opciones-tema button:disabled{opacity:.55;cursor:not-allowed}
+.opciones-tema small.idioma-pronto{color:var(--gold-text);font-weight:700}

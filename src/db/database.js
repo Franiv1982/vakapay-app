@@ -253,6 +253,7 @@ const initSchema = async () => {
         bloqueado_hasta TIMESTAMPTZ,
         PRIMARY KEY (ip, tipo)
       );
+      ALTER TABLE users ADD COLUMN IF NOT EXISTS idioma TEXT;   -- 'es' · 'en' · NULL = el del dispositivo (#72)
       ALTER TABLE users ADD COLUMN IF NOT EXISTS google_sub TEXT;   -- cuenta de Google vinculada (#69)
       CREATE UNIQUE INDEX IF NOT EXISTS users_google_sub ON users (google_sub) WHERE google_sub IS NOT NULL;
       ALTER TABLE friends DROP COLUMN IF EXISTS notes;   -- las notas de amigos se quitaron (solo las veía su dueño)

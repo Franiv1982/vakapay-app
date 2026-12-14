@@ -304,6 +304,7 @@ class VakaDataService {
     const body = { nombre: data.nombre, apellido: data.apellido, email: data.email, tel: data.tel, bio: data.bio };
     if (data.pago_bizum !== undefined) body.pago_bizum = data.pago_bizum;
     if (data.pago_iban  !== undefined) body.pago_iban  = data.pago_iban;
+    if (data.idioma     !== undefined) body.idioma     = data.idioma;     // 'es' · 'en' · null
     try { await this.#req('PATCH', '/users/me', body); }
     catch (err) { if (err.status === 400) throw err; } // datos no válidos (p. ej. IBAN): se avisa; sin conexión: se guarda en local
     return upd;

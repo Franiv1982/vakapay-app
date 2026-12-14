@@ -78,8 +78,11 @@ try {
   pago_bizum: me.pago_bizum || '',
   pago_iban: me.pago_iban || '',
     avatar: resolverAvatar(me.avatar_url),
-  tiene_mini: !!me.tiene_mini
+  tiene_mini: !!me.tiene_mini,
+  idioma: me.idioma || null
 };
+        // El idioma elegido se guarda en la cuenta: en un dispositivo nuevo se aplica al entrar
+        if (window.idioma && (me.idioma || null) !== idioma.elegido() && idioma.poner(me.idioma || null)) { location.reload(); return; }
         await vakaData.saveProfile(profile);
         completarMiniatura();   // fotos subidas antes de existir la versión pequeña
       }
