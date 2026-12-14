@@ -68,6 +68,7 @@ function abrirVentanaCuenta(id) {
   document.getElementById(id).classList.add('open');
   document.body.style.overflow = 'hidden';
   if (id === 'modalApariencia') pintarResumenTema();
+  if (id === 'modalIdioma') pintarResumenIdioma();
   const primero = document.querySelector(`#${id} input, #${id} .opciones-tema .activa`);
   setTimeout(() => primero?.focus({ preventScroll: true }), 50);
 }
@@ -78,7 +79,7 @@ function cerrarVentanaCuenta() {
   document.body.style.overflow = '';
   ventanaCuenta = null;
   loadProfile();   // lo escrito sin guardar no se queda
-  const fila = { modalMisDatos: 'btnMisDatos', modalCobros: 'btnCobros', modalApariencia: 'btnApariencia' }[id];
+  const fila = { modalMisDatos: 'btnMisDatos', modalCobros: 'btnCobros', modalApariencia: 'btnApariencia', modalIdioma: 'btnIdioma' }[id];
   document.getElementById(fila)?.focus({ preventScroll: true });
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ventanaCuenta) cerrarVentanaCuenta(); });
@@ -97,6 +98,40 @@ function pintarResumenTema() {
   });
 }
 document.addEventListener('DOMContentLoaded', pintarResumenTema);
+
+// Idioma (#72): se aplica al tocarlo, se guarda en el dispositivo y en la cuenta
+function pintarResumenIdioma() {
+  if (!window.idioma) return;
+  const nombre = i => t('idioma.' + i);
+  const el = idioma.elegido();
+  const r = document.getElementById('resumenIdioma');
+  if (r) r.textContent = el ? nombre(el) : t('idioma.auto_resumen', { idioma: nombre(idioma.actual()) });
+  document.querySelectorAll('[data-idioma-opcion]').forEach(b => {
+    const op = b.dataset.idiomaOpcion;
+    const activa = op === (el || 'auto');
+    const disponible = op === 'auto' || idioma.disponibles.includes(op);
+    b.classList.toggle('activa', activa);
+    b.setAttribute('aria-checked', activa ? 'true' : 'false');
+    b.disabled = !disponible;
+    b.querySelector('.idioma-pronto')?.toggleAttribute('hidden', disponible);
+  });
+}
+async function elegirIdioma(v) {
+  const antes = idioma.elegido();
+  if (v === antes) return;
+  const cambia = idioma.poner(v);
+  pintarResumenIdioma();
+  try {
+    profile = await vakaData.saveProfile({ ...profile, idioma: v });
+  } catch (_) {
+    idioma.poner(antes); pintarResumenIdioma();
+    toast(t('idioma.error'), 'e');
+    return;
+  }
+  if (cambia) { location.reload(); return; }   // otro idioma: la app se vuelve a pintar entera
+  toast(t('idioma.guardado'), 's');
+}
+document.addEventListener('DOMContentLoaded', pintarResumenIdioma);
 
 // «Grupos ›» y «Amigos ›»: van a su sección
 function irAPantalla(id) {

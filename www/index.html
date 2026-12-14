@@ -41,6 +41,9 @@
   window.temaActual = function () { return pref; };
 })();
 </script>
+<script src="idiomas/es.js"></script>
+<script src="idiomas/en.js"></script>
+<script src="idioma.js"></script>
 <script src="iconos.js"></script>
 <script src="accesible.js"></script>
 <script src="aviso-version.js"></script>
@@ -531,6 +534,11 @@
       <span class="fila-aviso-texto"><span class="fila-aviso-titulo">Apariencia</span><span class="fila-aviso-desc" id="resumenTema">Automático</span></span>
       <svg class="fila-ajuste-flecha" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
     </button>
+    <button type="button" class="fila-ajuste" id="btnIdioma" onclick="abrirVentanaCuenta('modalIdioma')" aria-haspopup="dialog">
+      <span class="fila-ajuste-icono"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+      <span class="fila-aviso-texto"><span class="fila-aviso-titulo" data-i18n="idioma.titulo">Idioma</span><span class="fila-aviso-desc" id="resumenIdioma">Automático (Español)</span></span>
+      <svg class="fila-ajuste-flecha" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
     <button type="button" class="fila-ajuste" id="btnAvisos" onclick="abrirAvisos()" aria-haspopup="dialog">
       <span class="fila-ajuste-icono"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
       <span class="fila-aviso-texto"><span class="fila-aviso-titulo">Notificaciones</span><span class="fila-aviso-desc" id="avisosResumen">Elige qué avisos recibir</span></span>
@@ -984,6 +992,20 @@
       <button class="btn btn-outline u-f-1" onclick="cerrarVentanaCuenta()">Cancelar</button>
       <button class="btn btn-gold u-f-1" id="btnGuardarCobros" onclick="saveProfile()">Guardar</button>
     </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalIdioma" role="dialog" aria-modal="true" aria-labelledby="modalIdiomaTitulo" onclick="if(event.target===this)cerrarVentanaCuenta()">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <button class="modal-close u-c-text" onclick="cerrarVentanaCuenta()"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Cerrar</button>
+    <div class="modal-title" id="modalIdiomaTitulo"><svg class="u-va-middle u-mr-6" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span data-i18n="idioma.titulo">Idioma</span></div>
+    <div class="opciones-tema" role="radiogroup" aria-labelledby="modalIdiomaTitulo">
+      <button type="button" role="radio" data-idioma-opcion="auto" onclick="elegirIdioma(null)"><span><span data-i18n="idioma.auto">Automático</span><small data-i18n="idioma.auto_desc">El del móvil o del navegador</small></span></button>
+      <button type="button" role="radio" data-idioma-opcion="es" onclick="elegirIdioma('es')"><span data-i18n="idioma.es">Español</span></button>
+      <button type="button" role="radio" data-idioma-opcion="en" onclick="elegirIdioma('en')" lang="en"><span><span data-i18n="idioma.en">English</span><small class="idioma-pronto" data-i18n="idioma.pronto">Muy pronto</small></span></button>
+    </div>
+    <p class="u-fs-sm u-c-muted u-mt-12 u-lh-1_4" data-i18n="idioma.nota">Cambia los textos de la app.</p>
   </div>
 </div>
 
