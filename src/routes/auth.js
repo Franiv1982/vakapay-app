@@ -12,10 +12,13 @@ const router = express.Router();
 // Emails siempre en minúsculas y sin espacios: "Ana@X.com " y "ana@x.com" son la misma cuenta
 const normEmail = e => String(e || '').trim().toLowerCase();
 const emailValido = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) && e.length <= 254;
-// Mismo mínimo que pide la app al registrarse o cambiar la contraseña
+// Las mismas reglas que pide la app al registrarse o cambiar la contraseña:
+// mínimo 8 caracteres, con mayúscula, minúscula, número y símbolo. El servidor
+// las comprueba también, para que nadie se las salte llamando directamente a la API.
 const MIN_PASSWORD = 8;
-const passwordValida = p => typeof p === 'string' && p.length >= MIN_PASSWORD && p.length <= 200;
-const ERROR_PASSWORD = `La contraseña debe tener al menos ${MIN_PASSWORD} caracteres`;
+const passwordValida = p => typeof p === 'string' && p.length >= MIN_PASSWORD && p.length <= 200
+  && /[a-z]/.test(p) && /[A-Z]/.test(p) && /\d/.test(p) && /[^A-Za-z0-9]/.test(p);
+const ERROR_PASSWORD = `La contraseña debe tener al menos ${MIN_PASSWORD} caracteres, con una mayúscula, una minúscula, un número y un símbolo`;
 const { validarTextoPerfil } = require('../utils/perfil');
 const escHtml = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 

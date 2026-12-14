@@ -67,3 +67,12 @@ test('la app: «Cerrar sesión» anula la sesión en el servidor', async ({ page
   await expect(page).toHaveURL(/login\.html/);
   expect((await pedir(request, 'GET', '/users/me', { token })).status()).toBe(401);
 });
+
+test('el servidor exige las mismas reglas de contraseña que la app', async ({ request }) => {
+  const datos = pass => ({ nombre: 'Leo', apellido: '', email: `leo.${aleatorio()}@prueba.test`, password: pass, tel: '+34 6' + String(Math.random()).slice(2, 10) });
+  for (const debil of ['abcdefgh', 'abcdefg1', 'Abcdefg1', 'ABCDEFG1!', 'Ab1!']) {
+    const r = await pedir(request, 'POST', '/auth/register', { cuerpo: datos(debil) });
+    expect(r.status(), debil).toBe(400);
+  }
+  expect((await pedir(request, 'POST', '/auth/register', { cuerpo: datos('Buena#2026') })).status()).toBe(201);
+});
