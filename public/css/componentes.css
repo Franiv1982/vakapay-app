@@ -169,3 +169,9 @@ input[readonly]{opacity:.65;cursor:not-allowed}
 /* Idioma: opción aún no disponible («Muy pronto») */
 .opciones-tema button:disabled{opacity:.55;cursor:not-allowed}
 .opciones-tema small.idioma-pronto{color:var(--gold-text);font-weight:700}
+
+/* Botón «Limpiar» de la pantalla Actividad (pequeño, junto al título) */
+.btn-limpiar{width:auto;flex:0 0 auto;padding:6px 12px;font-size:var(--fs-sm);gap:6px}
+.opciones-tema button[hidden]{display:none}
+.fila-limpiar{display:flex;justify-content:flex-end;margin:0 0 8px}
+.fila-limpiar[hidden]{display:none}

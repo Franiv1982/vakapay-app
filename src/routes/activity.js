@@ -47,10 +47,44 @@ router.post('/', requireAuth, async (req, res, next) => {
     res.status(201).json(enIdioma(result.rows[0], idiomaDe(req)));
   } catch (err) { next(err); }
 });
+// ── Limpiar la actividad (solo la propia: los demás conservan la suya) ──
+// Qué se borra: ?dias=30 → lo de hace más de 30 días · ?grupo=Nombre → lo de ese
+// grupo · sin nada → todo (como hacían las versiones antiguas de la app).
+function filtroLimpieza(req) {
+  const where = ['user_id = $1'], valores = [req.user.id];
+  const dias = parseInt(req.query.dias, 10);
+  if (req.query.dias !== undefined) {
+    if (!(dias >= 1 && dias <= 3650)) return null;
+    valores.push(dias); where.push(`created_at < NOW() - make_interval(days => $${valores.length})`);
+  }
+  if (req.query.grupo !== undefined) {
+    const g = String(req.query.grupo).slice(0, 100);
+    if (!g) return null;
+    valores.push(g); where.push(`group_name = $${valores.length}`);
+  }
+  return { where: where.join(' AND '), valores };
+}
+
+// Cuántos avisos borraría cada opción (para la ventana «Limpiar actividad»)
+router.get('/cuantos', requireAuth, async (req, res, next) => {
+  try {
+    const dias = 30;
+    const grupo = req.query.grupo ? String(req.query.grupo).slice(0, 100) : null;
+    const r = await db.query(`
+      SELECT COUNT(*)::int AS total,
+             COUNT(*) FILTER (WHERE created_at < NOW() - make_interval(days => $2))::int AS antiguos,
+             COUNT(*) FILTER (WHERE $3::text IS NOT NULL AND group_name = $3)::int AS del_grupo
+      FROM activity_log WHERE user_id = $1`, [req.user.id, dias, grupo]);
+    res.json({ ...r.rows[0], dias });
+  } catch (err) { next(err); }
+});
+
 router.delete('/', requireAuth, async (req, res, next) => {
   try {
-    await db.query('DELETE FROM activity_log WHERE user_id = $1', [req.user.id]);
-    res.status(204).end();
+    const f = filtroLimpieza(req);
+    if (!f) return res.status(400).json({ error: 'Opción de limpieza no válida' });
+    const r = await db.query(`DELETE FROM activity_log WHERE ${f.where}`, f.valores);
+    res.json({ borrados: r.rowCount });
   } catch (err) { next(err); }
 });
 

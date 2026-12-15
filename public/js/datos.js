@@ -330,6 +330,17 @@ class VakaDataService {
     return upd;
   }
 
+  // Limpiar actividad: cuántos avisos borraría cada opción, y borrar
+  async cuantosActividad(grupo) {
+    return this.#req('GET', '/activity/cuantos' + (grupo ? `?grupo=${encodeURIComponent(grupo)}` : ''));
+  }
+  async limpiarActividad({ dias, grupo } = {}) {
+    const q = dias ? `?dias=${dias}` : grupo ? `?grupo=${encodeURIComponent(grupo)}` : '';
+    const r = await this.#req('DELETE', '/activity' + q);
+    this.#write(this.#KEYS.activity, []);
+    return r;
+  }
+
   async getActivity() {
   try {
     const data = await this.#req('GET', '/activity');

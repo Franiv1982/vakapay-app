@@ -33,13 +33,17 @@ function renderActivity() {
     ? activity.filter(a => a.groupName === groups[currentGroupIdx].name)
     : activity;
 
+  // «Limpiar» solo si hay algo que limpiar
+  const filaLimpiar = document.querySelector('#page-actividad .fila-limpiar');
+  if (filaLimpiar) filaLimpiar.hidden = !activity.length;
+
   if (sub) sub.innerHTML = filterGroup
     ? t('actividad.grupo') + groups[currentGroupIdx].name
     : `<span class="u-c-text">${t('actividad.todas_las_acciones')}</span>`;
 
   if (filtered.length === 0 && cargandoInicial) { el.innerHTML = skFilas(5, false); return; }
   if (filtered.length === 0) {
-    el.innerHTML = `<div class="no-items"><div class="ni"><svg class="u-c-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="u-c-text">${t('actividad.sin_actividad')}` + (filterGroup ? t('actividad.en_este_grupo') : ' reciente') + '</div></div>';
+    el.innerHTML = `<div class="no-items"><div class="ni"><svg class="u-c-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="u-c-text">${t('actividad.sin_actividad')}` + (filterGroup ? t('actividad.en_este_grupo') : t('actividad.reciente')) + '</div></div>';
     return;
   }
 
@@ -97,4 +101,61 @@ function formatRelTime(d){
   if(diff<3600000)return t('actividad.hace_min', { n: Math.floor(diff/60000) });
   if(diff<86400000)return t('actividad.hace_h', { n: Math.floor(diff/3600000) });
   return d.toLocaleDateString(idioma.locale());
+}
+
+// ═══ LIMPIAR ACTIVIDAD ═══════════════════════════════════════════════════
+// Borra solo la actividad propia: lo antiguo, lo de un grupo o todo.
+// Las cantidades las da el servidor (la app solo tiene los últimos avisos).
+let _limpieza = null;
+function _grupoFiltrado() {
+  return currentGroupIdx !== null && currentGroupIdx >= 0 && groups[currentGroupIdx] ? groups[currentGroupIdx].name : null;
+}
+async function abrirLimpiarActividad() {
+  const grupo = _grupoFiltrado();
+  const opGrupo = document.querySelector('[data-limpiar="grupo"]');
+  opGrupo.hidden = !grupo;
+  document.getElementById('limpiarGrupoNombre').textContent = grupo ? t('actividad.limpiar_solo_grupo', { grupo }) : '';
+  ['Antiguos', 'Grupo', 'Todo'].forEach(k => { document.getElementById('limpiarCuantos' + k).textContent = '…'; });
+  elegirLimpieza('antiguos');
+  document.getElementById('modalLimpiarActividad').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => document.querySelector('#modalLimpiarActividad .opciones-tema .activa')?.focus({ preventScroll: true }), 50);
+  try {
+    const c = await vakaData.cuantosActividad(grupo);
+    const n = x => (x === 1 ? t('actividad.un_aviso') : t('actividad.n_avisos', { n: x }));
+    document.getElementById('limpiarCuantosAntiguos').textContent = n(c.antiguos);
+    document.getElementById('limpiarCuantosGrupo').textContent = n(c.del_grupo);
+    document.getElementById('limpiarCuantosTodo').textContent = n(c.total);
+  } catch (_) {
+    ['Antiguos', 'Grupo', 'Todo'].forEach(k => { document.getElementById('limpiarCuantos' + k).textContent = ''; });
+  }
+}
+function elegirLimpieza(op) {
+  _limpieza = op;
+  document.querySelectorAll('[data-limpiar]').forEach(b => {
+    const si = b.dataset.limpiar === op;
+    b.classList.toggle('activa', si);
+    b.setAttribute('aria-checked', si ? 'true' : 'false');
+  });
+}
+function cerrarLimpiarActividad() {
+  document.getElementById('modalLimpiarActividad').classList.remove('open');
+  document.body.style.overflow = '';
+  document.getElementById('btnLimpiarActividad')?.focus({ preventScroll: true });
+}
+async function confirmarLimpieza() {
+  const btn = document.getElementById('btnConfirmarLimpieza');
+  const grupo = _grupoFiltrado();
+  const opciones = _limpieza === 'antiguos' ? { dias: 30 } : _limpieza === 'grupo' && grupo ? { grupo } : {};
+  const fin = bloquearBoton(btn, t('actividad.limpiando'));
+  if (!fin) return;
+  try {
+    const r = await vakaData.limpiarActividad(opciones);
+    cerrarLimpiarActividad();
+    const n = r && typeof r.borrados === 'number' ? r.borrados : null;
+    toast(n === 0 ? t('actividad.nada_que_limpiar') : n === 1 ? t('actividad.limpiada_1') : n ? t('actividad.limpiada_n', { n }) : t('actividad.limpiada'), n === 0 ? 'i' : 's');
+    await refrescarActividad();
+  } catch (e) {
+    toast(textoError(e, t('actividad.no_se_pudo_limpiar')), 'e');
+  } finally { fin(); }
 }
