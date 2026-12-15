@@ -76,3 +76,41 @@ test('el servidor exige las mismas reglas de contraseña que la app', async ({ r
   }
   expect((await pedir(request, 'POST', '/auth/register', { cuerpo: datos('Buena#2026') })).status()).toBe(201);
 });
+
+test('#148 web: la sesión va en una cookie HttpOnly; el navegador solo guarda la marca «cookie»', async ({ page, request }) => {
+  const ana = await crearUsuario(request, 'Ana');
+  // Una sesión guardada de antes (token en el navegador) se pasa sola a la cookie
+  await entrar(page, ana);
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('vp_token'))).toBe('cookie');
+  expect(await page.evaluate(() => document.cookie)).not.toContain('vp_sesion');   // HttpOnly: el JS no la ve
+  const cookies = await page.context().cookies('https://vakapay-app.vercel.app/api/v1/users/me');
+  const c = cookies.find(x => x.name === 'vp_sesion');
+  expect(c).toMatchObject({ httpOnly: true, secure: true, sameSite: 'Strict', path: '/api' });
+  // La app sigue funcionando con la cookie (crear un grupo)
+  const r = await page.evaluate(async () => (await fetch('https://vakapay-app.vercel.app/api/v1/users/me', { headers: { Authorization: 'Bearer cookie' } })).status);
+  expect(r).toBe(200);
+
+  // Con la cookie pero desde otro origen (CSRF; los que no están permitidos ya los corta CORS): no se puede cambiar nada
+  const ajena = await request.fetch(`${API()}/groups`, { method: 'POST', data: { name: 'X' },
+    headers: { Cookie: `vp_sesion=${encodeURIComponent(c.value)}`, Origin: 'https://localhost', 'Content-Type': 'application/json' } });
+  expect(ajena.status()).toBe(403);
+
+  // Cerrar sesión borra la cookie: la marca ya no vale
+  await page.evaluate(() => confirmLogout());
+  await page.waitForURL(/login\.html/);
+  expect((await page.context().cookies('https://vakapay-app.vercel.app/api/v1/users/me')).find(x => x.name === 'vp_sesion')).toBeUndefined();
+  const sinCookie = await page.evaluate(async () => (await fetch('https://vakapay-app.vercel.app/api/v1/users/me', { headers: { Authorization: 'Bearer cookie' } })).json());
+  expect(sinCookie.sesion_invalida).toBe(true);
+});
+
+test('#148 APK: sigue con el token de siempre (no usa cookies)', async ({ request }) => {
+  const email = `apk.${aleatorio()}@prueba.test`;
+  await request.fetch(`${API()}/auth/register`, { method: 'POST', data: { nombre: 'Apk', apellido: '', email, password: CLAVE, tel: '+34 612345678' } });
+  const r = await request.fetch(`${API()}/auth/login`, { method: 'POST', data: { email, password: CLAVE } });
+  const d = await r.json();
+  expect(d.token).toMatch(/^ey/);
+  expect(r.headers()['set-cookie'] || '').not.toContain('vp_sesion');
+  const web = await request.fetch(`${API()}/auth/login`, { method: 'POST', data: { email, password: CLAVE }, headers: { 'X-Sesion': 'cookie' } });
+  expect((await web.json()).token).toBe('cookie');
+  expect(web.headers()['set-cookie']).toContain('vp_sesion=');
+});

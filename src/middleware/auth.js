@@ -1,7 +1,10 @@
 // src/middleware/auth.js
 // ================================================================
-// Verifica el JWT en el header Authorization: Bearer <token>
-// Inyecta req.user = { id, email } si es válido.
+// Verifica la sesión (un JWT) y pone req.user = { id, email } si es válida.
+// Dónde viaja la sesión (#148):
+//   · Web: en una cookie HttpOnly (vp_sesion) que el JavaScript de la página no
+//     puede leer. La app guarda solo la marca «cookie» y envía «Bearer cookie».
+//   · APK (y versiones antiguas): en la cabecera Authorization: Bearer <token>.
 // ================================================================
 
 const jwt = require('jsonwebtoken');
@@ -52,9 +55,53 @@ async function sesionRevocada(jti) {
   return revocada;
 }
 
+// ── Sesión en cookie (solo la web) ───────────────────────────────
+const COOKIE = 'vp_sesion';
+const MARCA = 'cookie';   // lo que guarda la web en lugar del token
+const DIAS = 30;
+const WEB_PROPIA = 'https://vakapay-app.vercel.app';
+function leerCookie(req) {
+  const m = String(req.headers.cookie || '').match(new RegExp(`(?:^|;\\s*)${COOKIE}=([^;]+)`));
+  return m ? decodeURIComponent(m[1]) : null;
+}
+function ponerCookie(res, token) {
+  res.append('Set-Cookie', `${COOKIE}=${encodeURIComponent(token)}; Path=/api; HttpOnly; Secure; SameSite=Strict; Max-Age=${DIAS * 86400}`);
+}
+function quitarCookie(res) {
+  res.append('Set-Cookie', `${COOKIE}=; Path=/api; HttpOnly; Secure; SameSite=Strict; Max-Age=0`);
+}
+// Al iniciar sesión: la web (cabecera X-Sesion: cookie) recibe la sesión en la cookie
+// y en la respuesta solo la marca; la APK, el token como siempre.
+function entregarSesion(req, res, token) {
+  if (req.get('X-Sesion') !== MARCA) return token;
+  ponerCookie(res, token);
+  return MARCA;
+}
+// Con cookie, las peticiones que cambian datos tienen que venir de la propia web
+// (además de SameSite=Strict): protección contra CSRF
+function origenPropio(req) {
+  if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return true;
+  const origen = req.get('Origin') || req.get('Referer') || '';
+  if (!origen) return false;
+  try {
+    const u = new URL(origen);
+    return u.origin === WEB_PROPIA || u.host === req.get('Host');
+  } catch (_) { return false; }
+}
+
 async function requireAuth(req, res, next) {
   const header = req.headers['authorization'] || '';
-  const token  = header.startsWith('Bearer ') ? header.slice(7) : null;
+  let token  = header.startsWith('Bearer ') ? header.slice(7) : null;
+  if (!token || token === MARCA) {
+    const deCookie = leerCookie(req);
+    if (deCookie) {
+      if (!origenPropio(req)) return res.status(403).json({ error: 'Petición no permitida' });
+      token = deCookie;
+    } else if (token === MARCA) {
+      // La web cree tener sesión, pero la cookie ya no está (caducó o se borró)
+      return res.status(401).json({ error: 'Tu sesión ha caducado. Vuelve a iniciar sesión.', sesion_invalida: true });
+    } else token = null;
+  }
 
   if (!token) {
     return res.status(401).json({ error: 'No autenticado. Incluye Authorization: Bearer <token>' });
@@ -78,6 +125,7 @@ async function requireAuth(req, res, next) {
     return next(err);
   }
   req.user = { id: payload.sub, email: payload.email, jti: payload.jti || null, exp: payload.exp || null };
+  req.token = token;
   next();
 }
 
@@ -112,4 +160,4 @@ function leerBillete(billete) {
   catch (_) { return null; }
 }
 
-module.exports = { requireAuth, signToken, textoBloqueo, olvidarEstado, firmarBillete, leerBillete, revocarSesion };
+module.exports = { requireAuth, signToken, entregarSesion, ponerCookie, quitarCookie, MARCA, textoBloqueo, olvidarEstado, firmarBillete, leerBillete, revocarSesion };

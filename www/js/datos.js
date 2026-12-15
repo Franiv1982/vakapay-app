@@ -75,6 +75,20 @@ class VakaDataService {
     else   localStorage.removeItem('vp_token');
   }
   getToken() { return this.#token; }
+  // Web con una sesión guardada de antes (el token en el navegador): se pasa a la
+  // cookie HttpOnly y aquí queda solo la marca «cookie» (#148). En la APK no se toca.
+  async pasarSesionACookie() {
+    const esApk = window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform();
+    if (esApk || !this.#token || this.#token === 'cookie' || !navigator.onLine) return;
+    try {
+      const r = await fetch(`${this.#API_URL}/auth/sesion-cookie`, { method: 'POST', headers: { Authorization: `Bearer ${this.#token}` } });
+      const d = r.ok ? await r.json() : null;
+      if (d && d.token === 'cookie') {
+        try { localStorage.setItem('vp_uid', String(d.id)); } catch (_) {}
+        this.setToken('cookie');
+      }
+    } catch (_) { /* sin conexión: se intenta la próxima vez */ }
+  }
   #read(k)       { return JSON.parse(localStorage.getItem(k)||'null'); }
   #write(k,data) { localStorage.setItem(k,JSON.stringify(data)); }
 
@@ -141,7 +155,7 @@ class VakaDataService {
 
   async login({ email, password }) {
     const data = await this.#req('POST', '/auth/login', { email, password });
-    this.setToken(data.token);
+    this.setToken(data.token); if (data.user && data.user.id) try { localStorage.setItem('vp_uid', String(data.user.id)); } catch (_) {}
     this.#write(this.#KEYS.profile, data.user);
     return data;
   }

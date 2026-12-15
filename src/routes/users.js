@@ -6,7 +6,7 @@ const path     = require('path');
 const fs       = require('fs');
 const db       = require('../db/database');
 const { ponerNombreDeCuentaEnTodos } = require('../utils/nombres');
-const { requireAuth } = require('../middleware/auth');
+const { requireAuth, quitarCookie } = require('../middleware/auth');
 const { normalizarBizum, normalizarIban } = require('../utils/cobro');
 const { normalizarTelefono } = require('../utils/telefono');
 
@@ -273,6 +273,7 @@ router.delete('/me', requireAuth, async (req, res, next) => {
   try {
     const r = await borrarDatosUsuario(req.user.id, { eliminarCuenta: true });
     if (r.pendientes) return res.status(409).json({ error: MSG_PENDIENTES, pendientes: r.pendientes });
+    quitarCookie(res);
     res.json(r);
   } catch (err) { next(err); }
 });

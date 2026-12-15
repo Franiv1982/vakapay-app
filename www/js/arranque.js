@@ -11,6 +11,7 @@
         location.replace('login.html');
         return;
     }
+    await vakaData.pasarSesionACookie();
 
     // Copias antiguas que ya no se leen (antes se guardaban por duplicado): fuera
     try { localStorage.removeItem('vaka_groups'); localStorage.removeItem('vaka_friends'); } catch (_) {}
