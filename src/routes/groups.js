@@ -241,6 +241,8 @@ router.delete('/:id', requireAuth, async (req, res, next) => {
       return res.status(422).json({ error: textoPagoPendiente(sinConfirmar[0]), pago_pendiente: true, titulo: 'Aún no puedes salir del grupo' });
     }
 
+    // Quien sale, tal como aparece en el grupo (antes de quitarle)
+    const quienSale = (await actorName(req.params.id, req.user.id)) || memberRes.rows[0].display_name;
     await db.query(
       'DELETE FROM group_members WHERE group_id = $1 AND user_id = $2',
       [req.params.id, req.user.id]
@@ -255,6 +257,9 @@ router.delete('/:id', requireAuth, async (req, res, next) => {
     if (parseInt(remaining.rows[0].count) === 0) {
       await db.query('DELETE FROM groups WHERE id = $1', [req.params.id]);
     } else {
+      // El grupo sigue para los demás: se les avisa en su actividad y en el chat
+      await registrarEnGrupo(req.params.id, 'member', uid => uid === req.user.id ? null : ['grupo.salio', { nombre: quienSale }]);
+      await mensajeSistema(req.params.id, 'chat.grupo.salio', { nombre: quienSale });
       const ownerCheck = await db.query(
         'SELECT id FROM groups WHERE id = $1 AND owner_id = $2',
         [req.params.id, req.user.id]

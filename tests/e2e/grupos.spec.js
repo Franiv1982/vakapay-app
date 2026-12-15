@@ -220,3 +220,18 @@ test('editar grupo: se cambian tipo, nombre y fechas; las fechas no pueden dejar
   const act = await api(request, 'GET', '/activity', null, ana.token);
   expect(JSON.stringify(act.datos)).toContain('tipo Casa → Pareja');
 });
+
+test('salir de un grupo compartido: el resto lo ve en su actividad y en el chat', async ({ request }) => {
+  const ana = await crearUsuario(request, 'Ana');
+  const luis = await crearUsuario(request, 'Luis');
+  const g = await crearGrupo(request, ana, { nombre: 'Viaje', miembros: ['Luis'] });
+  const { datos: enlace } = await api(request, 'POST', `/groups/${g.id}/share-link`, {}, ana.token);
+  await api(request, 'POST', `/invite/${enlace.token}/join`, { reclamar: 'Luis' }, luis.token);
+  expect((await api(request, 'DELETE', `/groups/${g.id}`, null, ana.token)).status).toBe(204);
+  const actividad = (await api(request, 'GET', '/activity', null, luis.token)).datos.map(a => a.message);
+  expect(actividad).toContain('Ana salió del grupo "Viaje" (sin saldos pendientes)');
+  const chat = (await api(request, 'GET', `/groups/${g.id}/chat`, null, luis.token)).datos.mensajes.map(m => m.texto);
+  expect(chat).toContain('👋 Ana salió del grupo');
+  // Ana ya no está, y su propia actividad no repite el aviso del servidor
+  expect((await api(request, 'GET', '/activity', null, ana.token)).datos.map(a => a.message)).not.toContain('Ana salió del grupo "Viaje" (sin saldos pendientes)');
+});
