@@ -425,6 +425,8 @@ window.TEXTOS.en = {
   'actividad.todas_las_acciones': 'All activity',
   'actividad.sin_actividad': 'No activity',
   'actividad.en_este_grupo': ' in this group',
+  'actividad.hace_min': '{n} min ago',
+  'actividad.hace_h': '{n} h ago',
   'actividad.ahora_mismo': 'Just now',
 
   // ── amigos.js

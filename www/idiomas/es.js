@@ -433,6 +433,8 @@ window.TEXTOS.es = {
   'actividad.todas_las_acciones': 'Todas las acciones',
   'actividad.sin_actividad': 'Sin actividad',
   'actividad.en_este_grupo': ' en este grupo',
+  'actividad.hace_min': 'Hace {n} min',
+  'actividad.hace_h': 'Hace {n} h',
   'actividad.ahora_mismo': 'Ahora mismo',
 
   // ── amigos.js

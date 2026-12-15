@@ -94,7 +94,7 @@ function toggleActDay(id) {
 function formatRelTime(d){
   const diff=Date.now()-d.getTime();
   if(diff<60000)return t('actividad.ahora_mismo');
-  if(diff<3600000)return`Hace ${Math.floor(diff/60000)} min`;
-  if(diff<86400000)return`Hace ${Math.floor(diff/3600000)} h`;
+  if(diff<3600000)return t('actividad.hace_min', { n: Math.floor(diff/60000) });
+  if(diff<86400000)return t('actividad.hace_h', { n: Math.floor(diff/3600000) });
   return d.toLocaleDateString(idioma.locale());
 }
