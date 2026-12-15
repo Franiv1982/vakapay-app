@@ -4,7 +4,7 @@ const bcrypt   = require('bcryptjs');
 const { normalizarTelefono } = require('../utils/telefono');
 const db       = require('../db/database');
 const crypto   = require('crypto');
-const { signToken, requireAuth, textoBloqueo, olvidarEstado, firmarBillete, leerBillete, revocarSesion } = require('../middleware/auth');
+const { signToken, requireAuth, textoBloqueo, olvidarEstado, firmarBillete, leerBillete, revocarSesion, entregarSesion, ponerCookie, quitarCookie, MARCA } = require('../middleware/auth');
 const seg = require('../utils/seguridad');
 
 const router = express.Router();
@@ -57,7 +57,7 @@ router.post('/register', async (req, res, next) => {
     `, [nombre, apellido, email, hash, tel]);
 
     const user  = result.rows[0];
-    const token = signToken(user);
+    const token = entregarSesion(req, res, signToken(user));
     res.status(201).json({ token, user });
   } catch (err) { next(err); }
 });
@@ -144,7 +144,7 @@ router.post('/login', async (req, res, next) => {
       return res.status(403).json({ error: textoBloqueo(user.bloqueo_motivo), cuenta_bloqueada: true });
     }
 
-    const token = signToken(user);
+    const token = entregarSesion(req, res, signToken(user));
     // No se devuelven datos internos (contraseña, códigos de recuperación, contadores)
     const { password_hash, reset_otp, reset_otp_expires, reset_attempts, login_fallos, login_bloqueado_hasta, minutos_bloqueo, bloqueado, bloqueo_motivo,
             sesiones_desde, reset_pedidos, reset_pedidos_desde, ocr_usos, ocr_dia, ...safeUser } = user;
@@ -206,7 +206,7 @@ router.post('/google', async (req, res, next) => {
       if (user.bloqueado) return res.status(403).json({ error: textoBloqueo(user.bloqueo_motivo), cuenta_bloqueada: true });
       // Misma persona: Google ha verificado que el email es suyo. Se vincula para la próxima vez.
       if (!user.google_sub) await db.query('UPDATE users SET google_sub = $1 WHERE id = $2', [g.sub, user.id]);
-      return res.json({ token: signToken(user), user: usuarioSeguro(user) });
+      return res.json({ token: entregarSesion(req, res, signToken(user)), user: usuarioSeguro(user) });
     }
     const nombre = String(g.name || [g.given_name, g.family_name].filter(Boolean).join(' ') || '').trim().slice(0, 40);
     res.json({
@@ -239,14 +239,21 @@ router.post('/google/registro', async (req, res, next) => {
       VALUES ($1, '', $2, NULL, $3, $4, NOW()) RETURNING id, nombre, apellido, email, tel, created_at
     `, [nom.valor, b.email, telefono.valor, b.google_sub]);
     const user = result.rows[0];
-    res.status(201).json({ token: signToken(user), user });
+    res.status(201).json({ token: entregarSesion(req, res, signToken(user)), user });
   } catch (err) { next(err); }
 });
 
 // ── POST /auth/logout ────────────────────────────────────────────
 // Cerrar sesión: esta sesión deja de valer en el servidor (no solo en el móvil)
 router.post('/logout', requireAuth, async (req, res, next) => {
-  try { await revocarSesion(req.user); res.status(204).end(); } catch (err) { next(err); }
+  try { await revocarSesion(req.user); quitarCookie(res); res.status(204).end(); } catch (err) { next(err); }
+});
+
+// La web pasa su sesión (token guardado de antes) a la cookie HttpOnly. Es la
+// misma sesión: se puede seguir cerrando con «Cerrar sesión».
+router.post('/sesion-cookie', requireAuth, (req, res) => {
+  ponerCookie(res, req.token);
+  res.json({ token: MARCA, id: req.user.id });
 });
 
 // Cerrar sesión en todos los dispositivos (móvil perdido, ordenador ajeno…):
@@ -255,6 +262,7 @@ router.post('/logout-todos', requireAuth, async (req, res, next) => {
   try {
     await db.query('UPDATE users SET sesiones_desde = NOW() WHERE id = $1', [req.user.id]);
     olvidarEstado(req.user.id);
+    quitarCookie(res);
     res.status(204).end();
   } catch (err) { next(err); }
 });

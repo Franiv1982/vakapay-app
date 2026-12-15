@@ -37,7 +37,9 @@ let cargandoInicial = true;
 function claveNGrupos() {
   try {
     const tok = vakaData.getToken(); if (!tok) return null;
-    const sub = JSON.parse(atob(tok.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub;
+    // En la web el token ya no se ve (va en una cookie): se usa el id del perfil guardado
+    const sub = tok === 'cookie' ? (localStorage.getItem('vp_uid') || (vakaData.cache('profile') || {}).id)
+      : JSON.parse(atob(tok.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub;
     return sub ? 'vp_n_grupos_' + sub : null;
   } catch (_) { return null; }
 }

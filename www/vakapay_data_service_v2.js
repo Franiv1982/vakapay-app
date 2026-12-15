@@ -101,7 +101,7 @@ class VakaDataService {
 
   async register({ nombre, apellido, email, password, tel = '' }) {
     const data = await this.#fetch('POST', '/auth/register', { nombre, apellido, email, password, tel });
-    this.setToken(data.token);
+    this.setToken(data.token); if (data.user && data.user.id) try { localStorage.setItem('vp_uid', String(data.user.id)); } catch (_) {}
     this.#write(this.#KEYS.profile, data.user);
     return data;
   }
@@ -109,19 +109,19 @@ class VakaDataService {
   // Seguir con Google (#69): entra si ya hay cuenta; si no, devuelve { registro_pendiente, billete }
   async loginGoogle(credential) {
     const data = await this.#fetch('POST', '/auth/google', { credential });
-    if (data.token) { this.setToken(data.token); this.#write(this.#KEYS.profile, data.user); }
+    if (data.token) { this.setToken(data.token); if (data.user && data.user.id) try { localStorage.setItem('vp_uid', String(data.user.id)); } catch (_) {} this.#write(this.#KEYS.profile, data.user); }
     return data;
   }
   async registroGoogle({ billete, nombre, tel, acepta }) {
     const data = await this.#fetch('POST', '/auth/google/registro', { billete, nombre, tel, acepta });
-    this.setToken(data.token);
+    this.setToken(data.token); if (data.user && data.user.id) try { localStorage.setItem('vp_uid', String(data.user.id)); } catch (_) {}
     this.#write(this.#KEYS.profile, data.user);
     return data;
   }
 
   async login({ email, password }) {
     const data = await this.#fetch('POST', '/auth/login', { email, password });
-    this.setToken(data.token);
+    this.setToken(data.token); if (data.user && data.user.id) try { localStorage.setItem('vp_uid', String(data.user.id)); } catch (_) {}
     this.#write(this.#KEYS.profile, data.user);
     return data;
   }
