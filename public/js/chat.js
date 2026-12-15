@@ -501,7 +501,7 @@ function descargarFotoChat() {
 
 // ── GIF (GIPHY) ──────────────────────────────────────────────────────
 // Categorías rápidas: [id, texto del botón, búsqueda en GIPHY]
-const GIF_CATEGORIAS = [
+const gifCategorias = () => [
   ['recientes', t('gif.recientes')], ['tendencias', t('gif.tendencias')],
   ['hola', t('gif.hola'), 'hello'], ['jaja', t('gif.jaja'), 'lol'], ['amor', t('gif.amor'), 'love'],
   ['cumple', t('gif.cumple'), 'happy birthday'], ['gracias', t('gif.gracias'), 'thank you'],
@@ -562,7 +562,7 @@ function avisoGif(msg) { document.getElementById('chatGifAviso').textContent = m
 
 function pintarChipsGif() {
   const cont = document.getElementById('chatGifChips');
-  cont.innerHTML = GIF_CATEGORIAS.map(([id, nombre]) => {
+  cont.innerHTML = gifCategorias().map(([id, nombre]) => {
     const icono = id === 'recientes'
       ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>'
       : id === 'tendencias'
@@ -622,7 +622,7 @@ async function cargarGifs(desdeCero) {
     avisoGif(rec.length ? '' : t('chat.aqui_apareceran_los_gif_que_envies'));
     return;
   }
-  const cat = GIF_CATEGORIAS.find(c => c[0] === st.cat);
+  const cat = gifCategorias().find(c => c[0] === st.cat);
   const q = st.q || (cat && cat[2]) || '';
   st.cargando = true;
   avisoGif(t('chat.cargando_gif'));

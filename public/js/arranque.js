@@ -82,7 +82,8 @@ try {
   idioma: me.idioma || null
 };
         // El idioma elegido se guarda en la cuenta: en un dispositivo nuevo se aplica al entrar
-        if (window.idioma && (me.idioma || null) !== idioma.elegido() && idioma.poner(me.idioma || null)) { location.reload(); return; }
+        // (se traduce al momento: idioma.js avisa y cuenta.js vuelve a pintar)
+        if (window.idioma && (me.idioma || null) !== idioma.elegido()) idioma.poner(me.idioma || null);
         await vakaData.saveProfile(profile);
         completarMiniatura();   // fotos subidas antes de existir la versión pequeña
       }

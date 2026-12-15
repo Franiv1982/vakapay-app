@@ -85,12 +85,12 @@ function cerrarVentanaCuenta() {
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ventanaCuenta) cerrarVentanaCuenta(); });
 
 // Apariencia: elegir aplica al momento; la fila muestra la elegida
-const NOMBRE_TEMA = { auto: t('cuenta.automatico'), oscuro: t('cuenta.oscuro'), claro: t('cuenta.claro') };
+const nombreTema = tema => ({ auto: t('cuenta.automatico'), oscuro: t('cuenta.oscuro'), claro: t('cuenta.claro') })[tema];
 function elegirTema(tema) { cambiarTema(tema); pintarResumenTema(); }
 function pintarResumenTema() {
   const tema = (window.temaActual && temaActual()) || 'auto';
   const r = document.getElementById('resumenTema');
-  if (r) r.textContent = NOMBRE_TEMA[tema] || t('cuenta.automatico');
+  if (r) r.textContent = nombreTema(tema) || t('cuenta.automatico');
   document.querySelectorAll('.opciones-tema [data-tema-opcion]').forEach(b => {
     const activa = b.dataset.temaOpcion === tema;
     b.classList.toggle('activa', activa);
@@ -116,10 +116,12 @@ function pintarResumenIdioma() {
     b.querySelector('.idioma-pronto')?.toggleAttribute('hidden', disponible);
   });
 }
+// Al elegir, la app se traduce al momento y se queda donde está (con la ventana
+// abierta): la persona la cierra cuando quiera.
 async function elegirIdioma(v) {
   const antes = idioma.elegido();
   if (v === antes) return;
-  const cambia = idioma.poner(v);
+  idioma.poner(v);
   pintarResumenIdioma();
   try {
     profile = await vakaData.saveProfile({ ...profile, idioma: v });
@@ -128,10 +130,29 @@ async function elegirIdioma(v) {
     toast(t('idioma.error'), 'e');
     return;
   }
-  if (cambia) { location.reload(); return; }   // otro idioma: la app se vuelve a pintar entera
   toast(t('idioma.guardado'), 's');
 }
 document.addEventListener('DOMContentLoaded', pintarResumenIdioma);
+
+// Otro idioma: se vuelve a pintar lo que pinta el JS (el HTML ya lo tradujo idioma.js)
+function repintarIdioma() {
+  const intentar = fn => { try { fn(); } catch (e) { console.warn('repintarIdioma:', e); } };
+  intentar(loadProfile);
+  intentar(pintarResumenTema);
+  intentar(pintarResumenIdioma);
+  intentar(pintarVersionApp);
+  intentar(() => typeof repintarAvisos === 'function' && repintarAvisos());
+  intentar(renderGroupsList);
+  intentar(renderFriends);
+  intentar(populateFriendGroupSelect);
+  intentar(renderActivity);
+  intentar(() => typeof pintarAvisosChat === 'function' && pintarAvisosChat());
+  intentar(updateStats);
+  intentar(() => typeof currentGroupIdx === 'number' && currentGroupIdx >= 0 && renderAll());
+  intentar(() => document.getElementById('page-stats')?.classList.contains('active') && renderStats());
+  document.querySelectorAll('.fecha-pista').forEach(p => { p.textContent = t('fechas.pista'); });
+}
+document.addEventListener('idioma-cambiado', repintarIdioma);
 
 // «Grupos ›» y «Amigos ›»: van a su sección
 function irAPantalla(id) {
@@ -535,7 +556,7 @@ function recordarVolverACuenta() {
 // Pie de Cuenta: qué versión de la app tiene cada uno («VakaPay · versión 1.1 (2)»).
 // El número entre paréntesis es el de APP_VERSION_MINIMA en Vercel. La web
 // siempre es la última, así que solo dice «versión web».
-(async function pintarVersionApp() {
+async function pintarVersionApp() {
   const el = document.getElementById('versionApp');
   const App = window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() && Capacitor.Plugins && Capacitor.Plugins.App;
   if (!el || !App || !App.getInfo) return;
@@ -543,4 +564,5 @@ function recordarVolverACuenta() {
     const info = await App.getInfo();
     if (info && info.version) el.textContent = t('cuenta.vakapay_version', { version: info.version, v1: info.build ? ` (${info.build})` : '' });
   } catch (_) { /* se queda el texto de la web */ }
-})();
+}
+pintarVersionApp();
