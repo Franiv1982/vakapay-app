@@ -52,16 +52,16 @@ if (groupsChevron) groupsChevron.style.transform = 'rotate(180deg)';
     const sub = document.getElementById('statsSubtitle');
     if (groups.length === 0) {
       badge.style.display = 'none';
-      if (sub) sub.textContent = 'Resumen de todos tus grupos';
+      if (sub) sub.textContent = t('navegacion.resumen_de_todos_tus_grupos');
     } else if (currentGroupIdx === null || currentGroupIdx === -1) {
-      badge.textContent = 'Elegir grupo';
+      badge.textContent = t('navegacion.elegir_grupo');
       badge.style.display = 'block';
-      if (sub) sub.textContent = 'Resumen de todos tus grupos';
+      if (sub) sub.textContent = t('navegacion.resumen_de_todos_tus_grupos');
     } else {
       const g = groups[currentGroupIdx];
       badge.innerHTML = iconoTipo(g.type, 13) + ' ' + escaparHtml(g.name);
       badge.style.display = 'block';
-      if (sub) sub.textContent = g.expenses?.length + ' gastos · ' + fmtDate(g.start) + ' → ' + fmtDate(g.end);
+      if (sub) sub.textContent = g.expenses?.length + t('navegacion.gastos') + fmtDate(g.start) + ' → ' + fmtDate(g.end);
     }
   }
 
@@ -70,7 +70,7 @@ if (groupsChevron) groupsChevron.style.transform = 'rotate(180deg)';
     if (groups.length === 0) {
       badge.style.display = 'none';
     } else if (currentGroupIdx === null || currentGroupIdx === -1) {
-      badge.textContent = 'Elegir grupo';
+      badge.textContent = t('navegacion.elegir_grupo');
       badge.style.display = 'block';
     } else {
       const g = groups[currentGroupIdx];

@@ -17,7 +17,7 @@
           <svg class="u-c-danger" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
         <div class="u-c-text u-fs-lg u-fw-800 u-mb-10"></div>
         <p class="u-c-text u-op-_8 u-fs-base u-lh-1_45 u-mb-22"></p>
-        <button class="btn btn-gold u-w-100p"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Entendido</button></div>`;
+        <button class="btn btn-gold u-w-100p"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> ${t('comun.entendido')}</button></div>`;
     caja.querySelector('div > div:nth-child(2)').textContent = titulo;
     caja.querySelector('p').textContent = texto;
     caja.querySelector('button').onclick = () => { location.replace('login.html'); };
@@ -28,8 +28,8 @@
     const url = String((args[0] && args[0].url) || args[0] || '');
     if ((res.status === 403 || res.status === 401) && url.includes('/api/v1/') && !url.includes('/auth/login')) {
       res.clone().json().then(d => {
-        if (d && d.cuenta_bloqueada) salir('Cuenta desactivada', d.error);
-        else if (d && d.sesion_invalida && res.status === 401 && /ya no existe/.test(d.error || '')) salir('Cuenta eliminada', 'Esta cuenta ya no existe. Inicia sesión con otra cuenta o regístrate de nuevo.');
+        if (d && d.cuenta_bloqueada) salir(t('comun.cuenta_desactivada'), d.error);
+        else if (d && d.sesion_invalida && res.status === 401 && /ya no existe/.test(d.error || '')) salir(t('sesion.cuenta_eliminada'), t('sesion.esta_cuenta_ya_no_existe_inicia_sesi'));
       }).catch(() => {});
     }
     return res;

@@ -53,7 +53,7 @@ class VakaDataService {
     // Si el servidor falla sin JSON (página de error), que se vea como error del servidor
     // con su código, no como «sin conexión»
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw Object.assign(new Error(data.error || 'Error del servidor'), { status: res.status, data });
+    if (!res.ok) throw Object.assign(new Error(data.error || t('comun.error_del_servidor')), { status: res.status, data });
     return data;
   }
 

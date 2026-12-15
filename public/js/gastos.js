@@ -30,7 +30,7 @@ async function addExpense() {
   const mbs = Object.keys(g.members);
   
   if (mbs.length < 2) {
-    toast('Necesitas al menos 2 participantes', 'e');
+    toast(t('gastos.necesitas_al_menos_2_participantes'), 'e');
     return;
   }
 
@@ -48,16 +48,16 @@ async function addExpense() {
                     .map(c => c.dataset.name);
 
   // 2. Validaciones
-  if (!desc) { toast('Añade una descripción', 'e'); return; }
-  if (!amount || amount <= 0) { toast('Monto inválido', 'e'); return; }
-  if (!payer) { toast('Selecciona quién pagó', 'e'); return; }
+  if (!desc) { toast(t('gastos.anade_una_descripcion'), 'e'); return; }
+  if (!amount || amount <= 0) { toast(t('gastos.monto_invalido'), 'e'); return; }
+  if (!payer) { toast(t('gastos.selecciona_quien_pago'), 'e'); return; }
   
   // Ahora involucrados ya no debería dar 0 si has seleccionado chips
-  if (involved.length === 0) { toast('Selecciona al menos un consumidor', 'e'); return; }
+  if (involved.length === 0) { toast(t('gastos.selecciona_al_menos_un_consumidor'), 'e'); return; }
   
   const gStart = (g.start || '').slice(0, 10);
   const gEnd = (g.end || '').slice(0, 10);
-  if (date < gStart || date > gEnd) { toast('Fecha fuera del rango del grupo', 'e'); return; }
+  if (date < gStart || date > gEnd) { toast(t('gastos.fecha_fuera_del_rango_del_grupo'), 'e'); return; }
 
   // 3. Lógica de Conversión
   const rateToUse = (currency === getBase()) ? 1 : (manualRate || RATES[currency] || 1);
@@ -65,7 +65,7 @@ async function addExpense() {
 
   guardandoGasto = true;
   // Mientras se guarda, el formulario entero queda quieto (campos, chips y botón)
-  const soltarBoton = bloquearBoton(document.getElementById('btnGuardarGasto'), 'Guardando…');
+  const soltarBoton = bloquearBoton(document.getElementById('btnGuardarGasto'), t('comun.guardando'));
   const soltarForm = bloquearZona(document.getElementById('gastoSectionWrap'));
 
   try {
@@ -127,9 +127,9 @@ async function addExpense() {
     renderGroups();
     await refrescarActividad(); // el servidor ya registró el gasto para todo el grupo
     clearOCR();
-    toast('Gasto registrado', 's');
+    toast(t('gastos.gasto_registrado'), 's');
     } catch (err) {
-    toast(textoError(err, 'No se pudo guardar el gasto.'), 'e');
+    toast(textoError(err, t('gastos.no_se_pudo_guardar_el_gasto')), 'e');
   } finally {
     guardandoGasto = false;
     soltarForm();
@@ -152,11 +152,11 @@ async function deleteExpense(idx, expId) {
     await refrescarActividad(); // el servidor ya registró el borrado para todo el grupo
     renderAll();
     if (typeof renderGroups === 'function') renderGroups();
-    toast('Gasto eliminado', 's');
+    toast(t('gastos.gasto_eliminado'), 's');
     return true;
   } catch (err) {
     console.error("Error al eliminar:", err);
-    toast(textoError(err, 'No se pudo eliminar el gasto.'), 'e');
+    toast(textoError(err, t('gastos.no_se_pudo_eliminar_el_gasto')), 'e');
     // Si ya no existía (otra persona lo borró), se recarga el grupo para que desaparezca
     if (err && err.status === 404 && typeof recargarGrupoDelServidor === 'function') await recargarGrupoDelServidor(g);
     return false;
@@ -175,7 +175,7 @@ function openEditModal(idx) {
   // PROTECCIÓN DE QA:
   if (!e) {
     console.error("Gasto no encontrado en el índice:", idx);
-    toast("Error: El gasto no existe", "e");
+    toast(t('gastos.error_el_gasto_no_existe'), "e");
     return;
   }
 
@@ -229,17 +229,17 @@ function openEditModal(idx) {
   clearEditOCR();
   window._editTicketDeleted = false;
   if (!e.ticket && e.has_ticket) {
-    cargarTicket(idx).then(t => { if (t) document.getElementById('editOcrPreview').src = t; });
+    cargarTicket(idx).then(img => { if (img) document.getElementById('editOcrPreview').src = img; });
   }
   if (e.ticket || e.has_ticket) {
-	document.getElementById('editOcrBtn').innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Adjuntar <span class="u-pos-absolute u-top-3 u-right-3 u-w-7 u-h-7 u-bg-success u-r-50p u-b-1_5-solid-dark" id="editOcrDot" style="display:none"></span>';
+	document.getElementById('editOcrBtn').innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> ' + t('comun.adjuntar') + ' <span class="u-pos-absolute u-top-3 u-right-3 u-w-7 u-h-7 u-bg-success u-r-50p u-b-1_5-solid-dark" id="editOcrDot" style="display:none"></span>';
     document.getElementById('editOcrPreview').src = e.ticket || '';
     document.getElementById('editOcrPreview').style.display = 'block';
-    document.getElementById('editOcrFileName').textContent = 'Comprobante guardado';
+    document.getElementById('editOcrFileName').textContent = t('comun.comprobante_guardado');
     document.getElementById('editOcrDot').style.display = 'block';
     document.getElementById('editOcrClearBtn').style.display = 'block';
-    document.getElementById('editOcrBtn').innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Cambiar <span class="u-pos-absolute u-top-3 u-right-3 u-w-7 u-h-7 u-bg-success u-r-50p u-b-1_5-solid-dark" id="editOcrDot" style="display:none"></span>';
-    document.getElementById('editOcrSuccess').innerHTML = icono('ok',12) + ' Guardado';
+    document.getElementById('editOcrBtn').innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> ' + t('comun.cambiar') + ' <span class="u-pos-absolute u-top-3 u-right-3 u-w-7 u-h-7 u-bg-success u-r-50p u-b-1_5-solid-dark" id="editOcrDot" style="display:none"></span>';
+    document.getElementById('editOcrSuccess').innerHTML = icono('ok',12) + ' ' + t('comun.guardado');
     document.getElementById('editOcrSuccess').style.display = 'block';
   }
   // 7. Actualizar estado visual y abrir modal
@@ -266,7 +266,7 @@ function closeEditModal(){
 function updateEditSelectAllBtn(){
   const chips=document.querySelectorAll('#editInvolvedChips .modal-chip');
   const allSel=[...chips].every(c=>c.classList.contains('sel'));
-  document.getElementById('btnEditSelectAll').innerHTML=allSel?icono('casilla',13)+' Ninguno':icono('casillaOk',13)+' Todos';
+  document.getElementById('btnEditSelectAll').innerHTML=allSel?icono('casilla',13)+t('comun.ninguno'):icono('casillaOk',13)+t('comun.todos');
 }
 
 function toggleEditSelectAll(){
@@ -298,12 +298,12 @@ async function saveEditExpense() {
                    : (window._editTicketDeleted && teniaTicket ? null : undefined);
   const involved = [...document.querySelectorAll('#editInvolvedChips .modal-chip.sel')].map(c => c.dataset.name);
 
-  if (!desc) { toast('Añade una descripción', 'e'); return; }
-  if (!amount || amount <= 0) { toast('Monto inválido', 'e'); return; }
-  if (involved.length === 0) { toast('Selecciona al menos un consumidor', 'e'); return; }
+  if (!desc) { toast(t('gastos.anade_una_descripcion'), 'e'); return; }
+  if (!amount || amount <= 0) { toast(t('gastos.monto_invalido'), 'e'); return; }
+  if (involved.length === 0) { toast(t('gastos.selecciona_al_menos_un_consumidor'), 'e'); return; }
 
   // Mientras se guarda: «Guardando…», y ni campos, ni «Eliminar», ni cerrar la ventana
-  const soltarBoton = bloquearBoton(document.getElementById('btnGuardarEdicion'), 'Guardando…');
+  const soltarBoton = bloquearBoton(document.getElementById('btnGuardarEdicion'), t('comun.guardando'));
   if (!soltarBoton) return;
   const soltarVentana = bloquearZona(document.querySelector('#editModal .modal-sheet'));
   guardandoEdicion = true;
@@ -318,7 +318,7 @@ async function saveEditExpense() {
     });
 
     if (!response.ok) {
-      let msg = `Error del servidor (${response.status})`;
+      let msg = t('gastos.error_del_servidor', { status: response.status });
       try { const errData = await response.json(); if (errData.error) msg = errData.error; } catch(_) {}
       throw Object.assign(new Error(msg), { status: response.status });
     }
@@ -343,9 +343,9 @@ async function saveEditExpense() {
       members: normalizeMembersField(freshData.members, groups[currentGroupIdx].members),
       expenses: (freshData.expenses || []).sort((a,b) => new Date(b.created_at) - new Date(a.created_at)).map(e => ({
         ...e,
-        desc: e.description || e.desc || 'Sin descripción',
+        desc: e.description || e.desc || t('comun.sin_descripcion'),
         payer: e.payer_name || e.payer || 'Desconocido',
-        date: e.expense_date || e.date || 'Sin fecha',
+        date: e.expense_date || e.date || t('comun.sin_fecha'),
         baseAmt: Number(e.amount_base || e.baseAmt) || 0,
         cat: e.category || e.cat || 'other',
         involved: e.splits ? e.splits.map(s => s.member_name) : (e.involved || [])
@@ -356,10 +356,10 @@ async function saveEditExpense() {
     renderAll();
     renderGroups();
     guardado = true;
-    toast('Gasto actualizado', 's');
+    toast(t('gastos.gasto_actualizado'), 's');
   } catch (err) {
     console.error(err);
-    toast(textoError(err, 'No se pudo guardar el cambio.'), 'e');
+    toast(textoError(err, t('gastos.no_se_pudo_guardar_el_cambio')), 'e');
     // El gasto ya no existe (alguien lo eliminó): se cierra y se recarga el grupo
     if (err && err.status === 404) {
       guardandoEdicion = false; soltarVentana(); soltarBoton();
@@ -397,8 +397,8 @@ async function calcDebts(opciones = {}) {
   const btn = document.getElementById('btnCalcularDeudas');
   if (btn) { btn.disabled = true; btn.textContent = 'Actualizando…'; }
   const ok = await recargarGrupoDelServidor(g, { aviso: !opciones.silencioso });
-  if (btn) { btn.disabled = false; btn.innerHTML = icono('recargar',14) + ' Actualizar cuentas'; }
-  if (!ok && !opciones.silencioso) toast('Sin conexión: las cuentas se calculan con los últimos datos descargados.', 'i');
+  if (btn) { btn.disabled = false; btn.innerHTML = icono('recargar',14) + t('gastos.actualizar_cuentas'); }
+  if (!ok && !opciones.silencioso) toast(t('gastos.sin_conexion_las_cuentas_se_calculan'), 'i');
 }
 
 function calcularDeudas(aviso = true){
@@ -421,13 +421,13 @@ function calcularDeudas(aviso = true){
   renderPagosRealizados();
   const dl=document.getElementById('debtList');
   dl.innerHTML=txs.length===0
-    ?'<div class="all-good">'+icono('ok',18)+' ¡Todas las cuentas están cuadradas!</div>'
-   :txs.map((t,i)=>`
+    ?'<div class="all-good">'+icono('ok',18)+` ${t('gastos.todas_las_cuentas_estan_cuadradas')}</div>`
+   :txs.map((tr,i)=>`
       <div class="debt-item u-wrap-wrap u-gap-8" id="debt-${i}">
         <div class="u-d-flex u-ai-center u-gap-8 u-w-100p">
           <span class="u-c-gold-text">→</span>
-          <div class="debt-txt"><em>${t.from}</em> debe pagar a <em>${t.to}</em></div>
-          <div class="debt-amt">${formatAmountBase(t.amount,base)}</div>
+          <div class="debt-txt">${t('gastos.debe_pagar_a', { from: tr.from, to: tr.to })}</div>
+          <div class="debt-amt">${formatAmountBase(tr.amount,base)}</div>
         </div>
         <div class="u-d-flex u-gap-6 u-w-100p u-jc-flex-end u-ai-center">
           ${(() => {
@@ -435,15 +435,15 @@ function calcularDeudas(aviso = true){
             // El resto del grupo ve la deuda, sin botones.
             const g = groups[currentGroupIdx];
             const myName = miNombreEnGrupo(g);
-            const de = escaparHtml(t.from).replace(/'/g, '&#39;'), a = escaparHtml(t.to).replace(/'/g, '&#39;');
-            if (myName === t.from) return `<button class="btn btn-gold btn-sm" onclick="openPayModal(${i},'${de}','${a}',${t.amount})"><svg class="u-va-middle u-mr-4" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Pagar</button>`;
-            if (myName === t.to) return `<span class="u-d-flex u-ai-center u-gap-4 u-fs-sm u-c-muted u-fw-700 u-mr-auto"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Pendiente de cobro</span>
-              <button class="btn btn-outline btn-sm" onclick="openProofModal(${i},'${de}','${a}',${t.amount})"><svg class="u-va-middle u-mr-4" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Confirmar cobro</button>`;
+            const de = escaparHtml(tr.from).replace(/'/g, '&#39;'), a = escaparHtml(tr.to).replace(/'/g, '&#39;');
+            if (myName === tr.from) return `<button class="btn btn-gold btn-sm" onclick="openPayModal(${i},'${de}','${a}',${tr.amount})"><svg class="u-va-middle u-mr-4" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>${t('gastos.pagar')}</button>`;
+            if (myName === tr.to) return `<span class="u-d-flex u-ai-center u-gap-4 u-fs-sm u-c-muted u-fw-700 u-mr-auto"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${t('gastos.pendiente_de_cobro')}</span>
+              <button class="btn btn-outline btn-sm" onclick="openProofModal(${i},'${de}','${a}',${tr.amount})"><svg class="u-va-middle u-mr-4" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>${t('gastos.confirmar_cobro')}</button>`;
             return '';
           })()}
         </div>
       </div>`).join(''); 
-  if (aviso) toast('Cuentas actualizadas','s');
+  if (aviso) toast(t('gastos.cuentas_actualizadas'),'s');
 }
 
 // ─── MODAL BORRAR GASTO ──────────────────────────────────────────

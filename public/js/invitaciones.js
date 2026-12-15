@@ -12,23 +12,23 @@ async function procesarInvitacion(token, manual = false) {
     const r = await fetch(`${API_BASE}/api/v1/invite/${token}`, { headers: auth });
     if (r.status === 404) {
       localStorage.removeItem('vp_pending_invite');
-      mostrarResultadoInvitacion({ icono: 'enlace', titulo: 'Enlace no válido',
-        texto: 'El enlace de invitación no es válido o ha caducado. Pide a quien te invitó que te envíe uno nuevo.' });
+      mostrarResultadoInvitacion({ icono: 'enlace', titulo: t('invitaciones.enlace_no_valido'),
+        texto: t('invitaciones.el_enlace_de_invitacion_no_es_valido') });
       return;
     }
     if (!r.ok) throw new Error();
     info = await r.json();
   } catch (_) {
     // Sin conexión: si vino por el enlace se reintenta la próxima vez que abras la app
-    if (manual) mostrarResultadoInvitacion({ icono: 'conexion', titulo: 'Sin conexión',
-      texto: 'No se pudo comprobar la invitación. Revisa tu conexión e inténtalo de nuevo.' });
+    if (manual) mostrarResultadoInvitacion({ icono: 'conexion', titulo: t('invitaciones.sin_conexion'),
+      texto: t('invitaciones.no_se_pudo_comprobar_la_invitacion_r') });
     return;
   }
 
   if (info.ya_miembro) {
     localStorage.removeItem('vp_pending_invite');
-    mostrarResultadoInvitacion({ icono: 'miembro', titulo: 'Ya estás en este grupo',
-      texto: `Ya eres miembro de "${info.group.name}".`, grupoId: info.group.id });
+    mostrarResultadoInvitacion({ icono: 'miembro', titulo: t('invitaciones.ya_estas_en_este_grupo'),
+      texto: t('invitaciones.ya_eres_miembro_de', { name: info.group.name }), grupoId: info.group.id });
     return;
   }
   _invitacion = { token, info };
@@ -51,16 +51,16 @@ function cerrarUnirseConEnlace() {
 }
 // Acepta el enlace completo (…/login.html?invite=XXXX) o solo el código
 function extraerTokenInvitacion(texto) {
-  const t = String(texto || '').trim();
-  const m = t.match(/[?&]invite=([A-Za-z0-9_-]+)/);
+  const tx = String(texto || '').trim();
+  const m = tx.match(/[?&]invite=([A-Za-z0-9_-]+)/);
   if (m) return m[1];
-  return /^[A-Za-z0-9_-]{16,64}$/.test(t) ? t : null;
+  return /^[A-Za-z0-9_-]{16,64}$/.test(tx) ? tx : null;
 }
 async function unirseConEnlace() {
   const token = extraerTokenInvitacion(document.getElementById('unirse-enlace-input').value);
   const err = document.getElementById('unirse-enlace-error');
   if (!token) {
-    err.textContent = 'No parece un enlace de invitación de VakaPay. Copia el enlace completo que te enviaron.';
+    err.textContent = t('invitaciones.no_parece_un_enlace_de_invitacion_de');
     err.style.display = 'block';
     return;
   }
@@ -95,7 +95,7 @@ function mostrarResultadoInvitacion({ icono, titulo, texto, grupoId = null }) {
   document.getElementById('inv-res-titulo').textContent = titulo;
   document.getElementById('inv-res-texto').textContent = texto;
   document.getElementById('inv-res-ir').style.display = grupoId ? 'block' : 'none';
-  document.getElementById('inv-res-cerrar').textContent = grupoId ? 'Ahora no' : 'Entendido';
+  document.getElementById('inv-res-cerrar').textContent = grupoId ? t('invitaciones.ahora_no') : t('comun.entendido');
   document.getElementById('inv-res-cerrar').style.cssText = grupoId
     ? 'width:100%;padding:12px;border-radius:12px;font-weight:bold;cursor:pointer;border:1px solid var(--line-strong);color:var(--text);background:none;margin-top:10px;'
     : 'width:100%;padding:14px;border-radius:12px;font-weight:bold;cursor:pointer;border:none;color:#000;background:#F5C800;';
@@ -118,9 +118,9 @@ function irAlGrupoInvitado() {
 }
 
 function mostrarModalQuienEres(info, sugerido) {
-  const norm = t => String(t || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  const norm = tx => String(tx || '').trim().replace(/\s+/g, ' ').toLowerCase();
   const marcado = sugerido || info.sin_cuenta.find(n => norm(n) === norm(info.tu_nombre)) || null;
-  document.getElementById('quien-titulo').textContent = `Te uniste a "${info.group.name}"`;
+  document.getElementById('quien-titulo').textContent = t('invitaciones.te_uniste_a', { name: info.group.name });
   document.getElementById('quien-opciones').innerHTML = info.sin_cuenta.map(n => `
     <label style="display:flex;align-items:center;gap:10px;padding:12px 12px;border:1.5px solid ${n === marcado ? 'var(--gold)' : '#333'};border-radius:var(--r-md);margin-bottom:8px;cursor:pointer;">
       <input class="u-accent-gold" type="radio" name="quienEres" value="${escaparHtml(n)}" ${n === marcado ? 'checked' : ''} onchange="document.querySelectorAll('#quien-opciones label').forEach(l=>l.style.borderColor='var(--line)');this.parentNode.style.borderColor='var(--gold)'">
@@ -128,7 +128,7 @@ function mostrarModalQuienEres(info, sugerido) {
     </label>`).join('') + `
     <label style="display:flex;align-items:center;gap:10px;padding:12px 12px;border:1.5px solid ${marcado ? '#333' : 'var(--gold)'};border-radius:var(--r-md);cursor:pointer;">
       <input class="u-accent-gold" type="radio" name="quienEres" value="" ${marcado ? '' : 'checked'} onchange="document.querySelectorAll('#quien-opciones label').forEach(l=>l.style.borderColor='var(--line)');this.parentNode.style.borderColor='var(--gold)'">
-      <span class="u-c-text">Ninguno, soy nuevo <span class="u-c-muted">(entrar como ${escaparHtml(info.tu_nombre || 'tu nombre')})</span></span>
+      <span class="u-c-text">${t('invitaciones.ninguno_soy_nuevo')} <span class="u-c-muted">${t('invitaciones.entrar_como', { nombre: escaparHtml(info.tu_nombre || t('invitaciones.tu_nombre')) })}</span></span>
     </label>`;
   document.getElementById('modal-quien-eres').style.display = 'flex';
   document.body.style.overflow = 'hidden';
@@ -157,21 +157,21 @@ async function unirseAGrupo(opciones) {
       mostrarModalQuienEres({ ...info, sin_cuenta: data.sin_cuenta || info.sin_cuenta }, data.sugerido);
       return;
     }
-    if (!r.ok) throw new Error(data.error || 'No se pudo unir al grupo');
+    if (!r.ok) throw new Error(data.error || t('invitaciones.no_se_pudo_unir_al_grupo'));
     localStorage.removeItem('vp_pending_invite');
     _invitacion = null;
     groups = await vakaData.getGroups() || [];
     friends = await vakaData.getFriends() || [];
     renderGroupsList(); renderFriends();
     mostrarResultadoInvitacion(data.already_member
-      ? { icono: 'miembro', titulo: 'Ya estás en este grupo', texto: `Ya eres miembro de "${data.group.name}".`, grupoId: data.group.id }
-      : { icono: 'unido', titulo: '¡Te has unido!',
+      ? { icono: 'miembro', titulo: t('invitaciones.ya_estas_en_este_grupo'), texto: t('invitaciones.ya_eres_miembro_de', { name: data.group.name }), grupoId: data.group.id }
+      : { icono: 'unido', titulo: t('invitaciones.te_has_unido'),
           texto: data.reclamado
-            ? `Ya formas parte de "${data.group.name}" como ${data.display_name}. Conservas tus gastos y saldos.`
-            : `Ya formas parte de "${data.group.name}".`,
+            ? t('invitaciones.ya_formas_parte_de_como_conservas_tu', { name: data.group.name, display_name: data.display_name })
+            : t('invitaciones.ya_formas_parte_de', { name: data.group.name }),
           grupoId: data.group.id });
   } catch (err) {
-    mostrarResultadoInvitacion({ icono: 'error', titulo: 'No se pudo unir', texto: err.message || 'No se pudo unir al grupo. Inténtalo de nuevo.' });
+    mostrarResultadoInvitacion({ icono: 'error', titulo: t('invitaciones.no_se_pudo_unir'), texto: err.message || t('invitaciones.no_se_pudo_unir_al_grupo_intentalo_d') });
   }
 }
 

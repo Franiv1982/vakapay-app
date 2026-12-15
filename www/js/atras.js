@@ -82,10 +82,10 @@ if (esAppNativa && Capacitor.Plugins.App) {
     } catch (_) {}
   };
   const marcarActivo = e => { if (e.isTrusted) activo = true; };
-  ['pointerdown', 'touchend', 'keydown'].forEach(t => document.addEventListener(t, marcarActivo, true));
+  ['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, marcarActivo, true));
   // Tras cada toque o tecla, y cada poco por si una pantalla tarda en abrir (o se cambia deslizando)
   const trasInteraccion = () => { setTimeout(sincronizarHistorial, 60); setTimeout(sincronizarHistorial, 900); };
-  ['click', 'touchend', 'keyup'].forEach(t => document.addEventListener(t, trasInteraccion, true));
+  ['click', 'touchend', 'keyup'].forEach(ev => document.addEventListener(ev, trasInteraccion, true));
   setInterval(sincronizarHistorial, 700);
   // Diagnóstico (solo si se abre con «?depurar-atras»): muestra en una esquina lo que ve la app
   let depurar = false;
@@ -123,7 +123,7 @@ if (esAppNativa && Capacitor.Plugins.App) {
       if (document.visibilityState === 'visible') {
         saliendoDeLaWeb = false; hayPaginaAnterior = false;
         try { sessionStorage.setItem('vp_hay_anterior', '0'); } catch (_) {}
-        toast('Ya puedes cerrar esta pestaña. Tu sesión sigue abierta.', 'i');
+        toast(t('atras.ya_puedes_cerrar_esta_pestana_tu_ses'), 'i');
       }
     }, 800);
   };

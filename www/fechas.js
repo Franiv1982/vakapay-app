@@ -7,7 +7,7 @@
 // También cuando el código rellena o vacía el campo (.value = …).
 // ================================================================
 (function () {
-  const PISTA = 'dd/mm/aaaa';
+  const PISTA = window.t ? t('fechas.pista') : 'dd/mm/aaaa';
   const css = `
   .fecha-caja{position:relative;display:block;width:100%;min-width:0}
   .fecha-caja input[type="date"]{width:100%}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VakaPay - Calculadora de Gastos</title>
+<title data-i18n="app.vakapay_calculadora_de_gastos">VakaPay - Calculadora de Gastos</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="css/base.css">
@@ -56,9 +56,9 @@
 <!-- HEADER -->
 <header>
   <div class="logo-wrap">
-      <img id="logoImg" src="logo_vakapay.png" alt="VakaPay Logo">
+      <img id="logoImg" src="logo_vakapay.png" alt="VakaPay Logo" data-i18n-alt="app.vakapay_logo">
   </div>
-  <div class="header-text"><h1>VakaPay</h1><p>Divide gastos, no amistades</p></div>
+  <div class="header-text"><h1>VakaPay</h1><p data-i18n="app.divide_gastos_no_amistades">Divide gastos, no amistades</p></div>
   
   <!-- Selector de moneda ocultado para moverlo a la sección de CUENTA
   <div class="base-currency-wrap">
@@ -78,7 +78,7 @@
 <div id="groupDropdown">
   <div id="groupDropdownList"></div>
   <div class="gdrop-divider"></div>
-  <div class="gdrop-back" onclick="closeGroupDropdown();goBack()"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Ver todos los grupos</div>
+  <div class="gdrop-back" onclick="closeGroupDropdown();goBack()"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> <span data-i18n="app.ver_todos_los_grupos">Ver todos los grupos</span></div>
 </div>
 
 
@@ -90,14 +90,14 @@
 <div class="page active" id="page-grupos">
   <div class="det-bar">
     <div class="u-f-1 u-maxw-660 u-m-0-auto u-w-100p u-p-0-14 u-box-border-box">
-      <div class="pg-header u-mb-0">Grupos</div>
+      <div class="pg-header u-mb-0" data-i18n="app.grupos">Grupos</div>
     </div>
   </div>
 <main>
   <div class="sec-title u-cur-pointer u-sel-none u-d-flex u-ai-center u-jc-space-between" onclick="toggleGroupsList()" data-controla="groupsListWrap">
   <div class="u-d-flex u-ai-center u-gap-8">
     <div class="num">1</div>
-    <h2>Mis grupos</h2>
+    <h2 data-i18n="app.mis_grupos">Mis grupos</h2>
     <span class="u-c-gold-text u-fs-md u-fw-700 u-ml-4" id="groupsCounter">(0)</span>
   </div>
   <svg class="u-tr-transform-_25s u-shrink-0 u-tf-rotate180deg" id="groupsChevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -106,38 +106,38 @@
 <!-- Saved groups list -->
 <div id="groupsListWrap" style="display:block">
   <div id="groupsList">
-    <div class="no-items"><div class="ni"><svg class="icono" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div><div>No tienes grupos creados aún</div></div>
+    <div class="no-items"><div class="ni"><svg class="icono" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div><div data-i18n="app.no_tienes_grupos_creados_aun">No tienes grupos creados aún</div></div>
   </div>
 </div>
-<button class="btn btn-gold btn-full u-m-14-0-10" onclick="showNewGroupForm()"><svg class="icono" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Crear nuevo grupo</button>
+<button class="btn btn-gold btn-full u-m-14-0-10" onclick="showNewGroupForm()"><svg class="icono" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> <span data-i18n="app.crear_nuevo_grupo">Crear nuevo grupo</span></button>
 <button class="btn btn-outline btn-full u-m-0-0-26 u-d-flex u-ai-center u-jc-center u-gap-8" onclick="abrirUnirseConEnlace()">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-  Unirse con un enlace
+  <span data-i18n="app.unirse_con_un_enlace">Unirse con un enlace</span>
 </button>
 
   <!-- New group form (hidden initially) -->
   <div id="newGroupForm" style="display:none">
     <div class="sec-title u-mt-0">
-      <div class="num"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><h2>Nuevo grupo</h2>
+      <div class="num"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><h2 data-i18n="app.nuevo_grupo">Nuevo grupo</h2>
     </div>
     <div class="card">
       <div class="field u-mb-16">
-        <label>Tipo de grupo</label>
+        <label data-i18n="app.tipo_de_grupo">Tipo de grupo</label>
         <div class="type-grid">
-          <div class="type-btn active" data-type="viaje" onclick="selectType(this)"><span class="ti"><svg class="icono" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="tl">Viaje</span></div>
-          <div class="type-btn" data-type="casa" onclick="selectType(this)"><span class="ti"><svg class="icono" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span class="tl">Casa</span></div>
-          <div class="type-btn" data-type="pareja" onclick="selectType(this)"><span class="ti"><svg class="icono" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span class="tl">Pareja</span></div>
-          <div class="type-btn" data-type="otros" onclick="selectType(this)"><span class="ti"><svg class="icono" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="tl">Otros</span></div>
+          <div class="type-btn active" data-type="viaje" onclick="selectType(this)"><span class="ti"><svg class="icono" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="tl" data-i18n="app.viaje">Viaje</span></div>
+          <div class="type-btn" data-type="casa" onclick="selectType(this)"><span class="ti"><svg class="icono" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span class="tl" data-i18n="app.casa">Casa</span></div>
+          <div class="type-btn" data-type="pareja" onclick="selectType(this)"><span class="ti"><svg class="icono" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span class="tl" data-i18n="app.pareja">Pareja</span></div>
+          <div class="type-btn" data-type="otros" onclick="selectType(this)"><span class="ti"><svg class="icono" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="tl" data-i18n="app.otros">Otros</span></div>
         </div>
       </div>
       <div class="g2">
-        <div class="field span2"><label>Nombre del grupo</label><input type="text" id="groupName" maxlength="20" placeholder="ej: Vacaciones Ibiza 2026"></div>
-        <div class="field"><label>Fecha inicio</label><input type="date" id="dateStart"></div>
-        <div class="field"><label>Fecha fin</label><input type="date" id="dateEnd"></div>
+        <div class="field span2"><label data-i18n="app.nombre_del_grupo">Nombre del grupo</label><input type="text" id="groupName" maxlength="20" placeholder="ej: Vacaciones Ibiza 2026" data-i18n-placeholder="app.ej_vacaciones_ibiza_2026"></div>
+        <div class="field"><label data-i18n="app.fecha_inicio">Fecha inicio</label><input type="date" id="dateStart"></div>
+        <div class="field"><label data-i18n="app.fecha_fin">Fecha fin</label><input type="date" id="dateEnd"></div>
       </div>
       <div class="u-d-flex u-gap-8">
-        <button class="btn btn-outline u-f-1" onclick="hideNewGroupForm()">Cancelar</button>
-        <button class="btn btn-gold u-f-1" id="btnCrearGrupo" onclick="createGroup()">Crear Grupo</button>
+        <button class="btn btn-outline u-f-1" onclick="hideNewGroupForm()" data-i18n="app.cancelar">Cancelar</button>
+        <button class="btn btn-gold u-f-1" id="btnCrearGrupo" onclick="createGroup()" data-i18n="app.crear_grupo">Crear Grupo</button>
       </div>
     </div>
   </div>
@@ -150,18 +150,18 @@
     <div class="u-f-1 u-maxw-660 u-m-0-auto u-w-100p u-p-0-14 u-box-border-box">
       <!-- Una sola línea: volver, nombre del grupo (toca para cambiar de grupo) y menú del grupo -->
       <div class="det-fila">
-        <button type="button" class="det-icono" onclick="goBack()" title="Volver a mis grupos" aria-label="Volver"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
-        <button type="button" class="det-titulo" onclick="toggleGroupDropdown()" data-controla="groupDropdown" title="Cambiar de grupo">
+        <button type="button" class="det-icono" onclick="goBack()" title="Volver a mis grupos" aria-label="Volver" data-i18n-aria-label="app.volver" data-i18n-title="app.volver_a_mis_grupos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button type="button" class="det-titulo" onclick="toggleGroupDropdown()" data-controla="groupDropdown" title="Cambiar de grupo" data-i18n-title="app.cambiar_de_grupo">
           <span class="pg-header" id="detTitle"></span>
           <span id="detMeta"></span>
         </button>
-        <button type="button" class="det-icono" onclick="abrirMenuGrupo(event)" title="Opciones del grupo" aria-label="Opciones del grupo"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+        <button type="button" class="det-icono" onclick="abrirMenuGrupo(event)" title="Opciones del grupo" aria-label="Opciones del grupo" data-i18n-aria-label="app.opciones_del_grupo" data-i18n-title="app.opciones_del_grupo"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
       </div>
     </div>
   </div>
   <div id="menuGrupo" class="menu-grupo" style="display:none">
-    <button type="button" id="menuGrupoEditar" onclick="cerrarMenuGrupo();openEditGroupModal(currentGroupIdx)">Editar grupo</button>
-    <button type="button" id="menuGrupoSalir" class="peligro" onclick="cerrarMenuGrupo();openDeleteGroupModal(currentGroupIdx)">Salir del grupo</button>
+    <button type="button" id="menuGrupoEditar" onclick="cerrarMenuGrupo();openEditGroupModal(currentGroupIdx)" data-i18n="app.editar_grupo">Editar grupo</button>
+    <button type="button" id="menuGrupoSalir" class="peligro" onclick="cerrarMenuGrupo();openDeleteGroupModal(currentGroupIdx)" data-i18n="app.salir_del_grupo">Salir del grupo</button>
   </div>
 <main>
 <!-- Lo primero que se ve: tu saldo en este grupo y la acción principal -->
@@ -173,7 +173,7 @@
   <div class="sec-title u-cur-pointer u-sel-none u-ai-center u-jc-space-between" id="sec2" style="display:flex" onclick="toggleParticipantesSection()" data-controla="participantesSectionWrap">
   <div class="u-d-flex u-ai-center u-gap-8">
     <div class="num">2</div>
-    <h2>Participantes</h2>
+    <h2 data-i18n="app.participantes">Participantes</h2>
     <span class="u-c-gold-text u-fs-md u-fw-700 u-ml-4" id="participantesCounter"></span>
   </div>
   <svg class="u-tr-transform-_25s u-shrink-0" id="participantesChevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -185,12 +185,12 @@
     <div class="u-d-flex u-ai-center u-jc-space-between u-cur-pointer u-mb-8" onclick="toggleMemberList()" data-controla="memberListWrap">
       <div class="u-fs-xs u-c-text u-tt-uppercase u-ls-_8 u-fw-700">
         <svg class="u-va-middle u-mr-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
-        En este grupo <span class="u-c-gold-text u-ml-4" id="memberCount"></span>
+        <span data-i18n="app.en_este_grupo">En este grupo</span> <span class="u-c-gold-text u-ml-4" id="memberCount"></span>
       </div>
       <svg class="u-c-text u-tr-transform-_2s" id="memberChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
     </div>
     <div class="u-mb-12" id="memberListWrap" style="display:none">
-      <div class="chips" id="memberChips"><span class="u-c-muted u-fs-sm">Sin participantes aún...</span></div>
+      <div class="chips" id="memberChips"><span class="u-c-muted u-fs-sm" data-i18n="app.sin_participantes_aun">Sin participantes aún...</span></div>
     </div>
 
     <div class="dvd u-m-10-0"></div>
@@ -198,37 +198,37 @@
     <!-- Añadir participantes -->
     <div class="u-fs-xs u-c-text u-tt-uppercase u-ls-_8 u-fw-700 u-mb-10">
       <svg class="u-va-middle u-mr-4" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
-      Añadir participante
+      <span data-i18n="app.anadir_participante">Añadir participante</span>
     </div>
     <div class="u-d-flex u-gap-8 u-mb-10">
       <button type="button" class="btn btn-outline btn-metodo" onclick="toggleFriendPicker()">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        Mis amigos
+        <span data-i18n="app.mis_amigos">Mis amigos</span>
       </button>
       <button type="button" class="btn btn-outline btn-metodo" onclick="addFromContacts()" id="btnContacts">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        Contactos
+        <span data-i18n="app.contactos">Contactos</span>
       </button>
       <button type="button" class="btn btn-outline btn-metodo" onclick="toggleManualAdd()">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-        Manual
+        <span data-i18n="app.manual">Manual</span>
       </button>
     </div>
-    <button type="button" class="btn btn-outline btn-full u-m-0-0-10" onclick="abrirInvitar()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Invitar con enlace</button>
+    <button type="button" class="btn btn-outline btn-full u-m-0-0-10" onclick="abrirInvitar()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> <span data-i18n="app.invitar_con_enlace">Invitar con enlace</span></button>
 
     <!-- Panel amigos -->
     <div class="u-mb-10" id="friendPickerWrap" style="display:none">
-      <div class="u-fs-xs u-c-text u-tt-uppercase u-ls-_8 u-fw-700 u-mb-8">Seleccionar de mis amigos</div>
+      <div class="u-fs-xs u-c-text u-tt-uppercase u-ls-_8 u-fw-700 u-mb-8" data-i18n="app.seleccionar_de_mis_amigos">Seleccionar de mis amigos</div>
       <div class="u-wrap-wrap u-gap-8" id="friendPickerChips" style="display:flex">
-        <span class="u-c-muted u-fs-sm">Ve a Amigos y añade contactos primero</span>
+        <span class="u-c-muted u-fs-sm" data-i18n="app.ve_a_amigos_y_anade_contactos_primero">Ve a Amigos y añade contactos primero</span>
       </div>
     </div>
 
     <!-- Panel manual -->
     <div id="manualAddWrap" style="display:none;">
       <div class="add-row">
-        <div class="field u-mb-0"><input type="text" id="memberName" maxlength="20" placeholder="Nombre del participante" oninput="this.value=this.value.slice(0,20)" onkeydown="if(event.key==='Enter')addMember()"></div>
-        <button class="btn btn-gold u-shrink-0" onclick="addMember()">+ Añadir</button>
+        <div class="field u-mb-0"><input type="text" id="memberName" maxlength="20" placeholder="Nombre del participante" oninput="this.value=this.value.slice(0,20)" onkeydown="if(event.key==='Enter')addMember()" data-i18n-placeholder="app.nombre_del_participante"></div>
+        <button class="btn btn-gold u-shrink-0" onclick="addMember()" data-i18n="app.anadir">+ Añadir</button>
       </div>
     </div>
 
@@ -239,7 +239,7 @@
 <div class="sec-title u-cur-pointer u-sel-none u-ai-center u-jc-space-between" id="sec3" style="display:flex" onclick="toggleGastoSection()" data-controla="gastoSectionWrap">
   <div class="u-d-flex u-ai-center u-gap-8">
     <div class="num">3</div>
-    <h2>Registrar gasto</h2>
+    <h2 data-i18n="app.registrar_gasto">Registrar gasto</h2>
   </div>
   <svg class="u-tr-transform-_25s u-shrink-0" id="gastoChevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
 </div>
@@ -248,71 +248,71 @@
   <div class="card">
   <div class="g2">
     <div class="field span2">
-      <label>Descripción</label>
-      <input type="text" id="expDesc" placeholder="ej: Cena en restaurante">
+      <label data-i18n="app.descripcion">Descripción</label>
+      <input type="text" id="expDesc" placeholder="ej: Cena en restaurante" data-i18n-placeholder="app.ej_cena_en_restaurante">
     </div>
     <div class="field">
-      <label>Monto</label>
+      <label data-i18n="app.monto">Monto</label>
       <input type="number" id="expAmount" placeholder="0.00" min="0" step="0.01">
     </div>
     <div class="field">
-      <label>Divisa</label>
+      <label data-i18n="app.divisa">Divisa</label>
       <select id="expCurrency" onchange="toggleAddRate()">
-        <option value="EUR">€ EUR</option>
-        <option value="USD">$ USD</option>
-        <option value="GBP">£ GBP</option>
-        <option value="ARS">$ ARS</option>
+        <option value="EUR" data-i18n="app.eur">€ EUR</option>
+        <option value="USD" data-i18n="app.usd">$ USD</option>
+        <option value="GBP" data-i18n="app.gbp">£ GBP</option>
+        <option value="ARS" data-i18n="app.ars">$ ARS</option>
       </select>
     </div>
     
     <!-- Campo de Tasa de Cambio Manual -->
     <div class="field" id="addRateContainer" style="display:none;">
-      <label>Tasa de cambio (1€ = ?)</label>
-      <input type="number" id="expExchangeRate" placeholder="Ej: 1700" step="0.01">
+      <label data-i18n="app.tasa_de_cambio_1">Tasa de cambio (1€ = ?)</label>
+      <input type="number" id="expExchangeRate" placeholder="Ej: 1700" step="0.01" data-i18n-placeholder="app.ej_1700">
     </div>
 
     <div class="field">
-      <label>Categoría</label>
+      <label data-i18n="app.categoria">Categoría</label>
       <select id="expCat">
-        <option value="food">Comida</option>
-        <option value="transport">Transporte</option>
-        <option value="hotel">Alojamiento</option>
-        <option value="activity">Actividad</option>
-        <option value="other">Otro</option>
+        <option value="food" data-i18n="app.comida">Comida</option>
+        <option value="transport" data-i18n="app.transporte">Transporte</option>
+        <option value="hotel" data-i18n="app.alojamiento">Alojamiento</option>
+        <option value="activity" data-i18n="app.actividad">Actividad</option>
+        <option value="other" data-i18n="app.otro">Otro</option>
       </select>
     </div>
     <div class="field">
-      <label>¿Quién pagó?</label>
+      <label data-i18n="app.quien_pago">¿Quién pagó?</label>
       <select id="expPayer"></select>
     </div>
     <div class="field">
-      <label>Fecha</label>
+      <label data-i18n="app.fecha">Fecha</label>
       <input class="u-w-100p" type="date" id="expDate">
     </div>
     <div class="field">
-      <label>Ticket</label>
+      <label data-i18n="app.ticket">Ticket</label>
       <div class="u-d-flex u-ai-center u-jc-center u-pos-relative">
         <button class="u-pos-relative u-w-100p u-minh-alto-control u-bg-xbdf8a u-b-xc194b u-r-md u-p-10 u-cur-pointer u-c-gold-text u-tr-background-_2s u-ai-center u-jc-center u-gap-8" type="button" id="ocrBtn" onclick="toggleOcrPopover()"
           title="Adjuntar ticket"
-          style="display:flex">
+          style="display:flex" data-i18n-title="app.adjuntar_ticket">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          <span class="u-fs-sm u-fw-700">Adjuntar</span>
+          <span class="u-fs-sm u-fw-700" data-i18n="app.adjuntar">Adjuntar</span>
           <span class="u-pos-absolute u-top-4 u-right-4 u-w-7 u-h-7 u-bg-success u-r-50p u-b-1_5-solid-dark" id="ocrDot" style="display:none"></span>
         </button>
         <input type="file" id="ocrFile" accept="image/*" style="display:none" onchange="handleOCRFile(event)">
         <!-- Popover -->
         <div class="u-pos-absolute u-top-xeaba4 u-right-0 u-z-8000 u-bg-dark3 u-b-1-solid-border u-r-md u-p-10 u-w-220 u-maxw-x9e4af u-box-border-box u-sh-shadow" id="ocrPopover" style="display:none">
           <div class="u-d-flex u-ai-center u-gap-8">
-            <img class="u-w-36 u-h-36 u-fit-cover u-r-sm u-b-1-solid-border u-shrink-0" id="ocrPreview" alt="Foto del ticket">
+            <img class="u-w-36 u-h-36 u-fit-cover u-r-sm u-b-1-solid-border u-shrink-0" id="ocrPreview" alt="Foto del ticket" data-i18n-alt="app.foto_del_ticket">
             <div class="u-f-1 u-minw-0">
               <div class="u-c-text u-fs-xs u-fw-700 u-ws-nowrap u-ov-hidden u-tov-ellipsis" id="ocrFileName"></div>
-              <div class="u-c-gold-text u-fs-2xs" id="ocrLoading" style="display:none"><span class="ocr-spinner u-d-inline-block u-w-10 u-h-10 u-va-1"></span> Extrayendo...</div>
-              <div class="u-c-success u-fs-2xs" id="ocrSuccess" style="display:none"><svg class="icono" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Datos extraídos</div>
+              <div class="u-c-gold-text u-fs-2xs" id="ocrLoading" style="display:none"><span class="ocr-spinner u-d-inline-block u-w-10 u-h-10 u-va-1"></span> <span data-i18n="app.extrayendo">Extrayendo...</span></div>
+              <div class="u-c-success u-fs-2xs" id="ocrSuccess" style="display:none"><svg class="icono" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> <span data-i18n="app.datos_extraidos">Datos extraídos</span></div>
             </div>
-            <button class="u-bg-none u-b-none u-c-danger u-cur-pointer u-fs-base u-shrink-0" onclick="clearOCR()" title="Quitar" aria-label="Quitar"><svg class="icono" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+            <button class="u-bg-none u-b-none u-c-danger u-cur-pointer u-fs-base u-shrink-0" onclick="clearOCR()" title="Quitar" aria-label="Quitar" data-i18n-aria-label="app.quitar" data-i18n-title="app.quitar"><svg class="icono" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
           </div>
           <button class="u-w-100p u-mt-8 u-bg-x6ed30 u-b-x1b470 u-r-sm u-p-4 u-c-gold-text u-fs-xs u-cur-pointer u-fw-700" onclick="document.getElementById('ocrFile').click()">
-            <svg class="icono" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Cambiar archivo
+            <svg class="icono" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> <span data-i18n="app.cambiar_archivo">Cambiar archivo</span>
           </button>
         </div>
       </div>
@@ -321,16 +321,16 @@
 
   <div class="field">
     <div class="u-d-flex u-ai-center u-jc-space-between u-mb-8">
-      <label class="u-mb-0">¿Para quiénes?</label>
-      <button class="btn btn-sm btn-outline u-fs-xs u-p-4-10" onclick="toggleSelectAll()" id="btnSelectAll"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Todos</button>
+      <label class="u-mb-0" data-i18n="app.para_quienes">¿Para quiénes?</label>
+      <button class="btn btn-sm btn-outline u-fs-xs u-p-4-10" onclick="toggleSelectAll()" id="btnSelectAll"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> <span data-i18n="app.todos">Todos</span></button>
     </div>
     <div class="chips u-mt-4" id="involvedChips">
-      <span class="u-c-muted u-fs-sm">Primero añade participantes</span>
+      <span class="u-c-muted u-fs-sm" data-i18n="app.primero_anade_participantes">Primero añade participantes</span>
     </div>
   </div>
 
   <div class="u-h-8"></div>
-  <button class="btn btn-gold btn-full" id="btnGuardarGasto" onclick="addExpense()">Guardar Gasto</button>
+  <button class="btn btn-gold btn-full" id="btnGuardarGasto" onclick="addExpense()" data-i18n="app.guardar_gasto">Guardar Gasto</button>
 </div>
 </div>
 
@@ -338,7 +338,7 @@
   <div class="sec-title u-cur-pointer u-sel-none u-ai-center u-jc-space-between" id="sec4" style="display:flex" onclick="toggleGastosListSection()" data-controla="gastosListSectionWrap">
   <div class="u-d-flex u-ai-center u-gap-8">
     <div class="num">4</div>
-    <h2>Lista de gastos</h2>
+    <h2 data-i18n="app.lista_de_gastos">Lista de gastos</h2>
     <span class="u-c-gold-text u-fs-md u-fw-700 u-ml-4" id="gastosCounter"></span>
   </div>
   <svg class="u-tr-transform-_25s u-shrink-0" id="gastosListChevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -346,10 +346,10 @@
   <div id="gastosListSectionWrap" style="display:none">
   <div class="card">
     <div class="stat-row" id="summaryGrid" style="display:none">
-      <div class="stat-box"><div class="stat-v" id="statTotal">$0</div><div class="stat-l">Total</div></div>
-      <div class="stat-box"><div class="stat-v" id="statPP">$0</div><div class="stat-l">Por persona</div></div>
+      <div class="stat-box"><div class="stat-v" id="statTotal">$0</div><div class="stat-l" data-i18n="app.total">Total</div></div>
+      <div class="stat-box"><div class="stat-v" id="statPP">$0</div><div class="stat-l" data-i18n="app.por_persona">Por persona</div></div>
     </div>
-    <div id="expenseList"><div class="no-items"><div class="ni"><svg class="u-c-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div>Sin gastos registrados</div></div></div>
+    <div id="expenseList"><div class="no-items"><div class="ni"><svg class="u-c-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div data-i18n="app.sin_gastos_registrados">Sin gastos registrados</div></div></div>
   </div>
 </div>
 
@@ -359,19 +359,19 @@
   <div class="sec-title u-cur-pointer u-sel-none u-ai-center u-jc-space-between" id="sec5" style="display:flex" onclick="toggleCuentasSection()" data-controla="cuentasSectionWrap">
   <div class="u-d-flex u-ai-center u-gap-8">
     <div class="num">5</div>
-    <h2>Cuentas finales</h2>
+    <h2 data-i18n="app.cuentas_finales">Cuentas finales</h2>
   </div>
   <svg class="u-tr-transform-_25s u-shrink-0" id="cuentasChevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
 </div>
   <div id="cuentasSectionWrap" style="display:none">
   <div class="card">
-    <div class="u-fs-xs u-c-text u-tt-uppercase u-ls-_8 u-fw-700 u-mb-8">Balance</div>
-    <div id="balanceList"><div class="no-items"><div class="ni"><svg class="u-c-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div>Sin datos</div></div></div>
+    <div class="u-fs-xs u-c-text u-tt-uppercase u-ls-_8 u-fw-700 u-mb-8" data-i18n="app.balance">Balance</div>
+    <div id="balanceList"><div class="no-items"><div class="ni"><svg class="u-c-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div data-i18n="app.sin_datos">Sin datos</div></div></div>
     <div class="dvd"></div>
-    <div class="u-fs-xs u-c-text u-tt-uppercase u-ls-_8 u-fw-700 u-mb-10">Quién paga a quién</div>
-    <div id="debtList"><div class="no-items"><div class="ni"><svg class="icono" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></div><div>Pulsa calcular para ver</div></div></div>
+    <div class="u-fs-xs u-c-text u-tt-uppercase u-ls-_8 u-fw-700 u-mb-10" data-i18n="app.quien_paga_a_quien">Quién paga a quién</div>
+    <div id="debtList"><div class="no-items"><div class="ni"><svg class="icono" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></div><div data-i18n="app.pulsa_calcular_para_ver">Pulsa calcular para ver</div></div></div>
     <div class="u-h-10"></div>
-    <button class="btn btn-outline btn-full" id="btnCalcularDeudas" onclick="calcDebts()"><svg class="icono" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Actualizar cuentas</button>
+    <button class="btn btn-outline btn-full" id="btnCalcularDeudas" onclick="calcDebts()"><svg class="icono" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> <span data-i18n="app.actualizar_cuentas">Actualizar cuentas</span></button>
   </div>
 </div>
 
@@ -379,7 +379,7 @@
   <div class="sec-title u-cur-pointer u-sel-none u-ai-center u-jc-space-between" id="secPagos" style="display:flex" onclick="togglePagosSection()" data-controla="pagosSectionWrap">
   <div class="u-d-flex u-ai-center u-gap-8">
     <div class="num">6</div>
-    <h2>Pagos realizados</h2>
+    <h2 data-i18n="app.pagos_realizados">Pagos realizados</h2>
     <span class="u-c-gold-text u-fs-md u-fw-700 u-ml-4" id="pagosCounter"></span>
   </div>
   <svg class="u-tr-transform-_25s u-shrink-0" id="pagosChevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -393,17 +393,17 @@
   <div class="sec-title u-cur-pointer u-sel-none u-ai-center u-jc-space-between" id="sec6" style="display:flex" onclick="toggleResumenSection()" data-controla="resumenSectionWrap">
   <div class="u-d-flex u-ai-center u-gap-8">
     <div class="num">7</div>
-    <h2>Compartir resumen</h2>
+    <h2 data-i18n="app.compartir_resumen">Compartir resumen</h2>
   </div>
   <svg class="u-tr-transform-_25s u-shrink-0" id="resumenChevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
 </div>
   <div id="resumenSectionWrap" style="display:none">
   <div class="card">
-    <div class="u-fs-xs u-c-text u-tt-uppercase u-ls-_8 u-fw-700 u-mb-8">Resumen de cuentas</div>
+    <div class="u-fs-xs u-c-text u-tt-uppercase u-ls-_8 u-fw-700 u-mb-8" data-i18n="app.resumen_de_cuentas">Resumen de cuentas</div>
     <div class="u-bg-dark2 u-b-1-solid-line u-r-md u-p-10-12 u-c-text2 u-fs-sm u-lh-1_5 u-mb-14 u-ws-pre-line u-maxh-180 u-ov-auto" id="resumenVista"></div>
-    <button type="button" class="btn btn-gold btn-full u-mb-10" onclick="compartirResumen()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> Compartir resumen</button>
+    <button type="button" class="btn btn-gold btn-full u-mb-10" onclick="compartirResumen()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> <span data-i18n="app.compartir_resumen">Compartir resumen</span></button>
     <div class="u-d-flex u-gap-10">
-      <button type="button" class="btn btn-whatsapp u-f-1" onclick="abrirWhatsApp(textoResumen())"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg> WhatsApp</button>
+      <button type="button" class="btn btn-whatsapp u-f-1" onclick="abrirWhatsApp(textoResumen())"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg> <span data-i18n="app.whatsapp">WhatsApp</span></button>
       <button type="button" class="btn btn-outline u-f-1" onclick="exportarPDF()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> PDF</button>
     </div>
   </div>
@@ -412,7 +412,7 @@
 <div class="sec-title u-cur-pointer u-sel-none u-ai-center u-jc-space-between" id="sec7" style="display:flex" onclick="abrirChat()">
   <div class="u-d-flex u-ai-center u-gap-8">
     <div class="num">8</div>
-    <h2>Chat del grupo</h2>
+    <h2 data-i18n="app.chat_del_grupo">Chat del grupo</h2>
     <span class="u-bg-danger-strong u-c-fff u-fs-xs u-fw-900 u-r-md u-p-2-8 u-ml-2" id="chatBadge" style="display:none"></span>
   </div>
   <svg class="u-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
@@ -425,7 +425,7 @@
   <div class="det-bar">
     <div class="u-f-1 u-maxw-660 u-m-0-auto u-w-100p u-p-0-14 u-box-border-box">
       <div class="u-d-flex u-ai-center u-gap-6">
-        <button type="button" class="det-icono" onclick="goBackToGroup()" title="Volver al grupo" aria-label="Volver al grupo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button type="button" class="det-icono" onclick="goBackToGroup()" title="Volver al grupo" aria-label="Volver al grupo" data-i18n-aria-label="app.volver_al_grupo" data-i18n-title="app.volver_al_grupo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
         <div class="u-ov-hidden">
           <div class="pg-header u-mb-0 u-fs-lg u-ws-nowrap u-ov-hidden u-tov-ellipsis" id="gastoTitle"></div>
           <div class="u-fs-xs u-c-muted" id="gastoMeta"></div>
@@ -441,44 +441,44 @@
 <div class="page" id="page-amigos">
   <div class="det-bar">
     <div class="u-f-1 u-maxw-660 u-m-0-auto u-w-100p u-p-0-14 u-box-border-box">
-      <div class="pg-header u-mb-0">Amigos</div>
-      <div class="pg-sub u-m-0 u-c-text">Contactos con quienes compartes gastos</div>
+      <div class="pg-header u-mb-0" data-i18n="app.amigos">Amigos</div>
+      <div class="pg-sub u-m-0 u-c-text" data-i18n="app.contactos_con_quienes_compartes_gastos">Contactos con quienes compartes gastos</div>
     </div>
   </div>
 <main>
   <div class="card u-mb-14">
     <div class="u-d-flex u-ai-center u-jc-space-between u-gap-10 u-mb-12">
-      <div class="u-fs-xs u-c-text u-tt-uppercase u-ls-_8 u-fw-700"><svg class="icono" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg> Nuevo amigo</div>
+      <div class="u-fs-xs u-c-text u-tt-uppercase u-ls-_8 u-fw-700"><svg class="icono" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg> <span data-i18n="app.nuevo_amigo">Nuevo amigo</span></div>
       <button class="u-bg-dark3 u-b-1-solid-line u-r-sm u-p-8-12 u-c-text u-fs-sm u-cur-pointer u-ai-center u-gap-6" type="button" id="btnAmigoContactos" onclick="rellenarAmigoDesdeContactos()" style="display:none">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        Contactos
+        <span data-i18n="app.contactos">Contactos</span>
       </button>
     </div>
     <div class="g2">
       <div class="field">
-        <label>Nombre</label>
-       <input type="text" id="friendName" maxlength="20" placeholder="Nombre" onkeydown="if(event.key==='Enter')addFriend()" oninput="this.value=this.value.slice(0,20)">
+        <label data-i18n="app.nombre">Nombre</label>
+       <input type="text" id="friendName" maxlength="20" placeholder="Nombre" onkeydown="if(event.key==='Enter')addFriend()" oninput="this.value=this.value.slice(0,20)" data-i18n-placeholder="app.nombre">
       </div>
       <div class="field">
-        <label>Apellido</label>
-        <input type="text" id="friendLastName" maxlength="20" placeholder="Apellido" oninput="this.value=this.value.slice(0,20)">
+        <label data-i18n="app.apellido">Apellido</label>
+        <input type="text" id="friendLastName" maxlength="20" placeholder="Apellido" oninput="this.value=this.value.slice(0,20)" data-i18n-placeholder="app.apellido">
       </div>
     </div>
-    <div class="field"><label>Email (opcional)</label><input type="email" id="friendEmail" placeholder="amigo@email.com"></div>
-    <div class="field"><label>Teléfono (opcional)</label><input type="tel" id="friendPhone" placeholder="+34 600 000 000"></div>
+    <div class="field"><label data-i18n="app.email_opcional">Email (opcional)</label><input type="email" id="friendEmail" placeholder="amigo@email.com" data-i18n-placeholder="app.amigo_email_com"></div>
+    <div class="field"><label data-i18n="app.telefono_opcional">Teléfono (opcional)</label><input type="tel" id="friendPhone" placeholder="+34 600 000 000"></div>
     <div class="field">
-      <label>Vincular a un grupo (opcional)</label>
+      <label data-i18n="app.vincular_a_un_grupo_opcional">Vincular a un grupo (opcional)</label>
       <select id="friendGroupLink">
-        <option value="">— Sin vincular —</option>
+        <option value="" data-i18n="app.sin_vincular">— Sin vincular —</option>
       </select>
     </div>
     <div class="u-d-flex u-gap-8">
       <!-- «Limpiar» solo aparece cuando hay algo escrito (p. ej. cargado desde Contactos) -->
-      <button type="button" class="btn btn-outline" id="btnLimpiarAmigo" style="display:none" onclick="limpiarFormAmigo()">Limpiar</button>
-      <button class="btn btn-gold u-f-1" onclick="addFriend()">+ Añadir Amigo</button>
+      <button type="button" class="btn btn-outline" id="btnLimpiarAmigo" style="display:none" onclick="limpiarFormAmigo()" data-i18n="app.limpiar">Limpiar</button>
+      <button class="btn btn-gold u-f-1" onclick="addFriend()" data-i18n="app.anadir_amigo">+ Añadir Amigo</button>
     </div>
   </div>
-  <div id="friendsList"><div class="no-items"><div class="ni"><svg class="u-c-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div>Sin amigos añadidos aún</div></div></div>
+  <div id="friendsList"><div class="no-items"><div class="ni"><svg class="u-c-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div data-i18n="app.sin_amigos_anadidos_aun">Sin amigos añadidos aún</div></div></div>
 </main>
 </div>
 
@@ -486,20 +486,20 @@
 <div class="page" id="page-actividad">
   <div class="det-bar">
     <div class="u-f-1 u-maxw-660 u-m-0-auto u-w-100p u-p-0-14 u-box-border-box">
-      <div class="pg-header u-mb-0">Actividad</div>
-      <div class="pg-sub u-m-0" id="activitySubtitle">Últimas acciones en tus grupos</div>
+      <div class="pg-header u-mb-0" data-i18n="app.actividad">Actividad</div>
+      <div class="pg-sub u-m-0" id="activitySubtitle" data-i18n="app.ultimas_acciones_en_tus_grupos">Últimas acciones en tus grupos</div>
     </div>
   </div>
 <main>
-  <div id="activityList"><div class="no-items"><div class="ni"><svg class="u-c-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div>Sin actividad reciente</div></div></div>
+  <div id="activityList"><div class="no-items"><div class="ni"><svg class="u-c-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div data-i18n="app.sin_actividad_reciente">Sin actividad reciente</div></div></div>
 </main>
 </div>
 
 <!-- ═══════════════════════════════════ PAGE: CUENTA ═══ -->
 <!-- Foto ampliada (como en Instagram): la tuya en Cuenta y la de un amigo en su ficha -->
 <div class="modal-overlay foto-perfil-capa" id="fotoPerfilModal" style="display:none" onclick="cerrarFotoPerfil()">
-  <div class="foto-perfil-caja" role="dialog" aria-modal="true" aria-label="Foto en grande" tabindex="-1">
-    <img id="fotoPerfilGrande" class="foto-perfil-grande" alt="Foto de perfil">
+  <div class="foto-perfil-caja" role="dialog" aria-modal="true" aria-label="Foto en grande" tabindex="-1" data-i18n-aria-label="app.foto_en_grande">
+    <img id="fotoPerfilGrande" class="foto-perfil-grande" alt="Foto de perfil" data-i18n-alt="app.foto_de_perfil">
     <div id="fotoPerfilInicial" class="foto-perfil-grande foto-perfil-inicial" style="display:none" aria-hidden="true"></div>
   </div>
 </div>
@@ -509,64 +509,64 @@
   <div class="profile-hero">
     <div class="avatar-wrap">
       <div id="avatarDisplay" class="avatar-placeholder"><svg class="icono" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-      <div class="avatar-edit" onclick="document.getElementById('avatarFile').click()" aria-label="Cambiar foto"><svg class="icono" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></div>
+      <div class="avatar-edit" onclick="document.getElementById('avatarFile').click()" aria-label="Cambiar foto" data-i18n-aria-label="app.cambiar_foto"><svg class="icono" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></div>
       <input type="file" id="avatarFile" accept="image/*" onchange="handleAvatarChange(event)">
     </div>
-    <div class="profile-name" id="profileDisplayName">Tu Nombre</div>
-    <div class="profile-email" id="profileDisplayEmail">tu.email@gmail.com</div>
-    <div class="aviso-foto" id="avisoFotoPerfil" style="display:none">Tu foto la ven tus grupos y tus amigos · <button type="button" class="enlace-quitar" id="btnQuitarFoto" onclick="quitarFotoPerfil()">Quitar foto</button></div>
+    <div class="profile-name" id="profileDisplayName" data-i18n="app.tu_nombre">Tu Nombre</div>
+    <div class="profile-email" id="profileDisplayEmail" data-i18n="app.tu_email_gmail_com">tu.email@gmail.com</div>
+    <div class="aviso-foto" id="avisoFotoPerfil" style="display:none"><span data-i18n="app.tu_foto_la_ven_tus_grupos_y_tus_amigos">Tu foto la ven tus grupos y tus amigos ·</span> <button type="button" class="enlace-quitar" id="btnQuitarFoto" onclick="quitarFotoPerfil()" data-i18n="app.quitar_foto">Quitar foto</button></div>
   </div>
 
   <!-- Ajustes de la cuenta: cada fila (en su tarjeta) abre su ventana -->
   <div class="lista-ajustes">
     <button type="button" class="fila-ajuste" id="btnMisDatos" onclick="abrirVentanaCuenta('modalMisDatos')" aria-haspopup="dialog">
       <span class="fila-ajuste-icono"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-      <span class="fila-aviso-texto"><span class="fila-aviso-titulo">Mis datos</span><span class="fila-aviso-desc" id="resumenMisDatos">Nombre, email y teléfono</span></span>
+      <span class="fila-aviso-texto"><span class="fila-aviso-titulo" data-i18n="app.mis_datos">Mis datos</span><span class="fila-aviso-desc" id="resumenMisDatos" data-i18n="app.nombre_email_y_telefono">Nombre, email y teléfono</span></span>
       <svg class="fila-ajuste-flecha" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
     </button>
     <button type="button" class="fila-ajuste" id="btnCobros" onclick="abrirVentanaCuenta('modalCobros')" aria-haspopup="dialog">
       <span class="fila-ajuste-icono"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
-      <span class="fila-aviso-texto"><span class="fila-aviso-titulo">Datos de cobro</span><span class="fila-aviso-desc" id="readCobro">Sin configurar</span></span>
+      <span class="fila-aviso-texto"><span class="fila-aviso-titulo" data-i18n="app.datos_de_cobro">Datos de cobro</span><span class="fila-aviso-desc" id="readCobro" data-i18n="app.sin_configurar">Sin configurar</span></span>
       <svg class="fila-ajuste-flecha" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
     </button>
     <button type="button" class="fila-ajuste" id="btnApariencia" onclick="abrirVentanaCuenta('modalApariencia')" aria-haspopup="dialog">
       <span class="fila-ajuste-icono"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span>
-      <span class="fila-aviso-texto"><span class="fila-aviso-titulo">Apariencia</span><span class="fila-aviso-desc" id="resumenTema">Automático</span></span>
+      <span class="fila-aviso-texto"><span class="fila-aviso-titulo" data-i18n="app.apariencia">Apariencia</span><span class="fila-aviso-desc" id="resumenTema" data-i18n="app.automatico">Automático</span></span>
       <svg class="fila-ajuste-flecha" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
     </button>
     <button type="button" class="fila-ajuste" id="btnIdioma" onclick="abrirVentanaCuenta('modalIdioma')" aria-haspopup="dialog">
       <span class="fila-ajuste-icono"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
-      <span class="fila-aviso-texto"><span class="fila-aviso-titulo" data-i18n="idioma.titulo">Idioma</span><span class="fila-aviso-desc" id="resumenIdioma">Automático (Español)</span></span>
+      <span class="fila-aviso-texto"><span class="fila-aviso-titulo" data-i18n="idioma.titulo">Idioma</span><span class="fila-aviso-desc" id="resumenIdioma" data-i18n="app.automatico_espanol">Automático (Español)</span></span>
       <svg class="fila-ajuste-flecha" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
     </button>
     <button type="button" class="fila-ajuste" id="btnAvisos" onclick="abrirAvisos()" aria-haspopup="dialog">
       <span class="fila-ajuste-icono"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
-      <span class="fila-aviso-texto"><span class="fila-aviso-titulo">Notificaciones</span><span class="fila-aviso-desc" id="avisosResumen">Elige qué avisos recibir</span></span>
+      <span class="fila-aviso-texto"><span class="fila-aviso-titulo" data-i18n="app.notificaciones">Notificaciones</span><span class="fila-aviso-desc" id="avisosResumen" data-i18n="app.elige_que_avisos_recibir">Elige qué avisos recibir</span></span>
       <svg class="fila-ajuste-flecha" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
     </button>
   </div>
 
   <!-- Mis grupos y mis amigos: llevan a su sección -->
   <div class="accesos-cuenta">
-    <button type="button" class="acceso-cuenta" onclick="irAPantalla('page-grupos')"><span class="fila-ajuste-icono"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span><span class="acceso-texto"><span class="acceso-num" id="statGroups">0</span><span class="acceso-nombre">Grupos</span></span></button>
-    <button type="button" class="acceso-cuenta" onclick="irAPantalla('page-amigos')"><span class="fila-ajuste-icono"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="acceso-texto"><span class="acceso-num" id="statFriends">0</span><span class="acceso-nombre">Amigos</span></span></button>
+    <button type="button" class="acceso-cuenta" onclick="irAPantalla('page-grupos')"><span class="fila-ajuste-icono"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span><span class="acceso-texto"><span class="acceso-num" id="statGroups">0</span><span class="acceso-nombre" data-i18n="app.grupos">Grupos</span></span></button>
+    <button type="button" class="acceso-cuenta" onclick="irAPantalla('page-amigos')"><span class="fila-ajuste-icono"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="acceso-texto"><span class="acceso-num" id="statFriends">0</span><span class="acceso-nombre" data-i18n="app.amigos">Amigos</span></span></button>
   </div>
 
   <div class="card u-mt-12">
-    <div class="u-fs-xs u-c-text u-tt-uppercase u-ls-_8 u-fw-700 u-mb-12"><svg class="u-va-middle u-mr-4" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Opciones</div>
-    <button class="btn btn-outline btn-full" onclick="handleLogout()">Cerrar sesión</button>
+    <div class="u-fs-xs u-c-text u-tt-uppercase u-ls-_8 u-fw-700 u-mb-12"><svg class="u-va-middle u-mr-4" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> <span data-i18n="app.opciones">Opciones</span></div>
+    <button class="btn btn-outline btn-full" onclick="handleLogout()" data-i18n="app.cerrar_sesion">Cerrar sesión</button>
     <div class="u-d-flex u-jc-center u-gap-18 u-mt-16">
-      <button type="button" class="enlace-peligro" onclick="abrirBorrado('datos')">Borrar mis datos</button>
-      <button type="button" class="enlace-peligro" onclick="abrirBorrado('cuenta')">Eliminar mi cuenta</button>
+      <button type="button" class="enlace-peligro" onclick="abrirBorrado('datos')" data-i18n="app.borrar_mis_datos">Borrar mis datos</button>
+      <button type="button" class="enlace-peligro" onclick="abrirBorrado('cuenta')" data-i18n="app.eliminar_mi_cuenta">Eliminar mi cuenta</button>
     </div>
   </div>
 
-  <nav class="enlaces-legales" aria-label="Información legal">
-    <a href="privacidad.html" onclick="recordarVolverACuenta()">Política de privacidad</a>
+  <nav class="enlaces-legales" aria-label="Información legal" data-i18n-aria-label="app.informacion_legal">
+    <a href="privacidad.html" onclick="recordarVolverACuenta()" data-i18n="app.politica_de_privacidad">Política de privacidad</a>
     <span aria-hidden="true">·</span>
-    <a href="terminos.html" onclick="recordarVolverACuenta()">Términos y condiciones</a>
+    <a href="terminos.html" onclick="recordarVolverACuenta()" data-i18n="app.terminos_y_condiciones">Términos y condiciones</a>
   </nav>
-  <p class="version-app" id="versionApp">VakaPay · versión web</p>
+  <p class="version-app" id="versionApp" data-i18n="app.vakapay_version_web">VakaPay · versión web</p>
 </main>
 </div>
 
@@ -574,88 +574,88 @@
 <div class="modal-overlay" id="editModal" onclick="if(event.target===this)closeEditModal()">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
-    <button class="modal-close u-c-text" onclick="closeEditModal()"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Cerrar</button>
-    <div class="modal-title"><svg class="u-va-middle u-mr-6" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Editar Gasto</div>
+    <button class="modal-close u-c-text" onclick="closeEditModal()"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> <span data-i18n="app.cerrar">Cerrar</span></button>
+    <div class="modal-title"><svg class="u-va-middle u-mr-6" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><span data-i18n="app.editar_gasto">Editar Gasto</span></div>
 
     <div class="field">
-      <label>Descripción</label>
-      <input type="text" id="editDesc" placeholder="Descripción del gasto">
+      <label data-i18n="app.descripcion">Descripción</label>
+      <input type="text" id="editDesc" placeholder="Descripción del gasto" data-i18n-placeholder="app.descripcion_del_gasto">
     </div>
 
     <div class="g2">
       <div class="field">
-        <label>Monto</label>
+        <label data-i18n="app.monto">Monto</label>
         <input type="number" id="editAmount" placeholder="0.00" min="0" step="0.01">
       </div>
       <div class="field">
-        <label>Categoría</label>
+        <label data-i18n="app.categoria">Categoría</label>
         <select id="editCat">
-          <option value="food">Comida</option>
-          <option value="transport">Transporte</option>
-          <option value="hotel">Alojamiento</option>
-          <option value="activity">Actividad</option>
-          <option value="other">Otro</option>
+          <option value="food" data-i18n="app.comida">Comida</option>
+          <option value="transport" data-i18n="app.transporte">Transporte</option>
+          <option value="hotel" data-i18n="app.alojamiento">Alojamiento</option>
+          <option value="activity" data-i18n="app.actividad">Actividad</option>
+          <option value="other" data-i18n="app.otro">Otro</option>
         </select>
       </div>
     </div>
 
     <div class="field">
-      <label>Moneda</label>
+      <label data-i18n="app.moneda">Moneda</label>
       <div class="u-d-flex u-gap-6 u-wrap-wrap">
-        <button type="button" class="currency-chip active" data-currency="EUR" onclick="selectEditCurrency(this)">€ EUR</button>
-        <button type="button" class="currency-chip" data-currency="USD" onclick="selectEditCurrency(this)">$ USD</button>
-        <button type="button" class="currency-chip" data-currency="GBP" onclick="selectEditCurrency(this)">£ GBP</button>
-        <button type="button" class="currency-chip" data-currency="ARS" onclick="selectEditCurrency(this)">$ ARS</button>
+        <button type="button" class="currency-chip active" data-currency="EUR" onclick="selectEditCurrency(this)" data-i18n="app.eur">€ EUR</button>
+        <button type="button" class="currency-chip" data-currency="USD" onclick="selectEditCurrency(this)" data-i18n="app.usd">$ USD</button>
+        <button type="button" class="currency-chip" data-currency="GBP" onclick="selectEditCurrency(this)" data-i18n="app.gbp">£ GBP</button>
+        <button type="button" class="currency-chip" data-currency="ARS" onclick="selectEditCurrency(this)" data-i18n="app.ars">$ ARS</button>
       </div>
       <input type="hidden" id="editCurrency" value="EUR">
     </div>
 
     <div class="field" id="editRateContainer" style="display:none;">
-      <label>Tasa de cambio (1€ = ?)</label>
-      <input type="number" id="editExchangeRate" placeholder="Ej: 1700" step="0.01">
-      <small class="u-c-muted u-fs-xs">Define cuántos pesos equivalen a 1 Euro</small>
+      <label data-i18n="app.tasa_de_cambio_1">Tasa de cambio (1€ = ?)</label>
+      <input type="number" id="editExchangeRate" placeholder="Ej: 1700" step="0.01" data-i18n-placeholder="app.ej_1700">
+      <small class="u-c-muted u-fs-xs" data-i18n="app.define_cuantos_pesos_equivalen_a_1_eur">Define cuántos pesos equivalen a 1 Euro</small>
     </div>
 
     <!-- Cada campo en su fila: en la ventana de edición, a dos columnas, el año de la fecha se cortaba -->
     <div class="field">
-      <label>¿Quién pagó?</label>
+      <label data-i18n="app.quien_pago">¿Quién pagó?</label>
       <select id="editPayer"></select>
     </div>
     <div class="field">
-      <label>Fecha</label>
+      <label data-i18n="app.fecha">Fecha</label>
       <input class="u-w-100p" type="date" id="editDate">
     </div>
 
     <div class="field">
-      <label>Comprobante</label>
+      <label data-i18n="app.comprobante">Comprobante</label>
       <div class="u-d-flex u-gap-8 u-ai-center u-bg-dark3 u-b-1-solid-border u-r-md u-p-8-12">
         <button class="u-pos-relative u-shrink-0 u-bg-xbdf8a u-b-xc194b u-r-sm u-p-6-12 u-cur-pointer u-fs-base u-c-gold-text u-fw-700" type="button" id="editOcrBtn" onclick="toggleEditOcrPopover()"
          >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Adjuntar
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> <span data-i18n="app.adjuntar">Adjuntar</span>
           <span class="u-pos-absolute u-top-3 u-right-3 u-w-7 u-h-7 u-bg-success u-r-50p u-b-1_5-solid-dark" id="editOcrDot" style="display:none"></span>
         </button>
         <input type="file" id="editOcrFile" accept="image/*" style="display:none" onchange="handleEditOCRFile(event)">
         <div class="u-f-1 u-ov-hidden" id="editOcrFileInfo">
-          <div class="u-c-muted u-fs-xs u-ws-nowrap u-ov-hidden u-tov-ellipsis" id="editOcrFileName">Sin comprobante</div>
-          <div class="u-c-gold-text u-fs-2xs" id="editOcrLoading" style="display:none"><span class="ocr-spinner u-d-inline-block u-w-10 u-h-10 u-va-1"></span> Extrayendo...</div>
-          <div class="u-c-success u-fs-2xs" id="editOcrSuccess" style="display:none"><svg class="icono" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Extraído</div>
+          <div class="u-c-muted u-fs-xs u-ws-nowrap u-ov-hidden u-tov-ellipsis" id="editOcrFileName" data-i18n="app.sin_comprobante">Sin comprobante</div>
+          <div class="u-c-gold-text u-fs-2xs" id="editOcrLoading" style="display:none"><span class="ocr-spinner u-d-inline-block u-w-10 u-h-10 u-va-1"></span> <span data-i18n="app.extrayendo">Extrayendo...</span></div>
+          <div class="u-c-success u-fs-2xs" id="editOcrSuccess" style="display:none"><svg class="icono" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> <span data-i18n="app.extraido">Extraído</span></div>
         </div>
-        <img class="u-w-32 u-h-32 u-fit-cover u-r-sm u-b-1-solid-border u-shrink-0" id="editOcrPreview" alt="Foto del ticket" style="display:none">
-        <button class="u-bg-none u-c-muted u-cur-pointer u-fs-sm u-shrink-0 u-p-2-4 u-b-1-solid-border u-r-sm" onclick="clearEditOCR()" id="editOcrClearBtn" style="display:none" title="Quitar"><svg class="icono" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        <img class="u-w-32 u-h-32 u-fit-cover u-r-sm u-b-1-solid-border u-shrink-0" id="editOcrPreview" alt="Foto del ticket" style="display:none" data-i18n-alt="app.foto_del_ticket">
+        <button class="u-bg-none u-c-muted u-cur-pointer u-fs-sm u-shrink-0 u-p-2-4 u-b-1-solid-border u-r-sm" onclick="clearEditOCR()" id="editOcrClearBtn" style="display:none" title="Quitar" data-i18n-title="app.quitar"><svg class="icono" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
     </div>
 
     <div class="field">
       <div class="u-d-flex u-ai-center u-jc-space-between u-mb-8">
-        <label class="u-mb-0">¿Para quiénes?</label>
-        <button class="btn btn-sm btn-outline u-fs-xs u-p-4-10" onclick="toggleEditSelectAll()" id="btnEditSelectAll"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Todos</button>
+        <label class="u-mb-0" data-i18n="app.para_quienes">¿Para quiénes?</label>
+        <button class="btn btn-sm btn-outline u-fs-xs u-p-4-10" onclick="toggleEditSelectAll()" id="btnEditSelectAll"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> <span data-i18n="app.todos">Todos</span></button>
       </div>
       <div class="modal-chips" id="editInvolvedChips"></div>
     </div>
 
     <!-- Sin «Eliminar»: el gasto se borra con la papelera, junto al botón de editar -->
     <div class="u-d-flex u-gap-8 u-mt-6">
-      <button type="button" class="btn btn-gold u-f-1" id="btnGuardarEdicion" onclick="saveEditExpense()">Guardar cambios</button>
+      <button type="button" class="btn btn-gold u-f-1" id="btnGuardarEdicion" onclick="saveEditExpense()" data-i18n="app.guardar_cambios">Guardar cambios</button>
     </div>
   </div>
 </div>
@@ -664,34 +664,34 @@
 <div class="modal-overlay" id="friendModal" onclick="if(event.target===this)closeFriendModal()">
   <div class="modal-sheet u-maxh-85vh u-ovy-auto">
     <div class="modal-handle"></div>
-    <button class="modal-close u-c-text" onclick="closeFriendModal()"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Cerrar</button>
-    <div class="modal-title" id="friendModalTitle"><svg class="u-va-middle u-mr-6" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Editar Amigo</div>
+    <button class="modal-close u-c-text" onclick="closeFriendModal()"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> <span data-i18n="app.cerrar">Cerrar</span></button>
+    <div class="modal-title" id="friendModalTitle"><svg class="u-va-middle u-mr-6" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><span data-i18n="app.editar_amigo">Editar Amigo</span></div>
 
     <div class="u-d-flex u-dir-column u-ai-center u-gap-10 u-mb-18">
       <div class="avatar-wrap u-w-74 u-h-74">
         <div class="u-w-74 u-h-74 u-r-50p u-bg-dark3 u-b-3-solid-gold u-ai-center u-jc-center u-fs-1_8rem u-c-muted u-ov-hidden u-cur-pointer" id="friendModalAvatar" style="display:flex" onclick="tocarFotoAmigo()"></div>
-        <div class="avatar-edit u-w-22 u-h-22 u-fs-xs" onclick="document.getElementById('friendAvatarFile').click()" aria-label="Cambiar foto"><svg class="icono" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></div>
+        <div class="avatar-edit u-w-22 u-h-22 u-fs-xs" onclick="document.getElementById('friendAvatarFile').click()" aria-label="Cambiar foto" data-i18n-aria-label="app.cambiar_foto"><svg class="icono" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></div>
       </div>
       <input type="file" id="friendAvatarFile" accept="image/*" onchange="handleFriendAvatarChange(event)" style="display:none">
-      <div class="u-fs-xs u-c-muted" id="friendFotoPista">Añade una foto con el lápiz</div>
-      <button type="button" class="enlace-quitar" id="btnQuitarFotoAmigo" style="display:none" onclick="quitarFotoAmigo()">Quitar foto</button>
+      <div class="u-fs-xs u-c-muted" id="friendFotoPista" data-i18n="app.anade_una_foto_con_el_lapiz">Añade una foto con el lápiz</div>
+      <button type="button" class="enlace-quitar" id="btnQuitarFotoAmigo" style="display:none" onclick="quitarFotoAmigo()" data-i18n="app.quitar_foto">Quitar foto</button>
     </div>
 
     <div class="g2">
-      <div class="field"><label>Nombre</label><input type="text" id="editFriendName" maxlength="20" placeholder="Nombre" oninput="this.value=this.value.slice(0,20)"></div>
-      <div class="field"><label>Apellido</label><input type="text" id="editFriendLastName" maxlength="20" placeholder="Apellido" oninput="this.value=this.value.slice(0,20)"></div>
+      <div class="field"><label data-i18n="app.nombre">Nombre</label><input type="text" id="editFriendName" maxlength="20" placeholder="Nombre" oninput="this.value=this.value.slice(0,20)" data-i18n-placeholder="app.nombre"></div>
+      <div class="field"><label data-i18n="app.apellido">Apellido</label><input type="text" id="editFriendLastName" maxlength="20" placeholder="Apellido" oninput="this.value=this.value.slice(0,20)" data-i18n-placeholder="app.apellido"></div>
     </div>
-    <p class="aviso-cuenta-amigo" id="friendCuentaAviso" style="display:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span><strong>Tiene cuenta en VakaPay.</strong> El nombre de aquí es solo para ti: en los grupos aparece con el suyo. Su email y su teléfono no se cambian desde aquí.</span></p>
-    <div class="field"><label>Email</label><input type="email" id="editFriendEmail" placeholder="amigo@email.com"></div>
-    <div class="field"><label>Teléfono</label><input type="tel" id="editFriendPhone" placeholder="+34 600 000 000"></div>
+    <p class="aviso-cuenta-amigo" id="friendCuentaAviso" style="display:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span><strong data-i18n="app.tiene_cuenta_en_vakapay">Tiene cuenta en VakaPay.</strong> <span data-i18n="app.el_nombre_de_aqui_es_solo_para_ti_en_l">El nombre de aquí es solo para ti: en los grupos aparece con el suyo. Su email y su teléfono no se cambian desde aquí.</span></span></p>
+    <div class="field"><label data-i18n="app.email">Email</label><input type="email" id="editFriendEmail" placeholder="amigo@email.com" data-i18n-placeholder="app.amigo_email_com"></div>
+    <div class="field"><label data-i18n="app.telefono">Teléfono</label><input type="tel" id="editFriendPhone" placeholder="+34 600 000 000"></div>
 
     <div class="field">
-      <label>Grupos vinculados</label>
+      <label data-i18n="app.grupos_vinculados">Grupos vinculados</label>
       <div class="u-wrap-wrap u-gap-8 u-mt-6" id="editFriendGroups" style="display:flex"></div>
     </div>
 
     <div class="u-d-flex u-gap-8 u-mt-6">
-      <button onclick="saveEditFriend()" id="btnGuardarAmigo" class="btn btn-gold u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Guardar</button>
+      <button onclick="saveEditFriend()" id="btnGuardarAmigo" class="btn btn-gold u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <span data-i18n="app.guardar">Guardar</span></button>
     </div>
   </div>
 </div>
@@ -702,33 +702,33 @@
 <div class="page" id="page-stats">
   <div class="det-bar">
     <div class="u-f-1 u-maxw-660 u-m-0-auto u-w-100p u-p-0-14 u-box-border-box">
-      <div class="pg-header u-mb-0">Estadísticas</div>
-      <div class="pg-sub u-m-0 u-c-text" id="statsSubtitle">Resumen de todos tus grupos</div>
+      <div class="pg-header u-mb-0" data-i18n="app.estadisticas">Estadísticas</div>
+      <div class="pg-sub u-m-0 u-c-text" id="statsSubtitle" data-i18n="app.resumen_de_todos_tus_grupos">Resumen de todos tus grupos</div>
     </div>
   </div>
 <main>
 
   <!-- 4 KPIs -->
   <div class="stats-grid" id="statsKpiGrid">
-    <div class="stats-kpi"><div class="stats-kpi-v" id="skpi1">0,00 €</div><div class="stats-kpi-l">Total gastado</div></div>
-    <div class="stats-kpi"><div class="stats-kpi-v" id="skpi2">0</div><div class="stats-kpi-l">Gastos</div></div>
-    <div class="stats-kpi"><div class="stats-kpi-v" id="skpi3">0,00 €</div><div class="stats-kpi-l">Promedio por gasto</div></div>
-    <div class="stats-kpi"><div class="stats-kpi-v" id="skpi4">0,00 €</div><div class="stats-kpi-l">Mayor gasto</div></div>
+    <div class="stats-kpi"><div class="stats-kpi-v" id="skpi1">0,00 €</div><div class="stats-kpi-l" data-i18n="app.total_gastado">Total gastado</div></div>
+    <div class="stats-kpi"><div class="stats-kpi-v" id="skpi2">0</div><div class="stats-kpi-l" data-i18n="app.gastos">Gastos</div></div>
+    <div class="stats-kpi"><div class="stats-kpi-v" id="skpi3">0,00 €</div><div class="stats-kpi-l" data-i18n="app.promedio_por_gasto">Promedio por gasto</div></div>
+    <div class="stats-kpi"><div class="stats-kpi-v" id="skpi4">0,00 €</div><div class="stats-kpi-l" data-i18n="app.mayor_gasto">Mayor gasto</div></div>
   </div>
 
   <!-- Donut por categoría -->
   <div class="card u-mb-12">
-    <div class="u-fs-xs u-c-text u-tt-uppercase u-ls-_8 u-fw-700 u-mb-12"><svg class="icono" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg> Por categoría</div>
+    <div class="u-fs-xs u-c-text u-tt-uppercase u-ls-_8 u-fw-700 u-mb-12"><svg class="icono" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg> <span data-i18n="app.por_categoria">Por categoría</span></div>
     <div class="donut-wrap" id="donutWrap">
       <svg class="donut-svg" id="donutSvg" width="160" height="160" viewBox="0 0 160 160"></svg>
-      <div class="donut-label"><div class="dv" id="donutCenter">0,00 €</div><div class="dl">Total</div></div>
+      <div class="donut-label"><div class="dv" id="donutCenter">0,00 €</div><div class="dl" data-i18n="app.total">Total</div></div>
     </div>
     <div id="catLegend"></div>
   </div>
 
   <!-- Barras por pagador -->
   <div class="card">
-    <div class="u-fs-xs u-c-text u-tt-uppercase u-ls-_8 u-fw-700 u-mb-12"><svg class="u-c-text u-va-middle u-mr-4" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Por pagador</div>
+    <div class="u-fs-xs u-c-text u-tt-uppercase u-ls-_8 u-fw-700 u-mb-12"><svg class="u-c-text u-va-middle u-mr-4" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="app.por_pagador">Por pagador</span></div>
     <div id="payerBars"></div>
   </div>
 </main>
@@ -741,7 +741,7 @@
       <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
     </svg>
   </div>
-  GRUPOS
+  <span data-i18n="app.grupos_2">GRUPOS</span>
 </button>
   <button class="nav-btn" data-page="page-amigos" onclick="switchPage('page-amigos',this)">
   <div class="nav-ico-wrapper u-m-0-auto-4-auto u-w-28 u-h-28 u-d-flex u-ai-center u-jc-center">
@@ -752,7 +752,7 @@
       <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
     </svg>
   </div>
-  AMIGOS
+  <span data-i18n="app.amigos_2">AMIGOS</span>
 </button>
   <button class="nav-btn" data-page="page-stats" onclick="switchPage('page-stats',this);renderStats()">
   <div class="nav-ico-wrapper u-m-0-auto-4-auto u-w-28 u-h-28 u-d-flex u-ai-center u-jc-center">
@@ -762,7 +762,7 @@
   <line x1="6" y1="20" x2="6" y2="14"></line>
 </svg>
   </div>
-  ESTADISTICAS
+  <span data-i18n="app.estadisticas_2">ESTADISTICAS</span>
 </button>
   <button class="nav-btn" data-page="page-actividad" onclick="switchPage('page-actividad',this)">
   <div class="nav-ico-wrapper u-m-0-auto-4-auto u-w-28 u-h-28 u-d-flex u-ai-center u-jc-center">
@@ -771,7 +771,7 @@
       <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
     </svg>
   </div>
-  ACTIVIDAD
+  <span data-i18n="app.actividad_2">ACTIVIDAD</span>
 </button>
   <button class="nav-btn" data-page="page-cuenta" onclick="switchPage('page-cuenta',this)">
     <!-- Contenedor circular para la foto o inicial -->
@@ -781,7 +781,7 @@
             <svg class="icono" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </span>
     </div>
-    CUENTA
+    <span data-i18n="app.cuenta">CUENTA</span>
 </button>
 </nav>
 
@@ -814,30 +814,30 @@
 <div class="modal-overlay" id="payModal" onclick="if(event.target===this)closePayModal()">
   <div class="modal-sheet u-maxw-380">
     <div class="modal-handle"></div>
-    <button class="modal-close" onclick="closePayModal()"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Cerrar</button>
-    <div class="modal-title" id="pmTitle">Pagar deuda</div>
+    <button class="modal-close" onclick="closePayModal()"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> <span data-i18n="app.cerrar">Cerrar</span></button>
+    <div class="modal-title" id="pmTitle" data-i18n="app.pagar_deuda">Pagar deuda</div>
     <div class="u-t-center u-mb-10">
-      <div class="u-fs-xs u-c-muted u-tt-uppercase u-fw-700 u-ls-_7">Importe</div>
+      <div class="u-fs-xs u-c-muted u-tt-uppercase u-fw-700 u-ls-_7" data-i18n="app.importe">Importe</div>
       <div class="u-ff-font-display u-fs-1_6rem u-c-gold-text" id="pmAmount">0,00 €</div>
     </div>
     <div id="pmTambien" class="pagar-tambien" style="display:none"></div>
-    <div class="u-fs-xs u-c-muted u-tt-uppercase u-fw-700 u-ls-_7 u-mb-6">Elige método de pago</div>
+    <div class="u-fs-xs u-c-muted u-tt-uppercase u-fw-700 u-ls-_7 u-mb-6" data-i18n="app.elige_metodo_de_pago">Elige método de pago</div>
     <div class="pay-method-grid">
       <button class="pay-method-btn" onclick="selectPayMethod(this,'bizum')"><span class="pm-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span>Bizum</button>
-      <button class="pay-method-btn" onclick="selectPayMethod(this,'transferencia')"><span class="pm-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="21" x2="21" y2="21"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="5 6 12 3 19 6"/><line x1="4" y1="10" x2="4" y2="21"/><line x1="20" y1="10" x2="20" y2="21"/><line x1="8" y1="14" x2="8" y2="17"/><line x1="12" y1="14" x2="12" y2="17"/><line x1="16" y1="14" x2="16" y2="17"/></svg></span>Transferencia</button>
-      <button class="pay-method-btn" onclick="selectPayMethod(this,'efectivo')"><span class="pm-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><line x1="6" y1="12" x2="6.01" y2="12"/><line x1="18" y1="12" x2="18.01" y2="12"/></svg></span>Efectivo</button>
+      <button class="pay-method-btn" onclick="selectPayMethod(this,'transferencia')"><span class="pm-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="21" x2="21" y2="21"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="5 6 12 3 19 6"/><line x1="4" y1="10" x2="4" y2="21"/><line x1="20" y1="10" x2="20" y2="21"/><line x1="8" y1="14" x2="8" y2="17"/><line x1="12" y1="14" x2="12" y2="17"/><line x1="16" y1="14" x2="16" y2="17"/></svg></span><span data-i18n="app.transferencia">Transferencia</span></button>
+      <button class="pay-method-btn" onclick="selectPayMethod(this,'efectivo')"><span class="pm-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><line x1="6" y1="12" x2="6.01" y2="12"/><line x1="18" y1="12" x2="18.01" y2="12"/></svg></span><span data-i18n="app.efectivo">Efectivo</span></button>
     </div>
     <div class="u-bg-dark3 u-b-1-solid-border u-r-md u-p-12 u-mb-12 u-fs-base u-lh-1_45" id="pmDetalle" style="display:none"></div>
-    <div class="u-fs-xs u-c-muted u-tt-uppercase u-fw-700 u-ls-_7 u-mb-6 u-mt-8">Adjuntar comprobante (opcional)</div>
+    <div class="u-fs-xs u-c-muted u-tt-uppercase u-fw-700 u-ls-_7 u-mb-6 u-mt-8" data-i18n="app.adjuntar_comprobante_opcional">Adjuntar comprobante (opcional)</div>
     <div class="proof-area u-p-8 u-mt-0 u-d-flex u-ai-center u-gap-10 u-t-left" onclick="document.getElementById('pmProofFile').click()">
       <input type="file" id="pmProofFile" accept="image/*" onchange="handleProofUpload(event)">
       <span class="u-shrink-0 u-c-text2 u-d-flex"><svg class="icono" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></span>
-      <div class="u-fs-sm u-c-muted u-fw-700">Subir captura de pago</div>
-      <img id="pmProofThumb" alt="Justificante del pago" class="proof-thumb u-maxh-32 u-ml-auto">
+      <div class="u-fs-sm u-c-muted u-fw-700" data-i18n="app.subir_captura_de_pago">Subir captura de pago</div>
+      <img id="pmProofThumb" alt="Justificante del pago" class="proof-thumb u-maxh-32 u-ml-auto" data-i18n-alt="app.justificante_del_pago">
     </div>
     <div class="u-d-flex u-gap-8 u-mt-12">
-      <button class="btn btn-outline u-f-1 u-fs-sm" onclick="closePayModal()">Cancelar</button>
-      <button class="btn btn-gold u-f-1" id="btnMarcarSaldado" onclick="confirmPayment(true)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Marcar saldado</button>
+      <button class="btn btn-outline u-f-1 u-fs-sm" onclick="closePayModal()" data-i18n="app.cancelar">Cancelar</button>
+      <button class="btn btn-gold u-f-1" id="btnMarcarSaldado" onclick="confirmPayment(true)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <span data-i18n="app.marcar_saldado">Marcar saldado</span></button>
     </div>
   </div>
 </div>
@@ -846,20 +846,20 @@
 <div class="modal-overlay" id="proofModal" onclick="if(event.target===this)closeProofModal()">
   <div class="modal-sheet u-maxw-380">
     <div class="modal-handle"></div>
-    <button class="modal-close" onclick="closeProofModal()"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Cerrar</button>
-    <div class="modal-title" id="proofTitle">Comprobante de pago</div>
+    <button class="modal-close" onclick="closeProofModal()"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> <span data-i18n="app.cerrar">Cerrar</span></button>
+    <div class="modal-title" id="proofTitle" data-i18n="app.comprobante_de_pago">Comprobante de pago</div>
     <div class="u-fs-sm u-c-muted u-m-4-0-12 u-lh-1_4" id="proofSubtitulo"></div>
     <div id="proofTambien" class="pagar-tambien" style="display:none"></div>
     <div class="proof-area u-p-10 u-mb-10" onclick="document.getElementById('proofFileInput').click()">
       <input type="file" id="proofFileInput" accept="image/*" onchange="handleProofModalFile(event)">
       <span class="u-c-text2 u-d-flex u-jc-center"><svg class="icono" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></span>
-      <div class="u-fs-sm u-c-muted u-mt-4 u-fw-700">Sube la captura del pago</div>
-      <div class="u-fs-2xs u-c-muted2 u-mt-2">Bizum, transferencia, screenshot…</div>
-      <img id="proofThumbView" alt="Justificante del pago" class="proof-thumb u-maxh-80">
+      <div class="u-fs-sm u-c-muted u-mt-4 u-fw-700" data-i18n="app.sube_la_captura_del_pago">Sube la captura del pago</div>
+      <div class="u-fs-2xs u-c-muted2 u-mt-2" data-i18n="app.bizum_transferencia_screenshot">Bizum, transferencia, screenshot…</div>
+      <img id="proofThumbView" alt="Justificante del pago" class="proof-thumb u-maxh-80" data-i18n-alt="app.justificante_del_pago">
     </div>
     <div class="u-mt-8">
-      <button class="btn btn-gold btn-full" id="btnConfirmarCobro" onclick="sendProof(true)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Confirmar cobro</button>
-      <button class="btn btn-outline btn-full u-mt-8" onclick="closeProofModal()">Cancelar</button>
+      <button class="btn btn-gold btn-full" id="btnConfirmarCobro" onclick="sendProof(true)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <span data-i18n="app.confirmar_cobro">Confirmar cobro</span></button>
+      <button class="btn btn-outline btn-full u-mt-8" onclick="closeProofModal()" data-i18n="app.cancelar">Cancelar</button>
     </div>
   </div>
 </div>
@@ -867,26 +867,26 @@
 <!-- Modal Edición de Grupo: tipo, nombre y fechas (solo quien lo creó) -->
 <div class="modal-overlay" id="modal-editar-grupo" style="display: none;" onclick="if(event.target===this)cerrarModalEditar()">
   <div class="ventana u-t-left">
-    <div class="u-c-text u-fs-xl u-fw-700 u-mb-16 u-t-center">Editar grupo</div>
+    <div class="u-c-text u-fs-xl u-fw-700 u-mb-16 u-t-center" data-i18n="app.editar_grupo">Editar grupo</div>
 
     <div class="field u-mb-14">
-      <label>Tipo de grupo</label>
-      <div class="type-grid" id="edit-group-types" role="group" aria-label="Tipo de grupo">
-        <button type="button" class="type-btn" data-type="viaje" aria-pressed="false" onclick="elegirTipoEdicion(this)"><span class="ti"><svg class="icono" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="tl">Viaje</span></button>
-        <button type="button" class="type-btn" data-type="casa" aria-pressed="false" onclick="elegirTipoEdicion(this)"><span class="ti"><svg class="icono" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span class="tl">Casa</span></button>
-        <button type="button" class="type-btn" data-type="pareja" aria-pressed="false" onclick="elegirTipoEdicion(this)"><span class="ti"><svg class="icono" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span class="tl">Pareja</span></button>
-        <button type="button" class="type-btn" data-type="otros" aria-pressed="false" onclick="elegirTipoEdicion(this)"><span class="ti"><svg class="icono" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="tl">Otros</span></button>
+      <label data-i18n="app.tipo_de_grupo">Tipo de grupo</label>
+      <div class="type-grid" id="edit-group-types" role="group" aria-label="Tipo de grupo" data-i18n-aria-label="app.tipo_de_grupo">
+        <button type="button" class="type-btn" data-type="viaje" aria-pressed="false" onclick="elegirTipoEdicion(this)"><span class="ti"><svg class="icono" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="tl" data-i18n="app.viaje">Viaje</span></button>
+        <button type="button" class="type-btn" data-type="casa" aria-pressed="false" onclick="elegirTipoEdicion(this)"><span class="ti"><svg class="icono" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span class="tl" data-i18n="app.casa">Casa</span></button>
+        <button type="button" class="type-btn" data-type="pareja" aria-pressed="false" onclick="elegirTipoEdicion(this)"><span class="ti"><svg class="icono" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span class="tl" data-i18n="app.pareja">Pareja</span></button>
+        <button type="button" class="type-btn" data-type="otros" aria-pressed="false" onclick="elegirTipoEdicion(this)"><span class="ti"><svg class="icono" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="tl" data-i18n="app.otros">Otros</span></button>
       </div>
     </div>
     <div class="g2">
-      <div class="field span2"><label for="edit-group-name">Nombre del grupo</label><input type="text" id="edit-group-name" maxlength="20"></div>
-      <div class="field"><label for="edit-group-start">Fecha inicio</label><input type="date" id="edit-group-start"></div>
-      <div class="field"><label for="edit-group-end">Fecha fin</label><input type="date" id="edit-group-end"></div>
+      <div class="field span2"><label for="edit-group-name" data-i18n="app.nombre_del_grupo">Nombre del grupo</label><input type="text" id="edit-group-name" maxlength="20"></div>
+      <div class="field"><label for="edit-group-start" data-i18n="app.fecha_inicio">Fecha inicio</label><input type="date" id="edit-group-start"></div>
+      <div class="field"><label for="edit-group-end" data-i18n="app.fecha_fin">Fecha fin</label><input type="date" id="edit-group-end"></div>
     </div>
 
     <div class="u-d-flex u-gap-12 u-w-100p u-mt-16">
-      <button onclick="cerrarModalEditar()" class="btn btn-outline u-f-1 u-m-0">Cancelar</button>
-      <button onclick="guardarCambiosGrupo()" id="btnGuardarGrupo" class="btn btn-gold u-f-1 u-m-0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Guardar</button>
+      <button onclick="cerrarModalEditar()" class="btn btn-outline u-f-1 u-m-0" data-i18n="app.cancelar">Cancelar</button>
+      <button onclick="guardarCambiosGrupo()" id="btnGuardarGrupo" class="btn btn-gold u-f-1 u-m-0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <span data-i18n="app.guardar">Guardar</span></button>
     </div>
   </div>
 </div>
@@ -895,8 +895,8 @@
 <div class="modal-overlay" id="modal-borrar-grupo" style="display: none;" onclick="if(event.target===this)cerrarModalBorrar()">
   <div class="ventana u-t-center">
     
-    <div class="u-c-text u-fs-xl u-fw-700 u-mb-10" id="del-grupo-titulo">¿Eliminar grupo?</div>
-    <p class="u-c-text2 u-fs-base u-mb-20 u-lh-1_45" id="del-grupo-texto">Esta acción no se puede deshacer.</p>
+    <div class="u-c-text u-fs-xl u-fw-700 u-mb-10" id="del-grupo-titulo" data-i18n="app.eliminar_grupo">¿Eliminar grupo?</div>
+    <p class="u-c-text2 u-fs-base u-mb-20 u-lh-1_45" id="del-grupo-texto" data-i18n="app.esta_accion_no_se_puede_deshacer">Esta acción no se puede deshacer.</p>
 
     <!-- Contenedor del Info del Grupo -->
     <div class="u-bg-dark4 u-r-lg u-p-16 u-mb-24 u-d-flex u-ai-center u-gap-12 u-jc-center">
@@ -906,8 +906,8 @@
 
     <!-- Volver: contorno (opción segura). Salir/Eliminar: rojo. Texto e iconos los pone openDeleteGroupModal -->
     <div class="u-d-flex u-gap-12 u-w-100p">
-      <button type="button" id="del-grupo-volver" onclick="cerrarModalBorrar()" class="btn btn-outline" style="flex: 1">No, volver</button>
-      <button type="button" id="del-grupo-ok" onclick="ejecutarBorradoFinal()" class="btn btn-peligro" style="flex: 1">Sí, eliminar</button>
+      <button type="button" id="del-grupo-volver" onclick="cerrarModalBorrar()" class="btn btn-outline" style="flex: 1" data-i18n="app.no_volver">No, volver</button>
+      <button type="button" id="del-grupo-ok" onclick="ejecutarBorradoFinal()" class="btn btn-peligro" style="flex: 1" data-i18n="app.si_eliminar">Sí, eliminar</button>
     </div>
   </div>
 </div>
@@ -916,8 +916,8 @@
 	<div class="modal-overlay u-z-9999" id="modal-borrar-gasto" style="display:none" onclick="if(event.target===this)cerrarModalBorrarGasto()">
 	<div class="ventana u-t-center">
     
-    <div class="u-c-text u-fs-xl u-fw-700 u-mb-10">¿Borrar gasto?</div>
-    <p class="u-c-text u-fs-base u-mb-20 u-op-0_8">Esta acción no se puede deshacer.</p>
+    <div class="u-c-text u-fs-xl u-fw-700 u-mb-10" data-i18n="app.borrar_gasto">¿Borrar gasto?</div>
+    <p class="u-c-text u-fs-base u-mb-20 u-op-0_8" data-i18n="app.esta_accion_no_se_puede_deshacer">Esta acción no se puede deshacer.</p>
 
     <div class="u-bg-dark4 u-r-lg u-p-16 u-mb-24 u-t-left">
       <div class="u-d-flex u-ai-center u-gap-10 u-mb-8">
@@ -926,14 +926,14 @@
       </div>
       <div class="u-c-text2 u-fs-base u-d-flex u-dir-column u-gap-4">
         <span><svg class="u-c-text2 u-va-middle u-mr-4" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span id="del-gasto-amount"></span></span>
-        <span><svg class="u-c-text2 u-va-middle u-mr-4" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Pagó: <span id="del-gasto-payer"></span></span>
+        <span><svg class="u-c-text2 u-va-middle u-mr-4" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="app.pago">Pagó:</span> <span id="del-gasto-payer"></span></span>
         <span><svg class="u-c-text2 u-va-middle u-mr-4" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span id="del-gasto-date"></span></span>
       </div>
     </div>
 
     <div class="u-d-flex u-gap-12 u-w-100p">
-      <button onclick="cerrarModalBorrarGasto()" class="btn btn-outline u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg> No, volver</button>
-      <button onclick="ejecutarBorradoGasto()" class="btn btn-peligro u-f-1" id="btnConfirmarBorrarGasto"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> Sí, borrar</button>
+      <button onclick="cerrarModalBorrarGasto()" class="btn btn-outline u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg> <span data-i18n="app.no_volver">No, volver</span></button>
+      <button onclick="ejecutarBorradoGasto()" class="btn btn-peligro u-f-1" id="btnConfirmarBorrarGasto"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> <span data-i18n="app.si_borrar">Sí, borrar</span></button>
     </div>
   </div>
 </div>
@@ -942,8 +942,8 @@
 <div class="modal-overlay u-z-9999" id="modal-borrar-amigo" style="display:none" onclick="if(event.target===this)cerrarModalBorrarAmigo()">
   <div class="ventana u-t-center">
     
-    <div class="u-c-text u-fs-xl u-fw-700 u-mb-10">¿Borrar amigo?</div>
-    <p class="u-c-text u-fs-base u-mb-20 u-op-0_8">Esta acción no se puede deshacer.</p>
+    <div class="u-c-text u-fs-xl u-fw-700 u-mb-10" data-i18n="app.borrar_amigo">¿Borrar amigo?</div>
+    <p class="u-c-text u-fs-base u-mb-20 u-op-0_8" data-i18n="app.esta_accion_no_se_puede_deshacer">Esta acción no se puede deshacer.</p>
 
     <div class="u-bg-dark4 u-r-lg u-p-16 u-mb-24 u-t-left">
       <div class="u-d-flex u-ai-center u-gap-10 u-mb-8">
@@ -957,8 +957,8 @@
     </div>
 
     <div class="u-d-flex u-gap-12 u-w-100p">
-      <button onclick="cerrarModalBorrarAmigo()" class="btn btn-outline u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg> No, volver</button>
-      <button onclick="ejecutarBorradoAmigo()" class="btn btn-peligro u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> Sí, borrar</button>
+      <button onclick="cerrarModalBorrarAmigo()" class="btn btn-outline u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg> <span data-i18n="app.no_volver">No, volver</span></button>
+      <button onclick="ejecutarBorradoAmigo()" class="btn btn-peligro u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> <span data-i18n="app.si_borrar">Sí, borrar</span></button>
     </div>
   </div>
 </div>
@@ -968,14 +968,14 @@
 <div class="modal-overlay" id="modalMisDatos" role="dialog" aria-modal="true" aria-labelledby="modalMisDatosTitulo" onclick="if(event.target===this)cerrarVentanaCuenta()">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
-    <button class="modal-close u-c-text" onclick="cerrarVentanaCuenta()"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Cerrar</button>
-    <div class="modal-title" id="modalMisDatosTitulo"><svg class="u-va-middle u-mr-6" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Mis datos</div>
-    <div class="field"><label>Nombre</label><input type="text" id="profNombre" minlength="2" maxlength="40" placeholder="Tu nombre completo" oninput="updateProfilePreview()"></div>
-    <div class="field"><label>Email</label><input type="email" id="profEmail" placeholder="tu@email.com" oninput="updateProfilePreview()"></div>
-    <div class="field"><label>Teléfono</label><input type="tel" id="profTel" placeholder="+34 600 000 000"></div>
+    <button class="modal-close u-c-text" onclick="cerrarVentanaCuenta()"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> <span data-i18n="app.cerrar">Cerrar</span></button>
+    <div class="modal-title" id="modalMisDatosTitulo"><svg class="u-va-middle u-mr-6" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="app.mis_datos">Mis datos</span></div>
+    <div class="field"><label data-i18n="app.nombre">Nombre</label><input type="text" id="profNombre" minlength="2" maxlength="40" placeholder="Tu nombre completo" oninput="updateProfilePreview()" data-i18n-placeholder="app.tu_nombre_completo"></div>
+    <div class="field"><label data-i18n="app.email">Email</label><input type="email" id="profEmail" placeholder="tu@email.com" oninput="updateProfilePreview()" data-i18n-placeholder="app.tu_email_com"></div>
+    <div class="field"><label data-i18n="app.telefono">Teléfono</label><input type="tel" id="profTel" placeholder="+34 600 000 000"></div>
     <div class="u-d-flex u-gap-10 u-mt-8">
-      <button class="btn btn-outline u-f-1" onclick="cerrarVentanaCuenta()">Cancelar</button>
-      <button class="btn btn-gold u-f-1" id="btnGuardarMisDatos" onclick="saveProfile()">Guardar</button>
+      <button class="btn btn-outline u-f-1" onclick="cerrarVentanaCuenta()" data-i18n="app.cancelar">Cancelar</button>
+      <button class="btn btn-gold u-f-1" id="btnGuardarMisDatos" onclick="saveProfile()" data-i18n="app.guardar">Guardar</button>
     </div>
   </div>
 </div>
@@ -983,14 +983,14 @@
 <div class="modal-overlay" id="modalCobros" role="dialog" aria-modal="true" aria-labelledby="modalCobrosTitulo" onclick="if(event.target===this)cerrarVentanaCuenta()">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
-    <button class="modal-close u-c-text" onclick="cerrarVentanaCuenta()"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Cerrar</button>
-    <div class="modal-title" id="modalCobrosTitulo"><svg class="u-va-middle u-mr-6" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>Datos de cobro</div>
-    <p class="u-fs-sm u-c-muted u-mb-12 u-lh-1_4">Opcional. Solo lo verán quienes te deban dinero en tus grupos, al pulsar «Pagar».</p>
-    <div class="field"><label>Teléfono para Bizum</label><input type="tel" id="profBizum" inputmode="tel" placeholder="ej: 600 000 000"></div>
-    <div class="field"><label>IBAN para transferencias</label><input type="text" id="profIban" autocapitalize="characters" placeholder="ej: ES00 0000 0000 0000 0000 0000" oninput="this.value=this.value.toUpperCase()"></div>
+    <button class="modal-close u-c-text" onclick="cerrarVentanaCuenta()"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> <span data-i18n="app.cerrar">Cerrar</span></button>
+    <div class="modal-title" id="modalCobrosTitulo"><svg class="u-va-middle u-mr-6" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span data-i18n="app.datos_de_cobro">Datos de cobro</span></div>
+    <p class="u-fs-sm u-c-muted u-mb-12 u-lh-1_4" data-i18n="app.opcional_solo_lo_veran_quienes_te_deba">Opcional. Solo lo verán quienes te deban dinero en tus grupos, al pulsar «Pagar».</p>
+    <div class="field"><label data-i18n="app.telefono_para_bizum">Teléfono para Bizum</label><input type="tel" id="profBizum" inputmode="tel" placeholder="ej: 600 000 000" data-i18n-placeholder="app.ej_600_000_000"></div>
+    <div class="field"><label data-i18n="app.iban_para_transferencias">IBAN para transferencias</label><input type="text" id="profIban" autocapitalize="characters" placeholder="ej: ES00 0000 0000 0000 0000 0000" oninput="this.value=this.value.toUpperCase()" data-i18n-placeholder="app.ej_es00_0000_0000_0000_0000_0000"></div>
     <div class="u-d-flex u-gap-10 u-mt-8">
-      <button class="btn btn-outline u-f-1" onclick="cerrarVentanaCuenta()">Cancelar</button>
-      <button class="btn btn-gold u-f-1" id="btnGuardarCobros" onclick="saveProfile()">Guardar</button>
+      <button class="btn btn-outline u-f-1" onclick="cerrarVentanaCuenta()" data-i18n="app.cancelar">Cancelar</button>
+      <button class="btn btn-gold u-f-1" id="btnGuardarCobros" onclick="saveProfile()" data-i18n="app.guardar">Guardar</button>
     </div>
   </div>
 </div>
@@ -998,26 +998,26 @@
 <div class="modal-overlay" id="modalIdioma" role="dialog" aria-modal="true" aria-labelledby="modalIdiomaTitulo" onclick="if(event.target===this)cerrarVentanaCuenta()">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
-    <button class="modal-close u-c-text" onclick="cerrarVentanaCuenta()"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Cerrar</button>
+    <button class="modal-close u-c-text" onclick="cerrarVentanaCuenta()"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> <span data-i18n="app.cerrar">Cerrar</span></button>
     <div class="modal-title" id="modalIdiomaTitulo"><svg class="u-va-middle u-mr-6" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span data-i18n="idioma.titulo">Idioma</span></div>
     <div class="opciones-tema" role="radiogroup" aria-labelledby="modalIdiomaTitulo">
       <button type="button" role="radio" data-idioma-opcion="auto" onclick="elegirIdioma(null)"><span><span data-i18n="idioma.auto">Automático</span><small data-i18n="idioma.auto_desc">El del móvil o del navegador</small></span></button>
       <button type="button" role="radio" data-idioma-opcion="es" onclick="elegirIdioma('es')"><span data-i18n="idioma.es">Español</span></button>
-      <button type="button" role="radio" data-idioma-opcion="en" onclick="elegirIdioma('en')" lang="en"><span><span data-i18n="idioma.en">English</span><small class="idioma-pronto" data-i18n="idioma.pronto">Muy pronto</small></span></button>
+      <button type="button" role="radio" data-idioma-opcion="en" onclick="elegirIdioma('en')" lang="en"><span data-i18n="idioma.en">English</span></button>
     </div>
-    <p class="u-fs-sm u-c-muted u-mt-12 u-lh-1_4" data-i18n="idioma.nota">Cambia los textos de la app.</p>
+    <p class="u-fs-sm u-c-muted u-mt-12 u-lh-1_4" data-i18n="idioma.nota">Cambia los textos de la app. Los nombres de grupos, gastos y amigos y los mensajes del chat se quedan como los escribió cada persona.</p>
   </div>
 </div>
 
 <div class="modal-overlay" id="modalApariencia" role="dialog" aria-modal="true" aria-labelledby="modalAparienciaTitulo" onclick="if(event.target===this)cerrarVentanaCuenta()">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
-    <button class="modal-close u-c-text" onclick="cerrarVentanaCuenta()"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Cerrar</button>
-    <div class="modal-title" id="modalAparienciaTitulo"><svg class="u-va-middle u-mr-6" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>Apariencia</div>
-    <div class="opciones-tema" role="radiogroup" aria-label="Apariencia">
-      <button type="button" role="radio" data-tema-opcion="auto" onclick="elegirTema('auto')"><span>Automático<small>Sigue el modo del móvil</small></span></button>
-      <button type="button" role="radio" data-tema-opcion="oscuro" onclick="elegirTema('oscuro')"><span>Oscuro</span></button>
-      <button type="button" role="radio" data-tema-opcion="claro" onclick="elegirTema('claro')"><span>Claro</span></button>
+    <button class="modal-close u-c-text" onclick="cerrarVentanaCuenta()"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> <span data-i18n="app.cerrar">Cerrar</span></button>
+    <div class="modal-title" id="modalAparienciaTitulo"><svg class="u-va-middle u-mr-6" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><span data-i18n="app.apariencia">Apariencia</span></div>
+    <div class="opciones-tema" role="radiogroup" aria-label="Apariencia" data-i18n-aria-label="app.apariencia">
+      <button type="button" role="radio" data-tema-opcion="auto" onclick="elegirTema('auto')"><span><span data-i18n="app.automatico">Automático</span><small data-i18n="app.sigue_el_modo_del_movil">Sigue el modo del móvil</small></span></button>
+      <button type="button" role="radio" data-tema-opcion="oscuro" onclick="elegirTema('oscuro')"><span data-i18n="app.oscuro">Oscuro</span></button>
+      <button type="button" role="radio" data-tema-opcion="claro" onclick="elegirTema('claro')"><span data-i18n="app.claro">Claro</span></button>
     </div>
   </div>
 </div>
@@ -1026,27 +1026,27 @@
 <div class="modal-overlay" id="avisosModal" role="dialog" aria-modal="true" aria-labelledby="avisosTitulo" onclick="if(event.target===this)cerrarAvisos()">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
-    <button class="modal-close u-c-text" onclick="cerrarAvisos()"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Cerrar</button>
-    <div class="modal-title" id="avisosTitulo"><svg class="u-va-middle u-mr-6" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Notificaciones</div>
-    <p class="u-fs-sm u-c-muted u-mb-10 u-lh-1_4" id="avisosNota" aria-live="polite">Elige qué avisos quieres recibir en el móvil.</p>
-    <label class="fila-aviso"><span class="fila-aviso-texto"><span class="fila-aviso-titulo">Pagos por confirmar</span><span class="fila-aviso-desc">Te registraron un pago que tienes que confirmar</span></span><input type="checkbox" role="switch" class="interruptor" data-aviso="pagos" checked onchange="cambiarAviso(this)"></label>
-    <label class="fila-aviso"><span class="fila-aviso-texto"><span class="fila-aviso-titulo">Pagos rechazados o corregidos</span><span class="fila-aviso-desc">Rechazaron un pago tuyo o lo confirmaron con otro importe</span></span><input type="checkbox" role="switch" class="interruptor" data-aviso="rechazos" checked onchange="cambiarAviso(this)"></label>
-    <label class="fila-aviso"><span class="fila-aviso-texto"><span class="fila-aviso-titulo">Nuevos gastos</span><span class="fila-aviso-desc">Alguien añadió un gasto en uno de tus grupos</span></span><input type="checkbox" role="switch" class="interruptor" data-aviso="gastos" checked onchange="cambiarAviso(this)"></label>
-    <label class="fila-aviso"><span class="fila-aviso-texto"><span class="fila-aviso-titulo">Mensajes del chat</span><span class="fila-aviso-desc">Un aviso por grupo con el último mensaje</span></span><input type="checkbox" role="switch" class="interruptor" data-aviso="chat" checked onchange="cambiarAviso(this)"></label>
+    <button class="modal-close u-c-text" onclick="cerrarAvisos()"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> <span data-i18n="app.cerrar">Cerrar</span></button>
+    <div class="modal-title" id="avisosTitulo"><svg class="u-va-middle u-mr-6" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span data-i18n="app.notificaciones">Notificaciones</span></div>
+    <p class="u-fs-sm u-c-muted u-mb-10 u-lh-1_4" id="avisosNota" aria-live="polite" data-i18n="app.elige_que_avisos_quieres_recibir_en_el">Elige qué avisos quieres recibir en el móvil.</p>
+    <label class="fila-aviso"><span class="fila-aviso-texto"><span class="fila-aviso-titulo" data-i18n="app.pagos_por_confirmar">Pagos por confirmar</span><span class="fila-aviso-desc" data-i18n="app.te_registraron_un_pago_que_tienes_que">Te registraron un pago que tienes que confirmar</span></span><input type="checkbox" role="switch" class="interruptor" data-aviso="pagos" checked onchange="cambiarAviso(this)"></label>
+    <label class="fila-aviso"><span class="fila-aviso-texto"><span class="fila-aviso-titulo" data-i18n="app.pagos_rechazados_o_corregidos">Pagos rechazados o corregidos</span><span class="fila-aviso-desc" data-i18n="app.rechazaron_un_pago_tuyo_o_lo_confirmar">Rechazaron un pago tuyo o lo confirmaron con otro importe</span></span><input type="checkbox" role="switch" class="interruptor" data-aviso="rechazos" checked onchange="cambiarAviso(this)"></label>
+    <label class="fila-aviso"><span class="fila-aviso-texto"><span class="fila-aviso-titulo" data-i18n="app.nuevos_gastos">Nuevos gastos</span><span class="fila-aviso-desc" data-i18n="app.alguien_anadio_un_gasto_en_uno_de_tus">Alguien añadió un gasto en uno de tus grupos</span></span><input type="checkbox" role="switch" class="interruptor" data-aviso="gastos" checked onchange="cambiarAviso(this)"></label>
+    <label class="fila-aviso"><span class="fila-aviso-texto"><span class="fila-aviso-titulo" data-i18n="app.mensajes_del_chat">Mensajes del chat</span><span class="fila-aviso-desc" data-i18n="app.un_aviso_por_grupo_con_el_ultimo_mensa">Un aviso por grupo con el último mensaje</span></span><input type="checkbox" role="switch" class="interruptor" data-aviso="chat" checked onchange="cambiarAviso(this)"></label>
   </div>
 </div>
 
 <div class="u-pos-fixed u-top-0 u-left-0 u-w-100p u-h-100p u-bg-xa941e u-z-9999 u-jc-center u-ai-center u-p-20" id="modalLogout" style="display:none">
   <div class="ventana u-t-center u-c-text">
     <div class="u-w-56 u-h-56 u-m-0-auto-16 u-r-50p u-bg-x3cc9f u-d-flex u-ai-center u-jc-center"><svg class="u-c-gold-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
-    <h3 class="u-mb-10 u-c-text" id="logoutGreeting">¿Ya te vas?</h3>
+    <h3 class="u-mb-10 u-c-text" id="logoutGreeting" data-i18n="app.ya_te_vas">¿Ya te vas?</h3>
     <p class="u-c-text u-fs-md u-mb-16 u-op-0_9" id="logoutMessage"></p>
     <!-- Móvil perdido, ordenador ajeno…: cierra también las demás sesiones -->
-    <label class="cerrar-todas"><input type="checkbox" id="logoutTodos"><span>Cerrar sesión también en mis otros dispositivos</span></label>
+    <label class="cerrar-todas"><input type="checkbox" id="logoutTodos"><span data-i18n="app.cerrar_sesion_tambien_en_mis_otros_dis">Cerrar sesión también en mis otros dispositivos</span></label>
     
     <div class="u-d-flex u-gap-10">
-      <button type="button" onclick="closeLogoutModal()" class="btn btn-outline u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="14 7 9 12 14 17"/><line x1="21" y1="12" x2="9" y2="12"/></svg> No, volver</button>
-      <button onclick="confirmLogout()" class="btn btn-peligro u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Sí, salir</button>
+      <button type="button" onclick="closeLogoutModal()" class="btn btn-outline u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="14 7 9 12 14 17"/><line x1="21" y1="12" x2="9" y2="12"/></svg> <span data-i18n="app.no_volver">No, volver</span></button>
+      <button onclick="confirmLogout()" class="btn btn-peligro u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> <span data-i18n="app.si_salir">Sí, salir</span></button>
     </div>
   </div>
 </div>
@@ -1055,7 +1055,7 @@
 <div class="modal-overlay u-z-9999" id="modal-borrar-miembro" style="display:none" onclick="if(event.target===this)cerrarModalBorrarMiembro()">
   <div class="ventana u-t-center">
     
-    <div class="u-c-text u-fs-xl u-fw-700 u-mb-10" id="del-miembro-titulo">¿Eliminar participante?</div>
+    <div class="u-c-text u-fs-xl u-fw-700 u-mb-10" id="del-miembro-titulo" data-i18n="app.eliminar_participante">¿Eliminar participante?</div>
     <p class="u-c-text u-fs-base u-mb-20 u-op-0_8" id="del-miembro-msg"></p>
 
     <div class="u-bg-dark4 u-r-lg u-p-16 u-mb-24 u-t-left">
@@ -1067,8 +1067,8 @@
     </div>
 
     <div class="u-d-flex u-gap-12 u-w-100p">
-      <button id="del-miembro-volver" onclick="cerrarModalBorrarMiembro()" class="btn btn-outline" style="flex:1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg> No, volver</button>
-      <button id="del-miembro-si" onclick="ejecutarBorradoMiembro()" class="btn btn-peligro u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> Sí, eliminar</button>
+      <button id="del-miembro-volver" onclick="cerrarModalBorrarMiembro()" class="btn btn-outline" style="flex:1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg> <span data-i18n="app.no_volver">No, volver</span></button>
+      <button id="del-miembro-si" onclick="ejecutarBorradoMiembro()" class="btn btn-peligro u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> <span data-i18n="app.si_eliminar">Sí, eliminar</span></button>
     </div>
   </div>
 </div>
@@ -1078,12 +1078,12 @@
   <div class="ventana u-t-center">
     
     <div class="u-w-56 u-h-56 u-m-0-auto-10 u-r-50p u-bg-x396b6 u-d-flex u-ai-center u-jc-center"><svg class="u-c-danger" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></div>
-    <div class="u-c-text u-fs-xl u-fw-700 u-mb-10">¿Borrar todo?</div>
-    <p class="u-c-text u-fs-base u-mb-20 u-op-0_8 u-lh-1_4" id="borrar-datos-resumen">Se eliminarán todos tus grupos, gastos, amigos y actividad. Esta acción no se puede deshacer.</p>
+    <div class="u-c-text u-fs-xl u-fw-700 u-mb-10" data-i18n="app.borrar_todo">¿Borrar todo?</div>
+    <p class="u-c-text u-fs-base u-mb-20 u-op-0_8 u-lh-1_4" id="borrar-datos-resumen" data-i18n="app.se_eliminaran_todos_tus_grupos_gastos">Se eliminarán todos tus grupos, gastos, amigos y actividad. Esta acción no se puede deshacer.</p>
 
     <div class="u-d-flex u-gap-12 u-w-100p">
-      <button onclick="cerrarModalBorrarDatos()" class="btn btn-outline u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg> No, volver</button>
-      <button onclick="ejecutarBorradoDatos()" class="btn btn-peligro u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> Sí, borrar</button>
+      <button onclick="cerrarModalBorrarDatos()" class="btn btn-outline u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg> <span data-i18n="app.no_volver">No, volver</span></button>
+      <button onclick="ejecutarBorradoDatos()" class="btn btn-peligro u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> <span data-i18n="app.si_borrar">Sí, borrar</span></button>
     </div>
   </div>
 </div>
@@ -1091,29 +1091,29 @@
 <div class="modal-overlay u-z-9999" id="modal-eliminar-cuenta" style="display:none" onclick="if(event.target===this)document.getElementById('modal-eliminar-cuenta').style.display='none'">
   <div class="ventana u-t-center">
     <div class="u-w-56 u-h-56 u-m-0-auto-10 u-r-50p u-bg-x396b6 u-d-flex u-ai-center u-jc-center"><svg class="u-c-danger" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" y1="8" x2="22" y2="13"/><line x1="22" y1="8" x2="17" y2="13"/></svg></div>
-    <div class="u-c-danger u-fs-xl u-fw-700 u-mb-10">Eliminar cuenta</div>
-    <p class="u-c-text u-fs-base u-mb-20 u-op-0_8 u-lh-1_4" id="eliminar-cuenta-resumen">Se eliminarán permanentemente tu cuenta, grupos, gastos, amigos y toda tu actividad. Esta acción <strong>no se puede deshacer</strong>.</p>
+    <div class="u-c-danger u-fs-xl u-fw-700 u-mb-10" data-i18n="app.eliminar_cuenta">Eliminar cuenta</div>
+    <p class="u-c-text u-fs-base u-mb-20 u-op-0_8 u-lh-1_4" id="eliminar-cuenta-resumen"><span data-i18n="app.se_eliminaran_permanentemente_tu_cuent">Se eliminarán permanentemente tu cuenta, grupos, gastos, amigos y toda tu actividad. Esta acción</span> <strong data-i18n="app.no_se_puede_deshacer">no se puede deshacer</strong>.</p>
     <div class="u-d-flex u-gap-12 u-w-100p">
-      <button onclick="document.getElementById('modal-eliminar-cuenta').style.display='none';document.body.style.overflow=''" class="btn btn-outline u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg> No, volver</button>
-      <button onclick="ejecutarEliminarCuenta()" class="btn btn-peligro u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> Sí, eliminar</button>
+      <button onclick="document.getElementById('modal-eliminar-cuenta').style.display='none';document.body.style.overflow=''" class="btn btn-outline u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg> <span data-i18n="app.no_volver">No, volver</span></button>
+      <button onclick="ejecutarEliminarCuenta()" class="btn btn-peligro u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> <span data-i18n="app.si_eliminar">Sí, eliminar</span></button>
     </div>
   </div>
 </div>
 <div class="modal-overlay u-z-9999" id="modal-renombrar-miembro" style="display:none" onclick="if(event.target===this)cerrarModalRenombrarMiembro()">
   <div class="ventana u-t-center">
-    <div class="u-c-text u-fs-xl u-fw-700 u-mb-10">Renombrar participante</div>
-    <p class="u-c-text u-fs-base u-mb-20 u-op-0_8">Introduce el nuevo nombre para este participante.</p>
+    <div class="u-c-text u-fs-xl u-fw-700 u-mb-10" data-i18n="app.renombrar_participante">Renombrar participante</div>
+    <p class="u-c-text u-fs-base u-mb-20 u-op-0_8" data-i18n="app.introduce_el_nuevo_nombre_para_este_pa">Introduce el nuevo nombre para este participante.</p>
     <div class="u-bg-dark4 u-r-lg u-p-16 u-mb-20 u-t-left">
       <div class="u-d-flex u-ai-center u-gap-10 u-mb-12">
         <div class="u-w-38 u-h-38 u-r-50p u-bg-gold-dark u-c-on-gold u-fs-lg u-fw-900 u-ai-center u-jc-center u-shrink-0" id="rename-miembro-avatar" style="display:flex"></div>
         <div class="u-c-text u-fw-800 u-fs-1rem" id="rename-miembro-name"></div>
       </div>
       <input class="u-w-100p u-p-10-12 u-r-md u-b-xbb23b u-bg-card u-c-text u-fs-md u-box-border-box u-ol-none" id="rename-miembro-input" type="text" placeholder="Nuevo nombre..."
-       />
+        data-i18n-placeholder="app.nuevo_nombre"/>
     </div>
     <div class="u-d-flex u-gap-12 u-w-100p">
-      <button onclick="cerrarModalRenombrarMiembro()" class="btn btn-outline u-f-1">Cancelar</button>
-      <button onclick="ejecutarRenombrarMiembro()" class="btn btn-gold u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Guardar</button>
+      <button onclick="cerrarModalRenombrarMiembro()" class="btn btn-outline u-f-1" data-i18n="app.cancelar">Cancelar</button>
+      <button onclick="ejecutarRenombrarMiembro()" class="btn btn-gold u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <span data-i18n="app.guardar">Guardar</span></button>
     </div>
   </div>
 </div>
@@ -1121,11 +1121,11 @@
 <div class="modal-overlay u-z-9999" id="modal-salir-app" style="display:none" onclick="if(event.target===this)cerrarModalSalir()">
   <div class="ventana u-t-center">
     <div class="u-w-56 u-h-56 u-m-0-auto-10 u-r-50p u-bg-x3cc9f u-d-flex u-ai-center u-jc-center"><svg class="u-c-gold-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
-    <div class="u-c-text u-fs-lg u-fw-700 u-mb-20">¿Deseas salir?</div>
+    <div class="u-c-text u-fs-lg u-fw-700 u-mb-20" data-i18n="app.deseas_salir">¿Deseas salir?</div>
     
     <div class="u-d-flex u-gap-12 u-w-100p">
-      <button onclick="cerrarModalSalir()" class="btn btn-outline u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="14 7 9 12 14 17"/><line x1="21" y1="12" x2="9" y2="12"/></svg> No, volver</button>
-      <button type="button" onclick="if(esAppNativa && Capacitor.Plugins.App) Capacitor.Plugins.App.exitApp(); else salirDeLaWeb()" class="btn btn-peligro u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Sí, salir</button>
+      <button onclick="cerrarModalSalir()" class="btn btn-outline u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="14 7 9 12 14 17"/><line x1="21" y1="12" x2="9" y2="12"/></svg> <span data-i18n="app.no_volver">No, volver</span></button>
+      <button type="button" onclick="if(esAppNativa && Capacitor.Plugins.App) Capacitor.Plugins.App.exitApp(); else salirDeLaWeb()" class="btn btn-peligro u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> <span data-i18n="app.si_salir">Sí, salir</span></button>
     </div>
   </div>
 </div>
@@ -1136,49 +1136,49 @@
 <!-- Elegir origen de la imagen: cámara o galería -->
 <div class="u-pos-fixed u-inset-0 u-bg-x3040b u-z-10000 u-ai-flex-end u-jc-center" id="origenImagenModal" onclick="if(event.target===this)cerrarOrigenImagen()" style="display:none">
   <div class="u-bg-dark3 u-w-100p u-maxw-460 u-r-20-20-0-0 u-p-xc1c9b u-bt-1-solid-border">
-    <div class="u-c-text u-fw-800 u-t-center u-mb-14">Añadir imagen</div>
+    <div class="u-c-text u-fw-800 u-t-center u-mb-14" data-i18n="app.anadir_imagen">Añadir imagen</div>
     <button type="button" onclick="elegirOrigenImagen('camara')" class="btn btn-gold btn-full u-mb-10 u-d-flex u-ai-center u-jc-center u-gap-8">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-      Hacer foto
+      <span data-i18n="app.hacer_foto">Hacer foto</span>
     </button>
     <button type="button" onclick="elegirOrigenImagen('galeria')" class="btn btn-outline btn-full u-mb-10 u-d-flex u-ai-center u-jc-center u-gap-8">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-      Elegir de la galería
+      <span data-i18n="app.elegir_de_la_galeria">Elegir de la galería</span>
     </button>
-    <button class="u-w-100p u-bg-none u-b-none u-c-muted u-p-10 u-fw-700 u-cur-pointer" type="button" onclick="cerrarOrigenImagen()">Cancelar</button>
+    <button class="u-w-100p u-bg-none u-b-none u-c-muted u-p-10 u-fw-700 u-cur-pointer" type="button" onclick="cerrarOrigenImagen()" data-i18n="app.cancelar">Cancelar</button>
   </div>
 </div>
 
 <!-- Visor del comprobante a pantalla completa -->
 <div class="u-pos-fixed u-inset-0 u-bg-xd7fbf u-z-10001 u-dir-column u-ai-center u-jc-center u-p-16 u-ov-hidden" id="visorTicketModal" onclick="if(event.target===this)cerrarVisorTicket()" style="display:none">
   <div class="zoom-area" onclick="if(event.target===this)cerrarVisorTicket()">
-    <img id="visorTicketImg" alt="Comprobante">
+    <img id="visorTicketImg" alt="Comprobante" data-i18n-alt="app.comprobante">
   </div>
-  <div class="zoom-pista">Pellizca o toca dos veces para ampliar</div>
+  <div class="zoom-pista" data-i18n="app.pellizca_o_toca_dos_veces_para_ampliar">Pellizca o toca dos veces para ampliar</div>
   <div class="u-d-flex u-gap-10 u-mt-16 u-w-100p u-maxw-420">
     <button type="button" class="btn btn-outline u-f-1 u-d-flex u-ai-center u-jc-center u-gap-6" onclick="downloadTicket(+document.getElementById('visorTicketModal').dataset.idx)">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      Descargar
+      <span data-i18n="app.descargar">Descargar</span>
     </button>
-    <button type="button" class="btn btn-gold u-f-1" onclick="cerrarVisorTicket()">Cerrar</button>
+    <button type="button" class="btn btn-gold u-f-1" onclick="cerrarVisorTicket()" data-i18n="app.cerrar">Cerrar</button>
   </div>
 </div>
 
 <!-- Modal de confirmación: quitar comprobante -->
 <div class="modal-overlay u-z-9999" id="modal-quitar-comprobante" style="display:none" onclick="if(event.target===this)cerrarModalQuitarComprobante()">
   <div class="ventana u-t-center">
-    <div class="u-c-text u-fs-xl u-fw-700 u-mb-10">¿Quitar comprobante?</div>
-    <p class="u-c-text u-fs-base u-mb-20 u-op-0_8">El gasto se mantiene; solo se elimina la imagen adjunta para todo el grupo.</p>
+    <div class="u-c-text u-fs-xl u-fw-700 u-mb-10" data-i18n="app.quitar_comprobante">¿Quitar comprobante?</div>
+    <p class="u-c-text u-fs-base u-mb-20 u-op-0_8" data-i18n="app.el_gasto_se_mantiene_solo_se_elimina_l">El gasto se mantiene; solo se elimina la imagen adjunta para todo el grupo.</p>
     <div class="u-bg-dark4 u-r-lg u-p-12 u-mb-24 u-d-flex u-ai-center u-gap-12 u-t-left">
       <img class="u-w-48 u-h-48 u-fit-cover u-r-sm u-b-x26507 u-shrink-0" id="quitar-comp-img" alt="">
       <div class="u-minw-0">
-        <div class="u-c-text2 u-fs-xs u-tt-uppercase u-ls-_5">Gasto</div>
+        <div class="u-c-text2 u-fs-xs u-tt-uppercase u-ls-_5" data-i18n="app.gasto">Gasto</div>
         <div class="u-c-text u-fw-800 u-fs-1rem u-ov-hidden u-tov-ellipsis u-ws-nowrap" id="quitar-comp-desc"></div>
       </div>
     </div>
     <div class="u-d-flex u-gap-12 u-w-100p">
-      <button onclick="cerrarModalQuitarComprobante()" class="btn btn-outline u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg> No, volver</button>
-      <button onclick="confirmarQuitarComprobante()" class="btn btn-peligro u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> Sí, quitar</button>
+      <button onclick="cerrarModalQuitarComprobante()" class="btn btn-outline u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg> <span data-i18n="app.no_volver">No, volver</span></button>
+      <button onclick="confirmarQuitarComprobante()" class="btn btn-peligro u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> <span data-i18n="app.si_quitar">Sí, quitar</span></button>
     </div>
   </div>
 </div>
@@ -1189,13 +1189,13 @@
     <div class="u-w-52 u-h-52 u-m-0-auto-12 u-r-50p u-bg-x3cc9f u-d-flex u-ai-center u-jc-center">
       <svg class="u-c-gold-text" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
     </div>
-    <div class="u-c-text u-fs-1_4rem u-fw-700 u-mb-10" id="dup-titulo">Contacto duplicado</div>
-    <p class="u-c-text u-fs-base u-mb-18 u-op-0_8">No se ha añadido para evitar duplicados.</p>
+    <div class="u-c-text u-fs-1_4rem u-fw-700 u-mb-10" id="dup-titulo" data-i18n="app.contacto_duplicado">Contacto duplicado</div>
+    <p class="u-c-text u-fs-base u-mb-18 u-op-0_8" data-i18n="app.no_se_ha_anadido_para_evitar_duplicado">No se ha añadido para evitar duplicados.</p>
     <div class="u-bg-dark4 u-r-lg u-p-14 u-mb-22 u-t-left">
       <div class="u-c-text u-fw-800 u-fs-1rem u-ov-hidden u-tov-ellipsis u-ws-nowrap" id="dup-nombre"></div>
       <div class="u-c-text2 u-fs-base u-mt-4 u-wb-break-word" id="dup-motivo"></div>
     </div>
-    <button onclick="cerrarModalDuplicado()" class="btn btn-gold u-w-100p"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Entendido</button>
+    <button onclick="cerrarModalDuplicado()" class="btn btn-gold u-w-100p"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <span data-i18n="app.entendido">Entendido</span></button>
   </div>
 </div>
 
@@ -1205,10 +1205,10 @@
     <div class="u-w-52 u-h-52 u-m-0-auto-12 u-r-50p u-bg-x396b6 u-d-flex u-ai-center u-jc-center">
       <svg class="u-c-danger" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
     </div>
-    <div class="u-c-text u-fs-xl u-fw-700 u-mb-10" id="pendientes-titulo">Aún no puedes continuar</div>
+    <div class="u-c-text u-fs-xl u-fw-700 u-mb-10" id="pendientes-titulo" data-i18n="app.aun_no_puedes_continuar">Aún no puedes continuar</div>
     <p class="u-c-text2 u-fs-base u-mb-16 u-lh-1_45" id="pendientes-intro"></p>
     <div class="u-bg-tint-1 u-r-lg u-p-4-6 u-mb-22 u-t-left u-fs-base u-maxh-40vh u-ovy-auto" id="pendientes-lista"></div>
-    <button onclick="cerrarModalPendientes()" class="btn btn-gold u-w-100p"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Entendido</button>
+    <button onclick="cerrarModalPendientes()" class="btn btn-gold u-w-100p"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <span data-i18n="app.entendido">Entendido</span></button>
   </div>
 </div>
 
@@ -1216,54 +1216,54 @@
 <!-- ═══ PANTALLA: CHAT DEL GRUPO ═══ -->
 <div id="page-chat">
   <div class="chat-top">
-    <button type="button" class="det-icono chat-volver" onclick="cerrarChat()" title="Volver al grupo" aria-label="Cerrar el chat y volver al grupo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
-    <div class="u-minw-0"><div class="t" id="chatTitulo">Chat</div><div class="s" id="chatMiembros"></div></div>
+    <button type="button" class="det-icono chat-volver" onclick="cerrarChat()" title="Volver al grupo" aria-label="Cerrar el chat y volver al grupo" data-i18n-aria-label="app.cerrar_el_chat_y_volver_al_grupo" data-i18n-title="app.volver_al_grupo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <div class="u-minw-0"><div class="t" id="chatTitulo" data-i18n="app.chat">Chat</div><div class="s" id="chatMiembros"></div></div>
   </div>
   <div class="chat-list" id="chatLista"></div>
   <div id="chatRespondiendo">
     <div class="cita"><span class="c-autor" id="chatRespAutor"></span><span class="c-texto" id="chatRespTexto"></span></div>
-    <button type="button" onclick="cancelarRespuestaChat()" title="Cancelar respuesta" aria-label="Cancelar respuesta"><svg class="icono" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <button type="button" onclick="cancelarRespuestaChat()" title="Cancelar respuesta" aria-label="Cancelar respuesta" data-i18n-aria-label="app.cancelar_respuesta" data-i18n-title="app.cancelar_respuesta"><svg class="icono" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
   <div class="chat-input">
-    <button id="chatMas" type="button" onclick="alternarAdjuntosChat()" title="Adjuntar foto o GIF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+    <button id="chatMas" type="button" onclick="alternarAdjuntosChat()" title="Adjuntar foto o GIF" data-i18n-title="app.adjuntar_foto_o_gif"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
     <input type="file" id="chatImagenFile" accept="image/*" style="display:none" onchange="imagenElegidaChat(event)">
-    <textarea id="chatTexto" rows="1" maxlength="1000" placeholder="Escribe un mensaje..." oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,110)+'px'"></textarea>
-    <button id="chatEnviar" onclick="enviarMensajeChat()" title="Enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+    <textarea id="chatTexto" rows="1" maxlength="1000" placeholder="Escribe un mensaje..." oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,110)+'px'" data-i18n-placeholder="app.escribe_un_mensaje"></textarea>
+    <button id="chatEnviar" onclick="enviarMensajeChat()" title="Enviar" data-i18n-title="app.enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
   </div>
   <div id="chatCapa" onclick="cerrarMenuChat()"></div>
   <div id="chatCapaAdj" onclick="cerrarAdjuntosChat()"></div>
   <div id="chatAdjuntos">
-    <button type="button" onclick="elegirAdjuntoChat('camara')"><span class="ic u-bg-e5486b"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>Cámara</button>
-    <button type="button" onclick="elegirAdjuntoChat('galeria')"><span class="ic u-bg-8b63e8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>Galería</button>
+    <button type="button" onclick="elegirAdjuntoChat('camara')"><span class="ic u-bg-e5486b"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span><span data-i18n="app.camara">Cámara</span></button>
+    <button type="button" onclick="elegirAdjuntoChat('galeria')"><span class="ic u-bg-8b63e8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span><span data-i18n="app.galeria">Galería</span></button>
     <button type="button" onclick="elegirAdjuntoChat('gif')"><span class="ic u-bg-13a87e"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M9.5 10H7.8a1.3 1.3 0 0 0-1.3 1.3v1.4A1.3 1.3 0 0 0 7.8 14h.4a1.3 1.3 0 0 0 1.3-1.3V12H8.2"/><line x1="12" y1="10" x2="12" y2="14"/><path d="M17.5 10h-2.5v4M15 12h2"/></svg></span>GIF</button>
   </div>
   <div id="chatFotoPrevia">
-    <button type="button" class="chat-x" onclick="cerrarFotoPreviaChat()" title="Cancelar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-    <img id="chatFotoPreviaImg" alt="Foto a enviar">
+    <button type="button" class="chat-x" onclick="cerrarFotoPreviaChat()" title="Cancelar" data-i18n-title="app.cancelar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <img id="chatFotoPreviaImg" alt="Foto a enviar" data-i18n-alt="app.foto_a_enviar">
     <div class="barra">
-      <textarea id="chatFotoPie" rows="1" maxlength="1000" placeholder="Añade un comentario..."></textarea>
-      <button type="button" class="enviar" id="chatFotoEnviar" onclick="enviarFotoChat()" title="Enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+      <textarea id="chatFotoPie" rows="1" maxlength="1000" placeholder="Añade un comentario..." data-i18n-placeholder="app.anade_un_comentario"></textarea>
+      <button type="button" class="enviar" id="chatFotoEnviar" onclick="enviarFotoChat()" title="Enviar" data-i18n-title="app.enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
     </div>
   </div>
   <div id="chatVisor" onclick="if(event.target===this)cerrarVisorChat()">
     <div class="zoom-area" onclick="if(event.target===this)cerrarVisorChat()">
-      <img id="chatVisorImg" alt="Foto">
+      <img id="chatVisorImg" alt="Foto" data-i18n-alt="app.foto">
     </div>
-    <div class="zoom-pista">Pellizca o toca dos veces para ampliar</div>
+    <div class="zoom-pista" data-i18n="app.pellizca_o_toca_dos_veces_para_ampliar">Pellizca o toca dos veces para ampliar</div>
     <div class="botones">
-      <button type="button" class="btn btn-outline u-f-1 u-d-flex u-ai-center u-jc-center u-gap-6" onclick="descargarFotoChat()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar</button>
-      <button type="button" class="btn btn-gold u-f-1" onclick="cerrarVisorChat()">Cerrar</button>
+      <button type="button" class="btn btn-outline u-f-1 u-d-flex u-ai-center u-jc-center u-gap-6" onclick="descargarFotoChat()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-i18n="app.descargar">Descargar</span></button>
+      <button type="button" class="btn btn-gold u-f-1" onclick="cerrarVisorChat()" data-i18n="app.cerrar">Cerrar</button>
     </div>
   </div>
   <div id="chatGif">
     <div class="cab">
-      <label class="buscar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.6" y2="16.6"/></svg><input id="chatGifBuscar" type="search" placeholder="Buscar GIF" autocomplete="off" oninput="buscarGifEscrito()"></label>
-      <button type="button" onclick="cerrarGifChat()" title="Cerrar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      <label class="buscar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.6" y2="16.6"/></svg><input id="chatGifBuscar" type="search" placeholder="Buscar GIF" autocomplete="off" oninput="buscarGifEscrito()" data-i18n-placeholder="app.buscar_gif"></label>
+      <button type="button" onclick="cerrarGifChat()" title="Cerrar" data-i18n-title="app.cerrar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
     <div id="chatGifChips"></div>
     <div id="chatGifCuerpo"><div id="chatGifRejilla"></div><div id="chatGifAviso" aria-live="polite"></div></div>
     <!-- Atribución obligatoria de GIPHY, con su logo oficial (uno para cada tema) -->
-    <div class="giphy"><img class="giphy-oscuro" src="img/giphy-oscuro.png" alt="Powered by GIPHY" width="120" height="16"><img class="giphy-claro" src="img/giphy-claro.png" alt="Powered by GIPHY" width="116" height="13"></div>
+    <div class="giphy"><img class="giphy-oscuro" src="img/giphy-oscuro.png" alt="Powered by GIPHY" width="120" height="16" data-i18n-alt="app.powered_by_giphy"><img class="giphy-claro" src="img/giphy-claro.png" alt="Powered by GIPHY" width="116" height="13" data-i18n-alt="app.powered_by_giphy"></div>
   </div>
   <div id="chatDialogo" onclick="if(event.target===this)cerrarDialogoChat()"><div class="caja" id="chatDialogoCaja"></div></div>
 </div>
@@ -1275,9 +1275,9 @@
 <div class="modal-overlay u-z-9999" id="modal-quien-eres" style="display:none">
   <div class="ventana u-maxh-85vh u-ovy-auto">
     <div class="u-c-text u-fs-1_25rem u-fw-700 u-mb-8 u-t-center" id="quien-titulo"></div>
-    <p class="u-c-text u-fs-base u-mb-16 u-op-0_8 u-t-center u-lh-1_4">¿Quién eres en este grupo? Si ya te habían añadido, elige tu nombre: conservarás tus gastos y saldos.</p>
+    <p class="u-c-text u-fs-base u-mb-16 u-op-0_8 u-t-center u-lh-1_4" data-i18n="app.quien_eres_en_este_grupo_si_ya_te_habi">¿Quién eres en este grupo? Si ya te habían añadido, elige tu nombre: conservarás tus gastos y saldos.</p>
     <div class="u-mb-18" id="quien-opciones"></div>
-    <button onclick="confirmarQuienEres()" class="btn btn-gold u-w-100p">Continuar</button>
+    <button onclick="confirmarQuienEres()" class="btn btn-gold u-w-100p" data-i18n="app.continuar">Continuar</button>
   </div>
 </div>
 
@@ -1287,13 +1287,13 @@
     <div class="u-c-text u-fs-lg u-fw-800 u-t-center u-mb-6" id="pp-titulo"></div>
     <p class="u-c-text2 u-fs-sm u-t-center u-lh-1_45 u-mb-14" id="pp-texto"></p>
     <div id="pp-importe-wrap" style="display:none;">
-      <input class="u-w-100p u-box-border-box u-bg-dark2 u-b-1_5-solid-gold u-r-md u-p-12 u-fs-1_4rem u-fw-800 u-t-center u-c-gold-text u-mb-10 u-ol-none" id="pp-importe" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" oninput="actualizarPagoPendiente()"
+      <input class="u-w-100p u-box-border-box u-bg-dark2 u-b-1_5-solid-gold u-r-md u-p-12 u-fs-1_4rem u-fw-800 u-t-center u-c-gold-text u-mb-10 u-ol-none" id="pp-importe" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" data-i18n-placeholder="app.importe_0_00" oninput="actualizarPagoPendiente()"
        >
     </div>
     <div class="u-bg-dark4 u-r-md u-p-10-12 u-fs-sm u-lh-1_6 u-mb-14 u-c-text" id="pp-resumen" style="display:none"></div>
     <div class="u-d-flex u-gap-10">
-      <button type="button" onclick="cerrarPagoPendiente()" class="btn btn-outline u-f-1">Cancelar</button>
-      <button type="button" id="pp-aceptar" class="btn btn-gold" onclick="aceptarPagoPendiente()" style="flex:1">Confirmar</button>
+      <button type="button" onclick="cerrarPagoPendiente()" class="btn btn-outline u-f-1" data-i18n="app.cancelar">Cancelar</button>
+      <button type="button" id="pp-aceptar" class="btn btn-gold" onclick="aceptarPagoPendiente()" style="flex:1" data-i18n="app.confirmar">Confirmar</button>
     </div>
   </div>
 </div>
@@ -1303,7 +1303,7 @@
   <div class="ventana u-t-center">
     <div class="u-c-text u-fs-lg u-fw-800 u-mb-8" id="aviso-titulo"></div>
     <p class="u-c-text2 u-fs-base u-lh-1_5 u-mb-16" id="aviso-texto"></p>
-    <button type="button" onclick="cerrarAviso()" class="btn btn-gold u-w-100p"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Entendido</button>
+    <button type="button" onclick="cerrarAviso()" class="btn btn-gold u-w-100p"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <span data-i18n="app.entendido">Entendido</span></button>
   </div>
 </div>
 
@@ -1312,25 +1312,25 @@
   <div class="ventana">
     <div class="u-w-52 u-h-52 u-m-0-auto-12 u-r-50p u-bg-x3cc9f u-d-flex u-ai-center u-jc-center u-c-gold-text"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
     <div class="u-c-text u-fs-1_25rem u-fw-800 u-t-center u-mb-6" id="invitarTitulo"></div>
-    <p class="u-c-text2 u-fs-base u-t-center u-lh-1_45 u-mb-16">Quien abra el enlace podrá registrarse y unirse. Si ya estaba apuntado, elegirá su nombre y conservará sus gastos.</p>
+    <p class="u-c-text2 u-fs-base u-t-center u-lh-1_45 u-mb-16" data-i18n="app.quien_abra_el_enlace_podra_registrarse">Quien abra el enlace podrá registrarse y unirse. Si ya estaba apuntado, elegirá su nombre y conservará sus gastos.</p>
     <div class="u-bg-dark2 u-b-1-solid-line u-r-md u-p-10-12 u-c-text2 u-fs-sm u-ws-nowrap u-ov-hidden u-tov-ellipsis u-mb-14" id="invitarEnlace"></div>
-    <button class="u-w-100p u-p-12 u-r-md u-b-none u-bg-gold u-c-000 u-fw-800 u-fs-md u-d-flex u-ai-center u-jc-center u-gap-8 u-mb-10 u-cur-pointer" type="button" onclick="compartirInvitacion()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> Compartir invitación</button>
+    <button class="u-w-100p u-p-12 u-r-md u-b-none u-bg-gold u-c-000 u-fw-800 u-fs-md u-d-flex u-ai-center u-jc-center u-gap-8 u-mb-10 u-cur-pointer" type="button" onclick="compartirInvitacion()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> <span data-i18n="app.compartir_invitacion">Compartir invitación</span></button>
     <div class="u-d-flex u-gap-10 u-mb-12">
-      <button class="u-f-1 u-p-12 u-r-md u-b-1-solid-whatsapp u-bg-x63738 u-c-whatsapp u-fw-800 u-d-flex u-ai-center u-jc-center u-gap-6 u-cur-pointer" type="button" onclick="whatsappInvitacion()"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg> WhatsApp</button>
-      <button class="u-f-1 u-p-12 u-r-md u-b-x26507 u-bg-none u-c-text u-fw-800 u-d-flex u-ai-center u-jc-center u-gap-6 u-cur-pointer" type="button" onclick="copiarInvitacion()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar</button>
+      <button class="u-f-1 u-p-12 u-r-md u-b-1-solid-whatsapp u-bg-x63738 u-c-whatsapp u-fw-800 u-d-flex u-ai-center u-jc-center u-gap-6 u-cur-pointer" type="button" onclick="whatsappInvitacion()"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg> <span data-i18n="app.whatsapp">WhatsApp</span></button>
+      <button class="u-f-1 u-p-12 u-r-md u-b-x26507 u-bg-none u-c-text u-fw-800 u-d-flex u-ai-center u-jc-center u-gap-6 u-cur-pointer" type="button" onclick="copiarInvitacion()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> <span data-i18n="app.copiar">Copiar</span></button>
     </div>
     <!-- Solo quien creó el grupo: cambiar el enlace (el anterior deja de funcionar) -->
     <div class="u-bt-1-solid-line u-pt-10 u-mb-6" id="invitarRenovar" style="display:none">
-      <button class="u-w-100p u-p-6 u-bg-none u-b-none u-c-text2 u-fs-sm u-fw-700 u-cur-pointer u-ai-center u-jc-center u-gap-6" type="button" id="invitarRenovarBtn" onclick="pedirRenovarInvitacion()" style="display:flex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Cambiar enlace</button>
+      <button class="u-w-100p u-p-6 u-bg-none u-b-none u-c-text2 u-fs-sm u-fw-700 u-cur-pointer u-ai-center u-jc-center u-gap-6" type="button" id="invitarRenovarBtn" onclick="pedirRenovarInvitacion()" style="display:flex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> <span data-i18n="app.cambiar_enlace">Cambiar enlace</span></button>
       <div class="u-t-center" id="invitarRenovarConfirma" style="display:none">
-        <p class="u-c-text2 u-fs-sm u-lh-1_4 u-m-2-0-10">El enlace actual dejará de funcionar. Quien ya está en el grupo no se ve afectado.</p>
+        <p class="u-c-text2 u-fs-sm u-lh-1_4 u-m-2-0-10" data-i18n="app.el_enlace_actual_dejara_de_funcionar_q">El enlace actual dejará de funcionar. Quien ya está en el grupo no se ve afectado.</p>
         <div class="u-d-flex u-gap-8">
-          <button type="button" onclick="cancelarRenovarInvitacion()" class="btn btn-outline u-f-1">Cancelar</button>
-          <button type="button" onclick="renovarInvitacion()" class="btn btn-peligro u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Cambiar enlace</button>
+          <button type="button" onclick="cancelarRenovarInvitacion()" class="btn btn-outline u-f-1" data-i18n="app.cancelar">Cancelar</button>
+          <button type="button" onclick="renovarInvitacion()" class="btn btn-peligro u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> <span data-i18n="app.cambiar_enlace">Cambiar enlace</span></button>
         </div>
       </div>
     </div>
-    <button class="u-w-100p u-p-8 u-bg-none u-b-none u-c-muted u-fw-700 u-cur-pointer" type="button" onclick="cerrarInvitar()">Cerrar</button>
+    <button class="u-w-100p u-p-8 u-bg-none u-b-none u-c-muted u-fw-700 u-cur-pointer" type="button" onclick="cerrarInvitar()" data-i18n="app.cerrar">Cerrar</button>
   </div>
 </div>
 
@@ -1340,15 +1340,15 @@
     <div class="u-w-52 u-h-52 u-m-0-auto-12 u-r-50p u-bg-x3cc9f u-d-flex u-ai-center u-jc-center">
       <svg class="u-c-gold-text" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
     </div>
-    <div class="u-c-text u-fs-lg u-fw-700 u-mb-8 u-t-center">Unirse a un grupo</div>
-    <p class="u-c-text u-fs-base u-mb-16 u-op-0_8 u-t-center u-lh-1_4">Copia el enlace de invitación que te enviaron (por WhatsApp, email…) y pégalo en el campo.</p>
+    <div class="u-c-text u-fs-lg u-fw-700 u-mb-8 u-t-center" data-i18n="app.unirse_a_un_grupo">Unirse a un grupo</div>
+    <p class="u-c-text u-fs-base u-mb-16 u-op-0_8 u-t-center u-lh-1_4" data-i18n="app.copia_el_enlace_de_invitacion_que_te_e">Copia el enlace de invitación que te enviaron (por WhatsApp, email…) y pégalo en el campo.</p>
     <div class="field u-mb-10">
-      <input type="text" id="unirse-enlace-input" placeholder="https://vakapay-app.vercel.app/login.html?invite=…" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="document.getElementById('unirse-enlace-error').style.display='none'" onkeydown="if(event.key==='Enter')unirseConEnlace()">
+      <input type="text" id="unirse-enlace-input" placeholder="https://vakapay-app.vercel.app/login.html?invite=…" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="document.getElementById('unirse-enlace-error').style.display='none'" onkeydown="if(event.key==='Enter')unirseConEnlace()" data-i18n-placeholder="app.https_vakapay_app_vercel_app_login_htm">
     </div>
     <div class="u-c-danger u-fs-sm u-mb-10 u-lh-1_4" id="unirse-enlace-error" style="display:none"></div>
     <div class="u-d-flex u-gap-12 u-mt-6">
-      <button onclick="cerrarUnirseConEnlace()" class="btn btn-outline u-f-1">Cancelar</button>
-      <button onclick="unirseConEnlace()" class="btn btn-gold u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Unirse</button>
+      <button onclick="cerrarUnirseConEnlace()" class="btn btn-outline u-f-1" data-i18n="app.cancelar">Cancelar</button>
+      <button onclick="unirseConEnlace()" class="btn btn-gold u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <span data-i18n="app.unirse">Unirse</span></button>
     </div>
   </div>
 </div>
@@ -1359,8 +1359,8 @@
     <div class="u-mb-14" id="inv-res-icono"></div>
     <div class="u-c-text u-fs-1_35rem u-fw-700 u-mb-10" id="inv-res-titulo"></div>
     <p class="u-c-text u-fs-base u-mb-22 u-op-0_8 u-lh-1_45" id="inv-res-texto"></p>
-    <button id="inv-res-ir" onclick="irAlGrupoInvitado()" class="btn btn-gold u-w-100p">Ir al grupo</button>
-    <button id="inv-res-cerrar" onclick="cerrarResultadoInvitacion()">Entendido</button>
+    <button id="inv-res-ir" onclick="irAlGrupoInvitado()" class="btn btn-gold u-w-100p" data-i18n="app.ir_al_grupo">Ir al grupo</button>
+    <button id="inv-res-cerrar" onclick="cerrarResultadoInvitacion()" data-i18n="app.entendido">Entendido</button>
   </div>
 </div>
 </body>

@@ -20,8 +20,8 @@
 
   function errorGoogle(err, porDefecto) {
     const msg = (err && err.status && err.message) ? err.message
-      : (!err || !err.status) ? 'No se pudo conectar con el servidor. Revisa tu conexión a internet e inténtalo de nuevo.' : porDefecto;
-    mostrarAvisoLogin(err && err.data && err.data.cuenta_bloqueada ? 'Cuenta desactivada' : 'No se pudo entrar con Google', msg, 'error');
+      : (!err || !err.status) ? t('comun.no_se_pudo_conectar_con_el_servidor') : porDefecto;
+    mostrarAvisoLogin(err && err.data && err.data.cuenta_bloqueada ? t('comun.cuenta_desactivada') : t('google_login.no_se_pudo_entrar_con_google'), msg, 'error');
   }
 
   // Lo que devuelve Google (en la web o en la APK) se comprueba en el servidor
@@ -41,7 +41,7 @@
         switchPage('page-registro-google');
       }
     } catch (err) {
-      errorGoogle(err, 'Google no ha confirmado tu identidad. Inténtalo de nuevo.');
+      errorGoogle(err, t('google_login.google_no_ha_confirmado_tu_identidad'));
     } finally {
       if (boton) boton.disabled = false;
     }
@@ -55,11 +55,11 @@
       await P.initialize({ google: { webClientId: clientId, skipAuthOnlyAuthorizationAfterSignIn: true } });
       const res = await P.login({ provider: 'google', options: {} });
       const idToken = res && res.result && res.result.idToken;
-      if (!idToken) throw new Error('sin token');
+      if (!idToken) throw new Error(t('google_login.sin_token'));
       await enviarCredencial(idToken);
     } catch (e) {
       if (/cancel/i.test(String(e && (e.message || e.code) || ''))) return;   // la persona cerró la hoja
-      mostrarAvisoLogin('No se pudo entrar con Google', 'Google no ha respondido. Comprueba que tienes una cuenta de Google en el móvil e inténtalo de nuevo.', 'error');
+      mostrarAvisoLogin(t('google_login.no_se_pudo_entrar_con_google'), t('google_login.google_no_ha_respondido_comprueba_qu'), 'error');
     }
   }
 
@@ -73,7 +73,7 @@
         google.accounts.id.initialize({ client_id: clientId, callback: r => enviarCredencial(r.credential), ux_mode: 'popup', context: 'signin' });
         const caja = document.getElementById('gisBoton'), nuestro = document.getElementById('btnGoogle');
         const ancho = Math.min(400, Math.max(200, Math.round((nuestro || caja).getBoundingClientRect().width || 320)));
-        google.accounts.id.renderButton(caja, { type: 'standard', theme: tema(), size: 'large', shape: 'pill', text: 'continue_with', locale: 'es', width: ancho });
+        google.accounts.id.renderButton(caja, { type: 'standard', theme: tema(), size: 'large', shape: 'pill', text: 'continue_with', locale: idioma.actual(), width: ancho });
         caja.style.display = 'flex';
         if (nuestro) nuestro.style.display = 'none';
       } catch (_) { /* si falla, se queda nuestro botón con «Próximamente» */ }
@@ -104,21 +104,21 @@
     const b = document.getElementById('btnRegistroGoogle');
     if (b.disabled) return;
     let tel = document.getElementById('g-tel').value.trim();
-    if (!tel.startsWith('+')) { mostrarAvisoLogin('Falta el prefijo', 'Escribe el teléfono con el prefijo del país, por ejemplo +34 600 000 000.', 'error'); return; }
+    if (!tel.startsWith('+')) { mostrarAvisoLogin(t('google_login.falta_el_prefijo'), t('google_login.escribe_el_telefono_con_el_prefijo_d'), 'error'); return; }
     if (window.libphonenumber) {
       const n = libphonenumber.parsePhoneNumberFromString(tel);
-      if (!n || !n.isValid()) { mostrarAvisoLogin('Teléfono no válido', 'El número de teléfono no es válido para ese país.', 'error'); return; }
+      if (!n || !n.isValid()) { mostrarAvisoLogin(t('google_login.telefono_no_valido'), t('google_login.el_numero_de_telefono_no_es_valido_p'), 'error'); return; }
       tel = `+${n.countryCallingCode} ${n.nationalNumber}`;
     }
     const texto = b.textContent;
-    b.disabled = true; b.textContent = 'Creando cuenta…';
+    b.disabled = true; b.textContent = t('google_login.creando_cuenta');
     try {
       await vakaData.registroGoogle({ billete, nombre: document.getElementById('g-nombre').value.trim(), tel, acepta: true });
       entrar();
     } catch (err) {
       b.textContent = texto; comprobarRegistroGoogle();
       if (err && err.status === 400 && /minutos/.test(err.message)) switchPage('page-login-inicio');
-      errorGoogle(err, 'No se pudo crear la cuenta.');
+      errorGoogle(err, t('google_login.no_se_pudo_crear_la_cuenta'));
     }
   };
 

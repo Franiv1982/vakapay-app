@@ -29,10 +29,10 @@ function renderStats() {
             <line x1="6" y1="20" x2="6" y2="14"></line>
           </svg>
         </div>
-        <h2 class="u-c-gold-text u-mb-10">Aquí no hay nada... aún</h2>
+        <h2 class="u-c-gold-text u-mb-10">${t('estadisticas.aqui_no_hay_nada_aun')}</h2>
         <p class="u-c-text">${groups.length
-          ? 'Abre uno de tus grupos y vuelve aquí para ver en qué se va el dinero.'
-          : 'Cuando crees un grupo y apuntes gastos, aquí verás en qué se va el dinero.'}</p>
+          ? t('estadisticas.abre_uno_de_tus_grupos_y_vuelve_aqui')
+          : t('estadisticas.cuando_crees_un_grupo_y_apuntes_gast')}</p>
       `;
     }
     warning.style.display = 'block';
@@ -64,7 +64,7 @@ function renderStats() {
   // 4. ACTUALIZACIÓN DE TEXTOS Y KPIs
   // Usamos comprobaciones para no romper el código si el usuario cambia de página rápido
   const sub = document.getElementById('statsSubtitle');
-  if (sub) sub.textContent = count + ' gastos en este grupo'
+  if (sub) sub.textContent = count + t('estadisticas.gastos_en_este_grupo')
   
   if (document.getElementById('skpi1')) {
     document.getElementById('skpi1').textContent = formatoImporte(total, base);
@@ -109,11 +109,11 @@ function renderDonut(catMap, total, base) {
       offset += dashLen;
       const catLabel = CAT_NOMBRES[cat] || cat;
       const n = _statGastos.filter(e => e.cat === cat).length;
-      legendContent += `<button type="button" class="legend-item stat-sel" onclick="elegirStatCat('${cat}')" aria-expanded="${esta}" aria-label="${catLabel}, ${formatoImporte(amt, base)}, ${(pct*100).toFixed(0)}%, ${n} ${n === 1 ? 'gasto' : 'gastos'}"><div class="legend-dot" style="background:${color}"></div><span>${icon} ${catLabel}</span><span class="u-ml-auto u-fw-700 u-fs-sm">${formatoImporte(amt, base)}</span><span class="legend-pct u-ml-0 u-minw-34 u-t-right">${(pct*100).toFixed(0)}%</span><span class="stat-chev">${icono('abajo', 16)}</span></button>`;
+      legendContent += `<button type="button" class="legend-item stat-sel" onclick="elegirStatCat('${cat}')" aria-expanded="${esta}" aria-label="${catLabel}, ${formatoImporte(amt, base)}, ${(pct*100).toFixed(0)}%, ${nGastosTexto(n)}"><div class="legend-dot" style="background:${color}"></div><span>${icon} ${catLabel}</span><span class="u-ml-auto u-fw-700 u-fs-sm">${formatoImporte(amt, base)}</span><span class="legend-pct u-ml-0 u-minw-34 u-t-right">${(pct*100).toFixed(0)}%</span><span class="stat-chev">${icono('abajo', 16)}</span></button>`;
       if (esta) legendContent += detalleStat(_statGastos.filter(e => e.cat === cat), base, 'cat', catLabel);
     });
   }
-  if(cats.length===0) legendContent = '<div class="u-c-muted u-fs-sm u-t-center u-p-8">Sin gastos aún</div>';
+  if(cats.length===0) legendContent = `<div class="u-c-muted u-fs-sm u-t-center u-p-8">${t('estadisticas.sin_gastos_aun')}</div>`;
   svg.innerHTML = svgContent;
   svg.setAttribute('aria-hidden', 'true');   // la lista de debajo hace lo mismo y se lee mejor
   legend.innerHTML = legendContent;
@@ -123,14 +123,14 @@ function renderDonut(catMap, total, base) {
   if (_statSel.cat && catMap[_statSel.cat] != null) {
     centro.textContent = formatoImporte(catMap[_statSel.cat], base);
     if (rotulo) rotulo.textContent = CAT_NOMBRES[_statSel.cat] || _statSel.cat;
-  } else if (rotulo) rotulo.textContent = 'Total';
+  } else if (rotulo) rotulo.textContent = t('estadisticas.total');
   ajustarCentroDona();
 }
 
 // ── Estadísticas: desglose al tocar una categoría o un pagador ──
 let _statSel = { grupo: null, cat: null, payer: null };
 let _statGastos = [];
-const CAT_NOMBRES = { food: 'Comida', transport: 'Transporte', hotel: 'Alojamiento', activity: 'Actividad', other: 'Otro' };
+const CAT_NOMBRES = { food: t('comun.comida'), transport: t('comun.transporte'), hotel: t('comun.alojamiento'), activity: t('comun.actividad'), other: t('comun.otro') };
 function elegirStatCat(cat) { _statSel.cat = _statSel.cat === cat ? null : cat; renderStats(); }
 function elegirStatPagador(i) {
   const nombre = (_statPagadores[i] || [])[0];
@@ -139,33 +139,33 @@ function elegirStatPagador(i) {
 let _statPagadores = [];
 function detalleStat(lista, base, tipo, titulo) {
   const orden = [...lista].sort((a, b) => (b.baseAmt || 0) - (a.baseAmt || 0));
-  const total = orden.reduce((t, e) => t + (Number(e.baseAmt) || 0), 0);
+  const total = orden.reduce((acc, e) => acc + (Number(e.baseAmt) || 0), 0);
   const filas = orden.map(e => {
-    const nombre = escaparHtml(e.desc || e.description || 'Sin descripción');
+    const nombre = escaparHtml(e.desc || e.description || t('comun.sin_descripcion'));
     const meta = tipo === 'cat'
       ? `${escaparHtml(e.payer || e.payer_name || '')} · ${fmtDate(e.date || e.expense_date)}`
-      : `${CAT_NOMBRES[e.cat] || 'Otro'} · ${fmtDate(e.date || e.expense_date)}`;
+      : `${CAT_NOMBRES[e.cat] || t('comun.otro')} · ${fmtDate(e.date || e.expense_date)}`;
     return `<button type="button" class="stat-gasto" onclick="openGasto(${e.idx},'stats')">
       <span class="exp-ico ${CAT_CSS[e.cat] || 'c-other'}">${iconoCat(e.cat, 15)}</span>
       <span class="stat-gasto-info"><span class="stat-gasto-nombre u-d-block">${nombre}</span><span class="stat-gasto-meta u-d-block">${meta}</span></span>
       <span class="stat-gasto-imp">${formatoImporte((Number(e.baseAmt) || 0), base)}</span></button>`;
   }).join('');
   const n = orden.length;
-  return `<div class="stat-detalle" role="region" aria-label="Gastos de ${escaparHtml(titulo)}">
-    <div class="stat-det-cab">${n} ${n === 1 ? 'gasto' : 'gastos'} · ${formatoImporte(total, base)}</div>${filas}</div>`;
+  return `<div class="stat-detalle" role="region" aria-label="${t('estadisticas.gastos_de', { titulo: escaparHtml(titulo) })}">
+    <div class="stat-det-cab">${nGastosTexto(n)} · ${formatoImporte(total, base)}</div>${filas}</div>`;
 }
 
 function renderPayerBars(payerMap, total, base) {
   const el = document.getElementById('payerBars');
   const sorted = Object.entries(payerMap).sort((a,b)=>b[1]-a[1]);
-  if(sorted.length===0){el.innerHTML='<div class="u-c-muted u-fs-sm u-t-center u-p-8">Sin gastos aún</div>';return;}
+  if(sorted.length===0){el.innerHTML=`<div class="u-c-muted u-fs-sm u-t-center u-p-8">${t('estadisticas.sin_gastos_aun')}</div>`;return;}
   const max = sorted[0][1];
   _statPagadores = sorted;
   el.classList.toggle('stats-con-sel', !!_statSel.payer);
   el.innerHTML = sorted.map(([name,amt],i)=>{
     const esta = _statSel.payer === name;
     const suyos = _statGastos.filter(e => (e.payer || e.payer_name) === name);
-    return `<button type="button" class="bar-row stat-sel" onclick="elegirStatPagador(${i})" aria-expanded="${esta}" aria-label="${escaparHtml(name)}, pagó ${formatoImporte(amt, base)}, ${suyos.length} ${suyos.length === 1 ? 'gasto' : 'gastos'}">
+    return `<button type="button" class="bar-row stat-sel" onclick="elegirStatPagador(${i})" aria-expanded="${esta}" aria-label="${t('estadisticas.pago_aria', { name: escaparHtml(name), importe: formatoImporte(amt, base) })}, ${nGastosTexto(suyos.length)}">
       <div class="bar-name">${escaparHtml(name)}</div>
       <div class="bar-track"><div class="bar-fill" style="width:${max?((amt/max)*100).toFixed(1):0}%"></div></div>
       <div class="bar-val">${formatoImporte(amt, base)}</div>

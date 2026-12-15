@@ -23,7 +23,7 @@ async function apiAvisos(metodo, ruta, cuerpo) {
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${vakaData.getToken()}` },
     body: cuerpo ? JSON.stringify(cuerpo) : undefined,
   });
-  if (!r.ok) throw Object.assign(new Error('No se pudo guardar'), { status: r.status });
+  if (!r.ok) throw Object.assign(new Error(t('comun.no_se_pudo_guardar')), { status: r.status });
   return r.status === 204 ? null : r.json();
 }
 
@@ -75,8 +75,8 @@ async function iniciarNotificaciones() {
   P.addListener('pushNotificationReceived', avisoConAppAbierta);
   try {
     // Canales de Android: cada uno se puede silenciar aparte desde los ajustes del móvil
-    await P.createChannel({ id: 'avisos', name: 'Pagos y gastos', description: 'Pagos por confirmar, pagos rechazados y nuevos gastos', importance: 4 });
-    await P.createChannel({ id: 'chat', name: 'Mensajes del chat', description: 'Mensajes nuevos en el chat de tus grupos', importance: 3 });
+    await P.createChannel({ id: 'avisos', name: t('notificaciones.pagos_y_gastos'), description: t('notificaciones.pagos_por_confirmar_pagos_rechazados'), importance: 4 });
+    await P.createChannel({ id: 'chat', name: t('notificaciones.mensajes_del_chat'), description: t('notificaciones.mensajes_nuevos_en_el_chat_de_tus_gr'), importance: 3 });
     let permiso = await P.checkPermissions();
     if (permiso.receive === 'prompt' || permiso.receive === 'prompt-with-rationale') permiso = await P.requestPermissions();
     _permisoAvisos = permiso.receive === 'granted' ? 'granted' : 'denied';
@@ -96,20 +96,20 @@ async function olvidarMovilParaAvisos() {
 function pintarNotaAvisos() {
   const nota = document.getElementById('avisosNota');
   if (!nota) return;
-  if (!pluginPush()) nota.textContent = 'Los avisos llegan a la app de Android. Lo que elijas aquí vale para todos tus móviles.';
-  else if (_permisoAvisos === 'denied') nota.textContent = 'Las notificaciones de VakaPay están desactivadas en tu móvil. Actívalas en Ajustes › Aplicaciones › VakaPay › Notificaciones.';
-  else nota.textContent = 'Elige qué avisos quieres recibir en el móvil.';
+  if (!pluginPush()) nota.textContent = t('notificaciones.los_avisos_llegan_a_la_app_de_androi');
+  else if (_permisoAvisos === 'denied') nota.textContent = t('notificaciones.las_notificaciones_de_vakapay_estan');
+  else nota.textContent = t('notificaciones.elige_que_avisos_quieres_recibir_en');
 }
 function pintarAvisos(prefs) {
-  for (const t of TIPOS_AVISO) {
-    const c = document.querySelector(`input[data-aviso="${t}"]`);
-    if (c) c.checked = prefs[t] !== false;
+  for (const tipo of TIPOS_AVISO) {
+    const c = document.querySelector(`input[data-aviso="${tipo}"]`);
+    if (c) c.checked = prefs[tipo] !== false;
   }
   // Resumen en la fila de Cuenta: «Todas activadas», «3 de 4 activadas»…
-  const activas = TIPOS_AVISO.filter(t => prefs[t] !== false).length;
+  const activas = TIPOS_AVISO.filter(tipo => prefs[tipo] !== false).length;
   const resumen = document.getElementById('avisosResumen');
-  if (resumen) resumen.textContent = activas === TIPOS_AVISO.length ? 'Todas activadas'
-    : activas === 0 ? 'Todas desactivadas' : `${activas} de ${TIPOS_AVISO.length} activadas`;
+  if (resumen) resumen.textContent = activas === TIPOS_AVISO.length ? t('notificaciones.todas_activadas')
+    : activas === 0 ? t('notificaciones.todas_desactivadas') : t('notificaciones.de_activadas', { activas, v1: TIPOS_AVISO.length });
 }
 
 // Ventana de Notificaciones (se abre desde la fila de Cuenta)
@@ -138,7 +138,7 @@ async function cambiarAviso(casilla) {
     pintarAvisos(await apiAvisos('PUT', '/avisos', { [tipo]: casilla.checked }));
   } catch (_) {
     casilla.checked = !casilla.checked;   // vuelve a como estaba
-    toast('No se pudo guardar. Revisa tu conexión.', 'e');
+    toast(t('notificaciones.no_se_pudo_guardar_revisa_tu_conexio'), 'e');
   } finally { casilla.disabled = false; }
 }
 

@@ -85,14 +85,14 @@ function cerrarVentanaCuenta() {
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ventanaCuenta) cerrarVentanaCuenta(); });
 
 // Apariencia: elegir aplica al momento; la fila muestra la elegida
-const NOMBRE_TEMA = { auto: 'Automático', oscuro: 'Oscuro', claro: 'Claro' };
-function elegirTema(t) { cambiarTema(t); pintarResumenTema(); }
+const NOMBRE_TEMA = { auto: t('cuenta.automatico'), oscuro: t('cuenta.oscuro'), claro: t('cuenta.claro') };
+function elegirTema(tema) { cambiarTema(tema); pintarResumenTema(); }
 function pintarResumenTema() {
-  const t = (window.temaActual && temaActual()) || 'auto';
+  const tema = (window.temaActual && temaActual()) || 'auto';
   const r = document.getElementById('resumenTema');
-  if (r) r.textContent = NOMBRE_TEMA[t] || 'Automático';
+  if (r) r.textContent = NOMBRE_TEMA[tema] || t('cuenta.automatico');
   document.querySelectorAll('.opciones-tema [data-tema-opcion]').forEach(b => {
-    const activa = b.dataset.temaOpcion === t;
+    const activa = b.dataset.temaOpcion === tema;
     b.classList.toggle('activa', activa);
     b.setAttribute('aria-checked', activa ? 'true' : 'false');
   });
@@ -143,9 +143,9 @@ function updateReadMode() {
   const p = profile;
   if (!p) return;
   const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || '—'; };
-  set('resumenMisDatos', [p.nombre || p.name, p.tel].filter(Boolean).join(' · ') || 'Nombre, email y teléfono');
-  const cobros = [p.pago_bizum ? 'Bizum' : '', p.pago_iban ? 'Transferencia' : ''].filter(Boolean);
-  set('readCobro', cobros.length ? cobros.join(' · ') : 'Sin configurar');
+  set('resumenMisDatos', [p.nombre || p.name, p.tel].filter(Boolean).join(' · ') || t('cuenta.nombre_email_y_telefono'));
+  const cobros = [p.pago_bizum ? 'Bizum' : '', p.pago_iban ? t('cuenta.transferencia') : ''].filter(Boolean);
+  set('readCobro', cobros.length ? cobros.join(' · ') : t('cuenta.sin_configurar'));
 }
 
 async function saveProfile() {
@@ -157,20 +157,20 @@ async function saveProfile() {
     pago_iban: (document.getElementById('profIban')?.value || '').replace(/\s+/g, '').toUpperCase(),
     avatar: profile.avatar || null
   };
-  if (data.nombre.length < 3) return toast('El nombre debe tener al menos 3 caracteres', 'e');
+  if (data.nombre.length < 3) return toast(t('cuenta.el_nombre_debe_tener_al_menos_3_cara'), 'e');
   // Teléfono obligatorio, con prefijo y válido para su país (se guarda como "+34 608534056")
-  if (!data.tel) return toast('Escribe tu teléfono con el prefijo del país (ej: +34 600 000 000)', 'e');
-  if (!data.tel.startsWith('+')) return toast('Añade el prefijo del país al teléfono (ej: +34)', 'e');
+  if (!data.tel) return toast(t('cuenta.escribe_tu_telefono_con_el_prefijo_d'), 'e');
+  if (!data.tel.startsWith('+')) return toast(t('cuenta.anade_el_prefijo_del_pais_al_telefon'), 'e');
   if (window.libphonenumber) {
     const n = libphonenumber.parsePhoneNumberFromString(data.tel);
-    if (!n || !n.isValid()) return toast('El número de teléfono no es válido para ese país', 'e');
+    if (!n || !n.isValid()) return toast(t('cuenta.el_numero_de_telefono_no_es_valido_p'), 'e');
     data.tel = `+${n.countryCallingCode} ${n.nationalNumber}`;
   }
-  if (data.pago_bizum && !/^\+?[\d\s-]{9,20}$/.test(data.pago_bizum)) return toast('El teléfono para Bizum no es válido', 'e');
-  if (data.pago_iban && !ibanValido(data.pago_iban)) return toast('El IBAN no es válido. Revisa que esté completo.', 'e');
+  if (data.pago_bizum && !/^\+?[\d\s-]{9,20}$/.test(data.pago_bizum)) return toast(t('cuenta.el_telefono_para_bizum_no_es_valido'), 'e');
+  if (data.pago_iban && !ibanValido(data.pago_iban)) return toast(t('cuenta.el_iban_no_es_valido_revisa_que_este'), 'e');
   // Mientras se guarda: «Guardando…» y la ventana quieta, sin poder cerrarla
   const id = ventanaCuenta;
-  const soltarBoton = bloquearBoton(document.querySelector(`#${id} .btn-gold`), 'Guardando…');
+  const soltarBoton = bloquearBoton(document.querySelector(`#${id} .btn-gold`), t('comun.guardando'));
   if (!soltarBoton) return;
   const soltarVentana = bloquearZona(document.querySelector(`#${id} .modal-sheet`));
   guardandoPerfil = true;
@@ -182,12 +182,12 @@ async function saveProfile() {
     updateReadMode();
     await logActivity('Perfil actualizado');
     renderActivity();
-    toast('Perfil guardado', 's');
+    toast(t('cuenta.perfil_guardado'), 's');
     // Si cambió el nombre, en los grupos ya aparece con el nuevo: se recargan
     if (typeof refrescarGruposYAmigos === 'function') refrescarGruposYAmigos();
   } catch (error) {
     guardandoPerfil = false; soltarVentana(); soltarBoton();
-    toast(error.status === 400 && error.message ? error.message : textoError(error, 'No se pudo guardar el perfil.'), 'e');
+    toast(error.status === 400 && error.message ? error.message : textoError(error, t('cuenta.no_se_pudo_guardar_el_perfil')), 'e');
     console.error("Error en saveProfile:", error);
   }
 }
@@ -198,8 +198,8 @@ function updateProfilePreview() {
   
   const displayName = document.getElementById('profileDisplayName');
   const displayEmail = document.getElementById('profileDisplayEmail');
-  if (displayName) displayName.textContent = n || 'Tu Nombre';
-  if (displayEmail) displayEmail.textContent = e || 'tu@email.com';
+  if (displayName) displayName.textContent = n || t('cuenta.tu_nombre');
+  if (displayEmail) displayEmail.textContent = e || t('cuenta.tu_email_com');
 
   const navImg = document.getElementById('user-nav-photo');
   const navInitials = document.getElementById('user-nav-initials');
@@ -281,11 +281,11 @@ async function handleAvatarChange(ev) {
       profile.tiene_mini = !!data.tiene_mini;
       await vakaData.saveProfile(profile);
       pintarAvisoFoto();
-      toast('Foto actualizada', 's');
+      toast(t('cuenta.foto_actualizada'), 's');
     }
   } catch(err) {
     console.error('Error subiendo avatar:', err);
-    toast('No se pudo subir la foto.', 'e');
+    toast(t('cuenta.no_se_pudo_subir_la_foto'), 'e');
   }
 }
 
@@ -300,7 +300,7 @@ function clearAll(){
   groups=[];friends=[];activity=[];profile={};
   ['vp_groups','vp_friends','vp_activity','vp_profile'].forEach(k=>localStorage.removeItem(k));
   renderGroupsList();renderFriends();renderActivity();loadProfile();updateStats();
-  toast('Datos borrados','s');
+  toast(t('cuenta.datos_borrados'),'s');
 }
 
 function cerrarModalBorrarDatos() {
@@ -321,7 +321,7 @@ async function abrirBorrado(tipo) {
     if (!res.ok) throw new Error();
     plan = await res.json();
   } catch (_) {
-    toast('Necesitas conexión a internet para hacer esto', 'e');
+    toast(t('cuenta.necesitas_conexion_a_internet_para_h'), 'e');
     return;
   }
   if (plan.pendientes && plan.pendientes.length) {
@@ -330,35 +330,37 @@ async function abrirBorrado(tipo) {
   }
   const n = plan.grupos_a_borrar.length, m = plan.grupos_a_salir.length;
   const partes = [];
-  if (n) partes.push(`Se borrarán ${n === 1 ? 'el grupo' : `${n} grupos`} que solo usas tú, con sus gastos.`);
-  if (m) partes.push(`Saldrás de ${m === 1 ? '1 grupo compartido' : `${m} grupos compartidos`}; tus gastos pasados seguirán en su historial para el resto.`);
-  partes.push('También se borrarán tus amigos y tu actividad.');
+  if (n) partes.push(t('cuenta.se_borraran_que_solo_usas_tu_con_sus', { v1: n === 1 ? t('cuenta.el_grupo') : t('cuenta.n_grupos', { n }) }));
+  if (m) partes.push(t('cuenta.saldras_de_tus_gastos_pasados_seguir', { v1: m === 1 ? t('cuenta.1_grupo_compartido') : t('cuenta.grupos_compartidos', { m }) }));
+  partes.push(t('cuenta.tambien_se_borraran_tus_amigos_y_tu'));
   if (tipo === 'cuenta') {
     document.getElementById('eliminar-cuenta-resumen').innerHTML =
-      `Se eliminará tu cuenta. ${partes.join(' ')} Esta acción <strong>no se puede deshacer</strong>.`;
+      `${t('cuenta.se_eliminara_tu_cuenta_esta_accion_n', { v1: partes.join(' ') })}`;
     document.getElementById('modal-eliminar-cuenta').style.display = 'flex';
   } else {
-    document.getElementById('borrar-datos-resumen').textContent = `${partes.join(' ')} Esta acción no se puede deshacer.`;
+    document.getElementById('borrar-datos-resumen').textContent = t('cuenta.esta_accion_no_se_puede_deshacer', { v1: partes.join(' ') });
     document.getElementById('modal-borrar-datos').style.display = 'flex';
   }
   document.body.style.overflow = 'hidden';
 }
 
 function mostrarModalPendientes(pendientes, tipo) {
-  const accion = tipo === 'cuenta' ? 'eliminar tu cuenta' : 'borrar tus datos';
-  document.getElementById('pendientes-titulo').textContent = `Aún no puedes ${accion}`;
+  const accion = tipo === 'cuenta' ? t('cuenta.eliminar_tu_cuenta') : t('cuenta.borrar_tus_datos');
+  document.getElementById('pendientes-titulo').textContent = t('cuenta.aun_no_puedes', { accion });
   document.getElementById('pendientes-intro').textContent =
-    `Tienes dinero pendiente en ${pendientes.length === 1 ? 'este grupo' : 'estos grupos'}. Cuando esté saldado, podrás ${accion}.`;
+    t('cuenta.tienes_dinero_pendiente_en_cuando_es', { v1: pendientes.length === 1 ? t('cuenta.este_grupo') : t('cuenta.estos_grupos'), accion });
   // Cada grupo es un botón que lleva a sus Cuentas finales
   document.getElementById('pendientes-lista').innerHTML = pendientes.map(p => {
     let estado;
     // Dos líneas: el nombre del grupo arriba (entero) y el estado debajo
     if (p.por_confirmar && Math.abs(p.balance) <= 0.05) {
       const c = p.por_confirmar;
-      estado = `<span class="pd-estado u-c-gold-text">${icono('reloj',13)} ${escaparHtml(c.para)} debe confirmar tu pago`
-        + (c.importe ? ` de ${formatAmountBase(c.importe)}` : '') + (c.hasta ? ` (hasta el ${fechaDiaMes(c.hasta)})` : '') + `</span>`;
-    } else estado = `<span class="pd-estado ${p.balance < 0 ? 'rojo' : 'verde'}">${p.balance < 0 ? 'Debes' : 'Te deben'} ${formatAmountBase(Math.abs(p.balance))}</span>`;
-    return `<button type="button" class="pd-fila" onclick="irACuentasDeGrupo(${Number(p.id)})" aria-label="${escaparHtml(p.name)}: ver cuentas">
+      estado = `<span class="pd-estado u-c-gold-text">${icono('reloj',13)} ${c.importe
+          ? t('cuenta.debe_confirmar_tu_pago_de', { para: escaparHtml(c.para), importe: formatAmountBase(c.importe) })
+          : t('cuenta.debe_confirmar_tu_pago', { para: escaparHtml(c.para) })}`
+        + (c.hasta ? ` ${t('cuenta.hasta_el', { fecha: fechaDiaMes(c.hasta) })}` : '') + `</span>`;
+    } else estado = `<span class="pd-estado ${p.balance < 0 ? 'rojo' : 'verde'}">${p.balance < 0 ? t('comun.debes') : t('comun.te_deben')} ${formatAmountBase(Math.abs(p.balance))}</span>`;
+    return `<button type="button" class="pd-fila" onclick="irACuentasDeGrupo(${Number(p.id)})" aria-label="${t('cuenta.ver_cuentas_de', { name: escaparHtml(p.name) })}">
       <span class="pd-texto"><span class="pd-nombre">${escaparHtml(p.name)}</span>${estado}</span><span class="pd-flecha" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
     </button>`;
   }).join('');
@@ -380,8 +382,8 @@ function cerrarModalPendientes() {
 
 function resumenBorrado(r) {
   const p = [];
-  if (r.grupos_borrados) p.push(`${r.grupos_borrados} grupo(s) borrado(s)`);
-  if (r.grupos_abandonados) p.push(`saliste de ${r.grupos_abandonados} grupo(s)`);
+  if (r.grupos_borrados) p.push(t('cuenta.grupo_s_borrado_s', { grupos_borrados: r.grupos_borrados }));
+  if (r.grupos_abandonados) p.push(t('cuenta.saliste_de_grupo_s', { grupos_abandonados: r.grupos_abandonados }));
   return p.length ? ` (${p.join(', ')})` : '';
 }
 
@@ -390,10 +392,10 @@ async function ejecutarBorradoDatos() {
   try {
     const r = await vakaData.deleteAllData();
     clearAll();
-    toast('Datos borrados' + resumenBorrado(r), 's');
+    toast(t('cuenta.datos_borrados') + resumenBorrado(r), 's');
   } catch (err) {
     if (err.status === 409 && err.datos?.pendientes) { mostrarModalPendientes(err.datos.pendientes, 'datos'); return; }
-    toast('No se pudieron borrar los datos. No se ha cambiado nada.', 'e');
+    toast(t('cuenta.no_se_pudieron_borrar_los_datos_no_s'), 'e');
   }
 }
 
@@ -404,7 +406,7 @@ async function ejecutarEliminarCuenta() {
     await vakaData.deleteAccount();
   } catch (err) {
     if (err.status === 409 && err.datos?.pendientes) { mostrarModalPendientes(err.datos.pendientes, 'cuenta'); return; }
-    toast('No se pudo eliminar la cuenta. No se ha cambiado nada.', 'e');
+    toast(t('cuenta.no_se_pudo_eliminar_la_cuenta_no_se'), 'e');
     return;
   }
   clearAll();
@@ -420,7 +422,7 @@ function hacerAmpliable(img) {
   img.classList.add('ampliable');
   img.setAttribute('role', 'button');
   img.tabIndex = 0;
-  img.setAttribute('aria-label', 'Ver tu foto de perfil en grande');
+  img.setAttribute('aria-label', t('cuenta.ver_tu_foto_de_perfil_en_grande'));
   img.onclick = () => abrirFotoPerfil(img.src);
   img.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirFotoPerfil(img.src); } };
 }
@@ -429,7 +431,7 @@ function hacerInicialAmpliable(ph) {
   ph.classList.add('ampliable');
   ph.setAttribute('role', 'button');
   ph.tabIndex = 0;
-  ph.setAttribute('aria-label', 'Ver tu inicial en grande');
+  ph.setAttribute('aria-label', t('cuenta.ver_tu_inicial_en_grande'));
   ph.onclick = () => abrirInicialAmpliada(profile.nombre || '?');
   ph.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ph.onclick(); } };
 }
@@ -438,7 +440,7 @@ function abrirFotoPerfil(src) {
   document.getElementById('fotoPerfilInicial').style.display = 'none';
   const img = document.getElementById('fotoPerfilGrande');
   img.style.display = ''; img.src = src;
-  document.querySelector('#fotoPerfilModal .foto-perfil-caja').setAttribute('aria-label', 'Foto en grande');
+  document.querySelector('#fotoPerfilModal .foto-perfil-caja').setAttribute('aria-label', t('cuenta.foto_en_grande'));
   document.getElementById('fotoPerfilModal').style.display = 'flex';
   document.body.style.overflow = 'hidden';
 }
@@ -448,7 +450,7 @@ function abrirInicialAmpliada(nombre) {
   document.getElementById('fotoPerfilGrande').style.display = 'none';
   const ini = document.getElementById('fotoPerfilInicial');
   ini.textContent = letra; ini.style.display = 'flex';
-  document.querySelector('#fotoPerfilModal .foto-perfil-caja').setAttribute('aria-label', `Inicial de ${nombre}`);
+  document.querySelector('#fotoPerfilModal .foto-perfil-caja').setAttribute('aria-label', t('cuenta.inicial_de', { nombre }));
   document.getElementById('fotoPerfilModal').style.display = 'flex';
   document.body.style.overflow = 'hidden';
 }
@@ -516,12 +518,12 @@ async function quitarFotoPerfil() {
   if (!listo) return;
   try {
     const r = await fetch(`${API_BASE}/api/v1/users/me/avatar`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${vakaData.getToken()}` } });
-    if (!r.ok) throw new Error('No se pudo quitar la foto');
+    if (!r.ok) throw new Error(t('cuenta.no_se_pudo_quitar_la_foto'));
     profile.avatar = null; profile.tiene_mini = false;
     await vakaData.saveProfile(profile);
     loadProfile();
-    toast('Foto quitada', 's');
-  } catch (e) { toast(textoError(e, 'No se pudo quitar la foto.'), 'e'); }
+    toast(t('cuenta.foto_quitada'), 's');
+  } catch (e) { toast(textoError(e, t('cuenta.no_se_pudo_quitar_la_foto_2')), 'e'); }
   finally { listo(); }
 }
 
@@ -539,6 +541,6 @@ function recordarVolverACuenta() {
   if (!el || !App || !App.getInfo) return;
   try {
     const info = await App.getInfo();
-    if (info && info.version) el.textContent = `VakaPay · versión ${info.version}${info.build ? ` (${info.build})` : ''}`;
+    if (info && info.version) el.textContent = t('cuenta.vakapay_version', { version: info.version, v1: info.build ? ` (${info.build})` : '' });
   } catch (_) { /* se queda el texto de la web */ }
 })();

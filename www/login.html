@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vakapay - Acceso</title>
+    <title data-i18n="login.vakapay_acceso">Vakapay - Acceso</title>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="tokens.css">
 <script>
@@ -324,21 +324,21 @@
     <!-- ═══ PÁGINA: INICIO DE ACCESO ═══ -->
     <div class="page active" id="page-login-inicio">
         <div class="auth-box"><div class="u-w-100p u-maxw-460 u-m-0-auto">
-            <img src="logo_vakapay.png" class="logo" alt="Vakapay Logo">
+            <img src="logo_vakapay.png" class="logo" alt="Vakapay Logo" data-i18n-alt="login.vakapay_logo">
             <h1>VAKAPAY</h1>
-            <p class="auth-subtitle">Divide gastos, no amistades</p>
-            <button onclick="switchPage('page-registro')" class="btn-primary">Regístrate</button>
-            <button onclick="switchPage('page-login-formulario')" class="btn-outline">Iniciar sesión</button>
-            <div class="separator">o bien</div>
+            <p class="auth-subtitle" data-i18n="login.divide_gastos_no_amistades">Divide gastos, no amistades</p>
+            <button onclick="switchPage('page-registro')" class="btn-primary" data-i18n="login.registrate">Regístrate</button>
+            <button onclick="switchPage('page-login-formulario')" class="btn-outline" data-i18n="login.iniciar_sesion">Iniciar sesión</button>
+            <div class="separator" data-i18n="login.o_bien">o bien</div>
             <!-- Seguir con Google (#69): en la web se sustituye por el botón oficial de Google;
                  sin configurar en Vercel, avisa de que llega pronto -->
             <button class="btn-google" id="btnGoogle" onclick="mostrarAvisoLogin('Próximamente', 'El acceso con Google estará disponible en una próxima versión. Mientras tanto, regístrate con tu email.', 'pronto')">
-                <img src="logo_google.png" alt=""> Seguir con Google
+                <img src="logo_google.png" alt=""> <span data-i18n="login.seguir_con_google">Seguir con Google</span>
             </button>
             <div id="gisBoton" class="gis-boton" style="display:none"></div>
-            <p class="aviso-legal">Al continuar con Google aceptas los <a href="terminos.html" target="_blank" rel="noopener">Términos y condiciones</a> y la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>.</p>
-            <nav class="enlaces-legales" aria-label="Información legal">
-                <a href="privacidad.html">Política de privacidad</a><span aria-hidden="true">·</span><a href="terminos.html">Términos y condiciones</a>
+            <p class="aviso-legal"><span data-i18n="login.al_continuar_con_google_aceptas_los">Al continuar con Google aceptas los</span> <a href="terminos.html" target="_blank" rel="noopener" data-i18n="login.terminos_y_condiciones">Términos y condiciones</a> <span data-i18n="login.y_la">y la</span> <a href="privacidad.html" target="_blank" rel="noopener" data-i18n="login.politica_de_privacidad">Política de privacidad</a>.</p>
+            <nav class="enlaces-legales" aria-label="Información legal" data-i18n-aria-label="login.informacion_legal">
+                <a href="privacidad.html" data-i18n="login.politica_de_privacidad">Política de privacidad</a><span aria-hidden="true">·</span><a href="terminos.html" data-i18n="login.terminos_y_condiciones">Términos y condiciones</a>
             </nav>
         </div></div>
     </div>
@@ -346,50 +346,50 @@
 	<!-- ═══ PÁGINA: FORMULARIO DE LOGIN ═══ -->
 <div class="page" id="page-login-formulario">
     <div class="auth-box"><div class="u-w-100p u-maxw-460 u-m-0-auto">
-        <h2 class="u-m-0-0-8-0 u-c-text u-fs-xl u-t-center">Inicia sesión</h2>
-        <p class="auth-sub">Introduce tus credenciales para entrar.</p>
+        <h2 class="u-m-0-0-8-0 u-c-text u-fs-xl u-t-center" data-i18n="login.inicia_sesion">Inicia sesión</h2>
+        <p class="auth-sub" data-i18n="login.introduce_tus_credenciales_para_entrar">Introduce tus credenciales para entrar.</p>
         <div class="auth-form u-d-flex u-dir-column">
             <div class="u-mb-16">
-                <input type="email" id="login-email" placeholder="ej: tu.email@gmail.com" class="auth-input u-mb-0" oninput="checkLoginFields()">
+                <input type="email" id="login-email" placeholder="ej: tu.email@gmail.com" class="auth-input u-mb-0" oninput="checkLoginFields()" data-i18n-placeholder="login.ej_tu_email_gmail_com">
             </div>
             <div class="password-wrapper u-pos-relative u-w-100p u-mb-16">
-                <input type="password" id="login-pass" placeholder="Contraseña" class="auth-input u-w-100p u-mb-0" oninput="checkLoginFields()">
+                <input type="password" id="login-pass" placeholder="Contraseña" class="auth-input u-w-100p u-mb-0" oninput="checkLoginFields()" data-i18n-placeholder="login.contrasena">
                 <span class="toggle-password u-pos-absolute u-right-15 u-top-50p u-tf-translatey-50p u-cur-pointer u-d-flex u-ai-center u-h-100p" aria-label="Mostrar u ocultar la contraseña" onclick="togglePass('login-pass', this)" 
-                     ><svg class="icono" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+                      data-i18n-aria-label="login.mostrar_u_ocultar_la_contrasena"><svg class="icono" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
             </div>
             <div class="u-t-right u-mb-16">
                 <a class="u-c-gold-text u-fs-base u-cur-pointer u-op-_85" onclick="switchPage('page-recuperar-password')" 
-                  >
+                   data-i18n="login.olvidaste_tu_contrasena">
                    ¿Olvidaste tu contraseña?
                 </a>
             </div>
         </div>
-        <button id="btnEntrar" onclick="iniciarSesion()" class="btn-primary u-mt-10" disabled>Entrar</button>
-        <button class="u-bg-none u-b-1-solid-gold u-c-gold-text u-fs-base u-mt-14 u-cur-pointer u-ls-_4 u-p-8-24 u-r-sm u-d-block u-ml-auto u-mr-auto" onclick="switchPage('page-login-inicio')">Volver al inicio</button>
+        <button id="btnEntrar" onclick="iniciarSesion()" class="btn-primary u-mt-10" disabled data-i18n="login.entrar">Entrar</button>
+        <button class="u-bg-none u-b-1-solid-gold u-c-gold-text u-fs-base u-mt-14 u-cur-pointer u-ls-_4 u-p-8-24 u-r-sm u-d-block u-ml-auto u-mr-auto" onclick="switchPage('page-login-inicio')" data-i18n="login.volver_al_inicio">Volver al inicio</button>
     </div></div>
 </div>
 
 <!-- ═══ PÁGINA: RECUPERAR CONTRASEÑA (paso 1: correo) ═══ -->
 <div class="page" id="page-recuperar-password">
     <div class="auth-box"><div class="u-w-100p u-maxw-460 u-m-0-auto">
-        <h2 class="u-m-0-0-8-0 u-c-text u-fs-xl u-t-center">Restablece tu contraseña</h2>
-        <p class="auth-sub u-t-center">Para proteger tu información, necesitamos verificar tu correo electrónico.</p>
+        <h2 class="u-m-0-0-8-0 u-c-text u-fs-xl u-t-center" data-i18n="login.restablece_tu_contrasena">Restablece tu contraseña</h2>
+        <p class="auth-sub u-t-center" data-i18n="login.para_proteger_tu_informacion_necesitam">Para proteger tu información, necesitamos verificar tu correo electrónico.</p>
         <div class="auth-form u-d-flex u-dir-column u-mt-16">
             <div class="u-mb-16">
-                <input type="email" id="recuperar-email" placeholder="ej: tu.email@gmail.com" class="auth-input u-mb-0" oninput="checkRecuperarFields()">
+                <input type="email" id="recuperar-email" placeholder="ej: tu.email@gmail.com" class="auth-input u-mb-0" oninput="checkRecuperarFields()" data-i18n-placeholder="login.ej_tu_email_gmail_com">
             </div>
         </div>
-        <button id="btnContinuarRecuperar" onclick="enviarCodigoRecuperacion()" class="btn-primary u-mt-10" disabled>Continuar</button>
-        <button class="u-bg-none u-b-1-solid-gold u-c-gold-text u-fs-base u-mt-14 u-cur-pointer u-ls-_4 u-p-8-24 u-r-sm u-d-block u-ml-auto u-mr-auto" onclick="switchPage('page-login-formulario')">Volver</button>
+        <button id="btnContinuarRecuperar" onclick="enviarCodigoRecuperacion()" class="btn-primary u-mt-10" disabled data-i18n="login.continuar">Continuar</button>
+        <button class="u-bg-none u-b-1-solid-gold u-c-gold-text u-fs-base u-mt-14 u-cur-pointer u-ls-_4 u-p-8-24 u-r-sm u-d-block u-ml-auto u-mr-auto" onclick="switchPage('page-login-formulario')" data-i18n="login.volver">Volver</button>
     </div></div>
 </div>
 
 <!-- ═══ PÁGINA: RECUPERAR CONTRASEÑA (paso 2: código OTP) ═══ -->
 <div class="page" id="page-verificar-codigo">
     <div class="auth-box"><div class="u-w-100p u-maxw-460 u-m-0-auto">
-        <h2 class="u-m-0-0-8-0 u-c-text u-fs-xl u-t-center">Verifica tu código</h2>
-        <p class="auth-sub u-t-center" id="codigo-sub-soporte" style="display:none">Escribe el código de 6 dígitos que te ha facilitado soporte.</p>
-        <p class="auth-sub u-t-center" id="codigo-sub-correo">Enviamos un código de 6 dígitos a <span class="u-c-gold-text u-fw-700" id="codigo-email-destino">tu correo</span></p>
+        <h2 class="u-m-0-0-8-0 u-c-text u-fs-xl u-t-center" data-i18n="login.verifica_tu_codigo">Verifica tu código</h2>
+        <p class="auth-sub u-t-center" id="codigo-sub-soporte" style="display:none" data-i18n="login.escribe_el_codigo_de_6_digitos_que_te">Escribe el código de 6 dígitos que te ha facilitado soporte.</p>
+        <p class="auth-sub u-t-center" id="codigo-sub-correo"><span data-i18n="login.enviamos_un_codigo_de_6_digitos_a">Enviamos un código de 6 dígitos a</span> <span class="u-c-gold-text u-fw-700" id="codigo-email-destino" data-i18n="login.tu_correo">tu correo</span></p>
 
         <div class="u-d-flex u-gap-8 u-jc-center u-m-24-0-10">
             <input type="text" maxlength="1" inputmode="numeric" class="auth-input otp-input" id="otp-1" oninput="moverAlSiguiente(this,'otp-2')" onkeydown="moverAlAnterior(event,this,null)">
@@ -402,76 +402,76 @@
 
         <div class="u-t-center u-mb-20 u-fs-base">
             <span class="u-c-muted" id="contador-reenvio">3:00</span>
-            <a id="enlace-reenviar" onclick="reenviarCodigo()" class="deshabilitado u-c-gold-text u-cur-pointer u-ml-6">Reenviar código</a>
+            <a id="enlace-reenviar" onclick="reenviarCodigo()" class="deshabilitado u-c-gold-text u-cur-pointer u-ml-6" data-i18n="login.reenviar_codigo">Reenviar código</a>
         </div>
 
-        <button id="btnVerificarCodigo" onclick="verificarCodigo()" class="btn-primary u-mt-0" disabled>Verificar</button>
-        <button class="u-bg-none u-b-1-solid-gold u-c-gold-text u-fs-base u-mt-14 u-cur-pointer u-ls-_4 u-p-8-24 u-r-sm u-d-block u-ml-auto u-mr-auto" onclick="switchPage('page-recuperar-password')">Volver</button>
+        <button id="btnVerificarCodigo" onclick="verificarCodigo()" class="btn-primary u-mt-0" disabled data-i18n="login.verificar">Verificar</button>
+        <button class="u-bg-none u-b-1-solid-gold u-c-gold-text u-fs-base u-mt-14 u-cur-pointer u-ls-_4 u-p-8-24 u-r-sm u-d-block u-ml-auto u-mr-auto" onclick="switchPage('page-recuperar-password')" data-i18n="login.volver">Volver</button>
     </div></div>
 </div>
 
 <!-- ═══ PÁGINA: NUEVA CONTRASEÑA ═══ -->
 <div class="page" id="page-nueva-password">
     <div class="auth-box"><div class="u-w-100p u-maxw-460 u-m-0-auto">
-        <h2 class="u-m-0-0-8-0 u-c-text u-fs-xl u-t-center">Restablece tu contraseña</h2>
-        <p class="auth-sub u-t-center">A continuación crea una contraseña segura.</p>
+        <h2 class="u-m-0-0-8-0 u-c-text u-fs-xl u-t-center" data-i18n="login.restablece_tu_contrasena">Restablece tu contraseña</h2>
+        <p class="auth-sub u-t-center" data-i18n="login.a_continuacion_crea_una_contrasena_seg">A continuación crea una contraseña segura.</p>
         
         <div class="auth-form u-d-flex u-dir-column u-mt-16">
             <div class="input-group">
-                <input type="password" id="new-pass" placeholder="Nueva contraseña (mín. 8 caracteres)" class="auth-input" autocomplete="new-password" oninput="checkNewPassFields()">
-                <span class="toggle-password" aria-label="Mostrar u ocultar la contraseña" onclick="togglePass('new-pass', this)"><svg class="icono" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+                <input type="password" id="new-pass" placeholder="Nueva contraseña (mín. 8 caracteres)" class="auth-input" autocomplete="new-password" oninput="checkNewPassFields()" data-i18n-placeholder="login.nueva_contrasena_min_8_caracteres">
+                <span class="toggle-password" aria-label="Mostrar u ocultar la contraseña" onclick="togglePass('new-pass', this)" data-i18n-aria-label="login.mostrar_u_ocultar_la_contrasena"><svg class="icono" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
                 <div class="u-mt-8 u-t-left" id="new-pass-rules" style="display:none">
-                    <div class="u-fs-sm u-c-danger u-mb-4" id="new-rule-len">✗ Mínimo 8 caracteres</div>
-                    <div class="u-fs-sm u-c-danger u-mb-4" id="new-rule-upper">✗ Una mayúscula</div>
-                    <div class="u-fs-sm u-c-danger u-mb-4" id="new-rule-lower">✗ Una minúscula</div>
-                    <div class="u-fs-sm u-c-danger u-mb-4" id="new-rule-num">✗ Un número</div>
-                    <div class="u-fs-sm u-c-danger" id="new-rule-sym">✗ Un símbolo (!@#$...)</div>
+                    <div class="u-fs-sm u-c-danger u-mb-4" id="new-rule-len" data-i18n="login.minimo_8_caracteres">✗ Mínimo 8 caracteres</div>
+                    <div class="u-fs-sm u-c-danger u-mb-4" id="new-rule-upper" data-i18n="login.una_mayuscula">✗ Una mayúscula</div>
+                    <div class="u-fs-sm u-c-danger u-mb-4" id="new-rule-lower" data-i18n="login.una_minuscula">✗ Una minúscula</div>
+                    <div class="u-fs-sm u-c-danger u-mb-4" id="new-rule-num" data-i18n="login.un_numero">✗ Un número</div>
+                    <div class="u-fs-sm u-c-danger" id="new-rule-sym" data-i18n="login.un_simbolo">✗ Un símbolo (!@#$...)</div>
                 </div>
             </div>
             
             <div class="input-group u-mb-20">
-                <input type="password" id="new-pass-confirm" placeholder="Repite tu contraseña" class="auth-input" autocomplete="new-password" oninput="checkNewPassFields()">
-                <span class="toggle-password" aria-label="Mostrar u ocultar la contraseña" onclick="togglePass('new-pass-confirm', this)"><svg class="icono" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+                <input type="password" id="new-pass-confirm" placeholder="Repite tu contraseña" class="auth-input" autocomplete="new-password" oninput="checkNewPassFields()" data-i18n-placeholder="login.repite_tu_contrasena">
+                <span class="toggle-password" aria-label="Mostrar u ocultar la contraseña" onclick="togglePass('new-pass-confirm', this)" data-i18n-aria-label="login.mostrar_u_ocultar_la_contrasena"><svg class="icono" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
             </div>
         </div>
 
-        <button id="btnGuardarPassword" onclick="guardarNuevaPassword()" class="btn-primary u-mt-10" disabled>Continuar</button>
-        <button class="u-bg-none u-b-1-solid-gold u-c-gold-text u-fs-base u-mt-14 u-cur-pointer u-ls-_4 u-p-8-24 u-r-sm u-d-block u-ml-auto u-mr-auto" onclick="switchPage('page-verificar-codigo')">Volver</button>
+        <button id="btnGuardarPassword" onclick="guardarNuevaPassword()" class="btn-primary u-mt-10" disabled data-i18n="login.continuar">Continuar</button>
+        <button class="u-bg-none u-b-1-solid-gold u-c-gold-text u-fs-base u-mt-14 u-cur-pointer u-ls-_4 u-p-8-24 u-r-sm u-d-block u-ml-auto u-mr-auto" onclick="switchPage('page-verificar-codigo')" data-i18n="login.volver">Volver</button>
     </div></div>
 </div>
     <!-- ═══ PÁGINA: REGISTRO ═══ -->
 <!-- ═══ PÁGINA: COMPLETAR REGISTRO CON GOOGLE (#69) ═══ -->
 <div class="page" id="page-registro-google">
     <div class="auth-box"><div class="u-w-100p u-maxw-460 u-m-0-auto">
-        <h2 class="u-m-0-0-8-0 u-c-text u-fs-xl u-t-center">Completa tu registro</h2>
-        <p class="auth-sub">Entras con Google como <strong id="g-email"></strong>. Solo falta tu teléfono: lo necesitan tus grupos para Bizum y para encontrarte.</p>
+        <h2 class="u-m-0-0-8-0 u-c-text u-fs-xl u-t-center" data-i18n="login.completa_tu_registro">Completa tu registro</h2>
+        <p class="auth-sub"><span data-i18n="login.entras_con_google_como">Entras con Google como</span> <strong id="g-email"></strong><span data-i18n="login.solo_falta_tu_telefono_lo_necesitan_tu">. Solo falta tu teléfono: lo necesitan tus grupos para Bizum y para encontrarte.</span></p>
         <div class="auth-form u-d-flex u-dir-column">
             <div class="input-group">
-                <label class="etiqueta-g" for="g-nombre">Nombre</label>
-                <input type="text" id="g-nombre" maxlength="40" placeholder="Nombre completo" class="auth-input" autocomplete="name" oninput="comprobarRegistroGoogle()">
+                <label class="etiqueta-g" for="g-nombre" data-i18n="login.nombre">Nombre</label>
+                <input type="text" id="g-nombre" maxlength="40" placeholder="Nombre completo" class="auth-input" autocomplete="name" oninput="comprobarRegistroGoogle()" data-i18n-placeholder="login.nombre_completo">
             </div>
             <div class="input-group">
-                <label class="etiqueta-g" for="g-tel">Teléfono</label>
+                <label class="etiqueta-g" for="g-tel" data-i18n="login.telefono">Teléfono</label>
                 <input type="tel" id="g-tel" placeholder="+34 600 000 000" class="auth-input" autocomplete="tel" inputmode="tel" oninput="comprobarRegistroGoogle()">
             </div>
-            <label class="acepto-g"><input type="checkbox" id="g-acepta" onchange="comprobarRegistroGoogle()"><span>Acepto los <a href="terminos.html" target="_blank" rel="noopener">Términos y condiciones</a> y la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a></span></label>
-            <button id="btnRegistroGoogle" class="btn-primary u-mt-10" onclick="completarRegistroGoogle()" disabled>Crear cuenta</button>
-            <button class="u-bg-none u-b-1-solid-gold u-c-gold-text u-fs-base u-mt-14 u-cur-pointer u-ls-_4 u-p-8-24 u-r-sm u-d-block u-ml-auto u-mr-auto" onclick="switchPage('page-login-inicio')">Volver al inicio</button>
+            <label class="acepto-g"><input type="checkbox" id="g-acepta" onchange="comprobarRegistroGoogle()"><span><span data-i18n="login.acepto_los">Acepto los</span> <a href="terminos.html" target="_blank" rel="noopener" data-i18n="login.terminos_y_condiciones">Términos y condiciones</a> <span data-i18n="login.y_la">y la</span> <a href="privacidad.html" target="_blank" rel="noopener" data-i18n="login.politica_de_privacidad">Política de privacidad</a></span></label>
+            <button id="btnRegistroGoogle" class="btn-primary u-mt-10" onclick="completarRegistroGoogle()" disabled data-i18n="login.crear_cuenta">Crear cuenta</button>
+            <button class="u-bg-none u-b-1-solid-gold u-c-gold-text u-fs-base u-mt-14 u-cur-pointer u-ls-_4 u-p-8-24 u-r-sm u-d-block u-ml-auto u-mr-auto" onclick="switchPage('page-login-inicio')" data-i18n="login.volver_al_inicio">Volver al inicio</button>
         </div>
     </div></div>
 </div>
 
 <div class="page" id="page-registro">
     <div class="auth-box"><div class="u-w-100p u-maxw-460 u-m-0-auto">
-        <h2 class="u-m-0-0-8-0 u-c-text u-fs-xl u-t-center">Crea tu cuenta</h2>
-        <p class="auth-sub">Únete a Vakapay y empieza a dividir gastos.</p>
+        <h2 class="u-m-0-0-8-0 u-c-text u-fs-xl u-t-center" data-i18n="login.crea_tu_cuenta">Crea tu cuenta</h2>
+        <p class="auth-sub" data-i18n="login.unete_a_vakapay_y_empieza_a_dividir_ga">Únete a Vakapay y empieza a dividir gastos.</p>
         <div class="auth-form u-d-flex u-dir-column">
             <div class="input-group">
-                <input type="text" id="reg-nombre" maxlength="40" placeholder="Nombre completo" class="auth-input" autocomplete="name" inputmode="text" oninput="checkRegistroFields()">
+                <input type="text" id="reg-nombre" maxlength="40" placeholder="Nombre completo" class="auth-input" autocomplete="name" inputmode="text" oninput="checkRegistroFields()" data-i18n-placeholder="login.nombre_completo">
                 <span id="err-nombre" class="error-message"></span>
             </div>
             <div class="input-group">
-                <input type="email" id="reg-email" placeholder="ej: tu.email@gmail.com" class="auth-input" autocomplete="email" inputmode="email" oninput="checkRegistroFields()">
+                <input type="email" id="reg-email" placeholder="ej: tu.email@gmail.com" class="auth-input" autocomplete="email" inputmode="email" oninput="checkRegistroFields()" data-i18n-placeholder="login.ej_tu_email_gmail_com">
                 <span id="err-email" class="error-message"></span>
             </div>
             <div class="input-group u-mb-24">
@@ -480,30 +480,30 @@
                         <span id="prefixFlag"><svg class="icono" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
                         <span id="prefixCode">+--</span>
                     </button>
-                    <input type="tel" id="reg-tel" placeholder="Número de teléfono" class="auth-input phone-input" autocomplete="tel" inputmode="tel" oninput="this.value=this.value.replace(/[^\d\s-]/g,'');limpiarErrorTelefono();checkRegistroFields()">
+                    <input type="tel" id="reg-tel" placeholder="Número de teléfono" class="auth-input phone-input" autocomplete="tel" inputmode="tel" oninput="this.value=this.value.replace(/[^\d\s-]/g,'');limpiarErrorTelefono();checkRegistroFields()" data-i18n-placeholder="login.numero_de_telefono">
                 </div>
                 <span id="err-tel" class="error-message u-top-54"></span>
             </div>
             <div class="input-group">
-                <input type="password" id="reg-pass" placeholder="Contraseña (mín. 8 caracteres)" class="auth-input" autocomplete="new-password" oninput="checkRegistroFields()">
-                <span class="toggle-password" aria-label="Mostrar u ocultar la contraseña" onclick="togglePass('reg-pass', this)"><svg class="icono" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+                <input type="password" id="reg-pass" placeholder="Contraseña (mín. 8 caracteres)" class="auth-input" autocomplete="new-password" oninput="checkRegistroFields()" data-i18n-placeholder="login.contrasena_min_8_caracteres">
+                <span class="toggle-password" aria-label="Mostrar u ocultar la contraseña" onclick="togglePass('reg-pass', this)" data-i18n-aria-label="login.mostrar_u_ocultar_la_contrasena"><svg class="icono" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
                 <span id="err-pass" class="error-message"></span>
                 <div class="u-mt-8 u-t-left" id="pass-rules" style="display:none">
-                    <div class="u-fs-sm u-c-danger u-mb-4" id="rule-len" >✗ Mínimo 8 caracteres</div>
-                    <div class="u-fs-sm u-c-danger u-mb-4" id="rule-upper">✗ Una mayúscula</div>
-                    <div class="u-fs-sm u-c-danger u-mb-4" id="rule-lower">✗ Una minúscula</div>
-                    <div class="u-fs-sm u-c-danger u-mb-4" id="rule-num" >✗ Un número</div>
-                    <div class="u-fs-sm u-c-danger" id="rule-sym" >✗ Un símbolo (!@#$...)</div>
+                    <div class="u-fs-sm u-c-danger u-mb-4" id="rule-len"  data-i18n="login.minimo_8_caracteres">✗ Mínimo 8 caracteres</div>
+                    <div class="u-fs-sm u-c-danger u-mb-4" id="rule-upper" data-i18n="login.una_mayuscula">✗ Una mayúscula</div>
+                    <div class="u-fs-sm u-c-danger u-mb-4" id="rule-lower" data-i18n="login.una_minuscula">✗ Una minúscula</div>
+                    <div class="u-fs-sm u-c-danger u-mb-4" id="rule-num"  data-i18n="login.un_numero">✗ Un número</div>
+                    <div class="u-fs-sm u-c-danger" id="rule-sym"  data-i18n="login.un_simbolo">✗ Un símbolo (!@#$...)</div>
                 </div>
             </div>
             <div class="input-group">
-                <input type="password" id="reg-pass-confirm" placeholder="Repite tu contraseña" class="auth-input" autocomplete="new-password" oninput="checkRegistroFields()">
-                <span class="toggle-password" aria-label="Mostrar u ocultar la contraseña" onclick="togglePass('reg-pass-confirm', this)"><svg class="icono" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+                <input type="password" id="reg-pass-confirm" placeholder="Repite tu contraseña" class="auth-input" autocomplete="new-password" oninput="checkRegistroFields()" data-i18n-placeholder="login.repite_tu_contrasena">
+                <span class="toggle-password" aria-label="Mostrar u ocultar la contraseña" onclick="togglePass('reg-pass-confirm', this)" data-i18n-aria-label="login.mostrar_u_ocultar_la_contrasena"><svg class="icono" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
                 <span id="err-pass-confirm" class="error-message"></span>
             </div>
-            <button id="btnRegistrarse" class="btn-primary u-mt-10" onclick="handleRegistro()" disabled>Registrarse</button>
-            <p class="aviso-legal">Al registrarte aceptas los <a href="terminos.html" target="_blank" rel="noopener">Términos y condiciones</a> y la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>.</p>
-            <button class="u-bg-none u-b-1-solid-gold u-c-gold-text u-fs-base u-mt-14 u-cur-pointer u-ls-_4 u-p-8-24 u-r-sm u-d-block u-ml-auto u-mr-auto" onclick="safeBack()">Volver al inicio</button>
+            <button id="btnRegistrarse" class="btn-primary u-mt-10" onclick="handleRegistro()" disabled data-i18n="login.registrarse">Registrarse</button>
+            <p class="aviso-legal"><span data-i18n="login.al_registrarte_aceptas_los">Al registrarte aceptas los</span> <a href="terminos.html" target="_blank" rel="noopener" data-i18n="login.terminos_y_condiciones">Términos y condiciones</a> <span data-i18n="login.y_la">y la</span> <a href="privacidad.html" target="_blank" rel="noopener" data-i18n="login.politica_de_privacidad">Política de privacidad</a>.</p>
+            <button class="u-bg-none u-b-1-solid-gold u-c-gold-text u-fs-base u-mt-14 u-cur-pointer u-ls-_4 u-p-8-24 u-r-sm u-d-block u-ml-auto u-mr-auto" onclick="safeBack()" data-i18n="login.volver_al_inicio">Volver al inicio</button>
         </div>
     </div></div>
 </div>
@@ -558,7 +558,7 @@ async function enviarCodigoRecuperacion() {
     const email = document.getElementById('recuperar-email').value.trim();
     const btn = document.getElementById('btnContinuarRecuperar');
     btn.disabled = true; 
-    btn.textContent = 'Enviando...';
+    btn.textContent = t('login_js.enviando');
     try {
         await vakaData.forgotPassword({ email });
 
@@ -574,12 +574,12 @@ async function enviarCodigoRecuperacion() {
     } catch (error) {
         console.error("Error en recuperación:", error);
         const sinCorreo = !!(error.data && error.data.email_no_enviado);
-        mostrarAvisoLogin(sinCorreo ? 'Correo no enviado' : 'No se pudo continuar',
-                          error.message || 'No se pudo enviar el código. Inténtalo de nuevo.', sinCorreo ? 'correo' : 'error',
-                          sinCorreo ? { texto: 'Tengo un código', fn: () => irAEscribirCodigo(email) } : null);
+        mostrarAvisoLogin(sinCorreo ? t('login_js.correo_no_enviado') : t('login_js.no_se_pudo_continuar'),
+                          error.message || t('login_js.no_se_pudo_enviar_el_codigo_intental'), sinCorreo ? 'correo' : 'error',
+                          sinCorreo ? { texto: t('login_js.tengo_un_codigo'), fn: () => irAEscribirCodigo(email) } : null);
     } finally {
         btn.disabled = false; 
-        btn.textContent = 'Continuar';
+        btn.textContent = t('login.continuar');
     }
 }
 
@@ -638,8 +638,8 @@ async function reenviarCodigo() {
         await vakaData.forgotPassword({ email });
     } catch (error) {
         enlace.classList.remove('deshabilitado');
-        mostrarAvisoLogin(error.data && error.data.email_no_enviado ? 'Correo no enviado' : 'No se pudo reenviar',
-                          error.message || 'No se pudo reenviar el código. Inténtalo de nuevo.', error.data && error.data.email_no_enviado ? 'correo' : 'error');
+        mostrarAvisoLogin(error.data && error.data.email_no_enviado ? t('login_js.correo_no_enviado') : t('login_js.no_se_pudo_reenviar'),
+                          error.message || t('login_js.no_se_pudo_reenviar_el_codigo_intent'), error.data && error.data.email_no_enviado ? 'correo' : 'error');
         return;
     }
     ['otp-1','otp-2','otp-3','otp-4','otp-5','otp-6'].forEach(id => document.getElementById(id).value = '');
@@ -670,7 +670,7 @@ async function verificarCodigo() {
         
     } catch (error) {
         console.error("Error al verificar código:", error);
-        mostrarAvisoLogin('Código no válido', error.message || 'El código ingresado no es válido o ha expirado.', 'codigo');
+        mostrarAvisoLogin(t('login_js.codigo_no_valido'), error.message || t('login_js.el_codigo_ingresado_no_es_valido_o_h'), 'codigo');
     }
 }
 
@@ -693,7 +693,7 @@ async function guardarNuevaPassword() {
     const btn = document.getElementById('btnGuardarPassword');
 
     btn.disabled = true;
-    btn.textContent = 'Guardando...';
+    btn.textContent = t('login_js.guardando');
 
     try {
         await vakaData.resetPassword({
@@ -704,10 +704,10 @@ async function guardarNuevaPassword() {
         document.getElementById('modal-password-exito').style.display = 'flex';
     } catch (error) {
         console.error("❌ Error al actualizar contraseña:", error);
-        mostrarAvisoLogin('No se pudo guardar', error.message || 'No se pudo actualizar la contraseña. Inténtalo de nuevo.', 'error');
+        mostrarAvisoLogin(t('comun.no_se_pudo_guardar'), error.message || t('login_js.no_se_pudo_actualizar_la_contrasena'), 'error');
     } finally {
         btn.disabled = false;
-        btn.textContent = 'Continuar';
+        btn.textContent = t('login.continuar');
     }
 }
 
@@ -766,24 +766,24 @@ async function handleRegistro() {
     let hasError = false;
 
     if (nombre.length < 3) {
-        showError('reg-nombre', 'err-nombre', "El nombre debe tener al menos 3 letras.");
+        showError('reg-nombre', 'err-nombre', t('login_js.el_nombre_debe_tener_al_menos_3_letr'));
         hasError = true;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-        showError('reg-email', 'err-email', "Introduce un email válido.");
+        showError('reg-email', 'err-email', t('login_js.introduce_un_email_valido'));
         hasError = true;
     }
     
     const passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
     if (!passRegex.test(pass)) {
-        showError('reg-pass', 'err-pass', "Mínimo 8 caracteres, mayúscula, minúscula, número y símbolo.");
+        showError('reg-pass', 'err-pass', t('login_js.minimo_8_caracteres_mayuscula_minusc'));
         hasError = true;
     }
 
     if (pass !== passConfirm) {
-        showError('reg-pass-confirm', 'err-pass-confirm', "Las contraseñas no coinciden.");
+        showError('reg-pass-confirm', 'err-pass-confirm', t('login_js.las_contrasenas_no_coinciden'));
         hasError = true;
     }
 
@@ -829,7 +829,7 @@ async function handleRegistro() {
             } else if (error.status === 409 || (error.message && (error.message.includes('409') || error.message.includes('Ya existe')))) {
                 document.getElementById('modal-cuenta-existente').style.display = 'flex';
             } else {
-                mostrarAvisoLogin('No se pudo crear la cuenta', error.message || 'Inténtalo de nuevo en unos minutos.', 'error');
+                mostrarAvisoLogin(t('login_js.no_se_pudo_crear_la_cuenta'), error.message || t('login_js.intentalo_de_nuevo_en_unos_minutos'), 'error');
             }
         }
 }
@@ -954,9 +954,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 <polyline points="22 4 12 14.01 9 11.01"></polyline>
             </svg>
         </div>
-        <h2>¡Registro completado!</h2>
-        <p>¡Te damos la bienvenida a Vakapay, <span class="u-c-gold-text u-fw-700" id="user-name-welcome"></span>. Tu cuenta ha sido creada con éxito.</p>
-        <button class="btn-primary" onclick="cerrarModalYEntrar()">Comenzar</button>
+        <h2 data-i18n="login.registro_completado">¡Registro completado!</h2>
+        <p><span data-i18n="login.te_damos_la_bienvenida_a_vakapay">¡Te damos la bienvenida a Vakapay,</span> <span class="u-c-gold-text u-fw-700" id="user-name-welcome"></span><span data-i18n="login.tu_cuenta_ha_sido_creada_con_exito">. Tu cuenta ha sido creada con éxito.</span></p>
+        <button class="btn-primary" onclick="cerrarModalYEntrar()" data-i18n="login.comenzar">Comenzar</button>
     </div>
 </div>
 
@@ -964,9 +964,9 @@ document.addEventListener('DOMContentLoaded', () => {
 <div id="modal-password-exito" class="modal-overlay u-pos-fixed u-inset-0 u-bg-xb8e0d u-z-9999 u-ai-center u-jc-center" style="display:none">
     <div class="modal-content u-bg-dark3 u-r-lg u-p-30 u-maxw-360 u-w-90p u-t-center u-b-1-solid-line">
         <div class="u-w-56 u-h-56 u-m-0-auto-16 u-r-50p u-bg-x05021 u-d-flex u-ai-center u-jc-center"><svg class="u-c-success" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
-        <h2 class="u-c-gold-text u-mb-10 u-fs-1_4rem">¡Listo!</h2>
-        <p class="u-c-text u-fs-md u-mb-24 u-lh-1_4">Tu contraseña fue actualizada con éxito. Recuerda no compartirla con nadie.</p>
-        <button onclick="irAlLoginDespuesDeCambio()" class="btn-primary btn-activo u-w-100p">Entendido</button>
+        <h2 class="u-c-gold-text u-mb-10 u-fs-1_4rem" data-i18n="login.listo">¡Listo!</h2>
+        <p class="u-c-text u-fs-md u-mb-24 u-lh-1_4" data-i18n="login.tu_contrasena_fue_actualizada_con_exit">Tu contraseña fue actualizada con éxito. Recuerda no compartirla con nadie.</p>
+        <button onclick="irAlLoginDespuesDeCambio()" class="btn-primary btn-activo u-w-100p" data-i18n="login.entendido">Entendido</button>
     </div>
 </div>
 
@@ -974,16 +974,16 @@ document.addEventListener('DOMContentLoaded', () => {
 <div id="modal-confirm-exit" class="modal-overlay u-pos-fixed u-top-0 u-left-0 u-w-100p u-h-100p u-bg-xa941e u-z-9999 u-jc-center u-ai-center" style="display:none">
     <div class="modal-content u-bg-dark3 u-w-90p u-maxw-340 u-p-24 u-r-xl u-b-1-solid-line u-t-center">
         
-        <h2 class="u-c-text u-mb-10 u-fs-xl">¿Abandonar registro?</h2>
-        <p class="u-c-text u-mb-24 u-fs-base u-op-0_8">Si vuelves atrás ahora, se borrarán todos los datos que has escrito.</p>
+        <h2 class="u-c-text u-mb-10 u-fs-xl" data-i18n="login.abandonar_registro">¿Abandonar registro?</h2>
+        <p class="u-c-text u-mb-24 u-fs-base u-op-0_8" data-i18n="login.si_vuelves_atras_ahora_se_borraran_tod">Si vuelves atrás ahora, se borrarán todos los datos que has escrito.</p>
         
         <div class="u-d-flex u-gap-12 u-w-100p u-mt-10">
             <!-- Quedarse: contorno neutro (opción segura). Salir: rojo (borra lo escrito). Iconos opuestos: entrar / salir -->
             <button class="u-f-1 u-minh-44 u-d-flex u-ai-center u-jc-center u-gap-8 u-p-12 u-r-md u-fw-800 u-ff-font u-fs-base u-cur-pointer u-bg-none u-b-xbb23b u-c-text" type="button" onclick="cerrarModalAbandono()">
-                <svg class="icono" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="14 7 9 12 14 17"/><line x1="21" y1="12" x2="9" y2="12"/></svg> No, seguir
+                <svg class="icono" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="14 7 9 12 14 17"/><line x1="21" y1="12" x2="9" y2="12"/></svg> <span data-i18n="login.no_seguir">No, seguir</span>
             </button>
             <button class="u-f-1 u-minh-44 u-d-flex u-ai-center u-jc-center u-gap-8 u-p-12 u-r-md u-fw-800 u-ff-font u-fs-base u-cur-pointer u-bg-danger-strong u-b-none u-c-fff" type="button" onclick="confirmarSalida()">
-                <svg class="icono" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Sí, salir
+                <svg class="icono" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> <span data-i18n="login.si_salir">Sí, salir</span>
             </button>
         </div>
     </div>
@@ -994,12 +994,12 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="u-bg-dark3 u-w-xe00cd u-maxw-340 u-p-28-22 u-r-xl u-b-1-solid-line u-t-center">
         
         <div class="u-w-56 u-h-56 u-m-0-auto-16 u-r-50p u-bg-x396b6 u-d-flex u-ai-center u-jc-center"><svg class="u-c-danger" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><line x1="12" y1="15" x2="12" y2="18"/></svg></div>
-        <h2 class="u-c-text u-mb-10 u-fs-1_4rem" id="login-error-titulo">Acceso denegado</h2>
-        <p class="u-c-text u-mb-24 u-fs-base u-op-0_8" id="login-error-texto">El correo electrónico o la contraseña son incorrectos. Por favor, verifica tus datos e inténtalo de nuevo.</p>
+        <h2 class="u-c-text u-mb-10 u-fs-1_4rem" id="login-error-titulo" data-i18n="login.acceso_denegado">Acceso denegado</h2>
+        <p class="u-c-text u-mb-24 u-fs-base u-op-0_8" id="login-error-texto" data-i18n="login.el_correo_electronico_o_la_contrasena">El correo electrónico o la contraseña son incorrectos. Por favor, verifica tus datos e inténtalo de nuevo.</p>
         
         <!-- BOTÓN ACEPTAR (VERDE SÓLIDO - CONTINUIDAD) -->
         <button class="u-w-100p u-p-14 u-r-md u-fw-700 u-cur-pointer u-b-none u-c-white u-bg-success-strong u-ol-none" onclick="cerrarModalLoginError()" 
-           >
+            data-i18n="login.aceptar">
             Aceptar
         </button>
     </div>
@@ -1195,28 +1195,28 @@ async function iniciarSesion() {
         // Mensaje según el motivo: bloqueo por intentos, últimos intentos o datos incorrectos
         const texto = document.getElementById('login-error-texto');
         const titulo = document.getElementById('login-error-titulo');
-        titulo.textContent = 'Acceso denegado';
+        titulo.textContent = t('login.acceso_denegado');
         if (error.status === 403 && error.data && error.data.cuenta_bloqueada) {
-            mostrarAvisoLogin('Cuenta desactivada', error.message, 'error');
+            mostrarAvisoLogin(t('comun.cuenta_desactivada'), error.message, 'error');
             return;
         }
         // Fallos que no tienen que ver con los datos: que no parezca una contraseña mal escrita
         if (!error.status) {                       // sin respuesta: sin internet o conexión bloqueada
-            titulo.textContent = 'No se pudo conectar';
-            texto.textContent = 'No se pudo conectar con el servidor. Revisa tu conexión a internet e inténtalo de nuevo.';
+            titulo.textContent = t('login_js.no_se_pudo_conectar');
+            texto.textContent = t('comun.no_se_pudo_conectar_con_el_servidor');
         } else if (error.status >= 500) {
-            titulo.textContent = 'Problema del servidor';
-            texto.textContent = 'El servidor ha tenido un problema. Tus datos están bien: inténtalo de nuevo en un momento.';
+            titulo.textContent = t('login_js.problema_del_servidor');
+            texto.textContent = t('login_js.el_servidor_ha_tenido_un_problema_tu');
         } else if (error.status === 400) {
-            titulo.textContent = 'Faltan datos';
-            texto.textContent = error.message || 'Escribe tu correo electrónico y tu contraseña.';
+            titulo.textContent = t('login_js.faltan_datos');
+            texto.textContent = error.message || t('login_js.escribe_tu_correo_electronico_y_tu_c');
         } else if (error.status === 429) {
             texto.textContent = error.message;
         } else if (error.status === 401 && error.data && error.data.intentos_restantes <= 2) {
             const n = error.data.intentos_restantes;
-            texto.textContent = `El correo electrónico o la contraseña son incorrectos. Te queda${n === 1 ? '' : 'n'} ${n} intento${n === 1 ? '' : 's'} antes de que la cuenta se bloquee 15 minutos.`;
+            texto.textContent = t('login_js.el_correo_electronico_o_la_contrasen', { v1: n === 1 ? '' : 'n', n, v2: n === 1 ? '' : 's' });
         } else {
-            texto.textContent = 'El correo electrónico o la contraseña son incorrectos. Por favor, verifica tus datos e inténtalo de nuevo.';
+            texto.textContent = t('login_js.el_correo_electronico_o_la_contrasen_2');
         }
         document.getElementById('modal-login-error').style.display = 'flex';
     }
@@ -1226,10 +1226,10 @@ async function iniciarSesion() {
 <div class="u-pos-fixed u-inset-0 u-bg-x3040b u-z-999 u-ai-center u-jc-center" id="modal-cuenta-existente" style="display:none">
   <div class="u-bg-dark3 u-r-md u-p-28-24 u-maxw-320 u-w-90p u-t-center u-b-1-solid-line">
     <div class="u-w-56 u-h-56 u-m-0-auto-12 u-r-50p u-bg-x3cc9f u-d-flex u-ai-center u-jc-center"><svg class="u-c-gold-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="12"/><line x1="19" y1="15" x2="19.01" y2="15"/></svg></div>
-    <div class="u-fs-lg u-fw-700 u-c-gold-text u-ls-1 u-mb-10">CUENTA EXISTENTE</div>
-    <p class="u-c-text u-fs-base u-mb-20">Ya existe una cuenta registrada con ese email. Intenta iniciar sesión.</p>
-    <button class="u-bg-gold u-c-black u-b-none u-p-12-24 u-r-sm u-fw-700 u-cur-pointer u-w-100p u-mb-8" onclick="document.getElementById('modal-cuenta-existente').style.display='none';switchPage('page-login-formulario')">Ir a iniciar sesión</button>
-    <button class="u-bg-none u-b-none u-c-text2 u-cur-pointer u-fs-base" onclick="document.getElementById('modal-cuenta-existente').style.display='none'">Volver al registro</button>
+    <div class="u-fs-lg u-fw-700 u-c-gold-text u-ls-1 u-mb-10" data-i18n="login.cuenta_existente">CUENTA EXISTENTE</div>
+    <p class="u-c-text u-fs-base u-mb-20" data-i18n="login.ya_existe_una_cuenta_registrada_con_es">Ya existe una cuenta registrada con ese email. Intenta iniciar sesión.</p>
+    <button class="u-bg-gold u-c-black u-b-none u-p-12-24 u-r-sm u-fw-700 u-cur-pointer u-w-100p u-mb-8" onclick="document.getElementById('modal-cuenta-existente').style.display='none';switchPage('page-login-formulario')" data-i18n="login.ir_a_iniciar_sesion">Ir a iniciar sesión</button>
+    <button class="u-bg-none u-b-none u-c-text2 u-cur-pointer u-fs-base" onclick="document.getElementById('modal-cuenta-existente').style.display='none'" data-i18n="login.volver_al_registro">Volver al registro</button>
   </div>
 </div>
 
@@ -1237,7 +1237,7 @@ async function iniciarSesion() {
 <div class="country-modal" id="countryModal" onclick="if(event.target===this)cerrarSelectorPais()">
   <div class="country-sheet">
     <div class="country-search">
-      <input type="text" id="countrySearch" placeholder="Buscar país..." oninput="filtrarPaises(this.value)">
+      <input type="text" id="countrySearch" placeholder="Buscar país..." oninput="filtrarPaises(this.value)" data-i18n-placeholder="login.buscar_pais">
     </div>
     <div class="country-list" id="countryList"></div>
   </div>
@@ -1295,6 +1295,16 @@ const PAISES = [
   {flag:'🇷🇸',name:'Serbia',code:'+381'},
   {flag:'🇺🇦',name:'Ucrania',code:'+380'},
 ];
+// En otros idiomas, el nombre del país sale del propio navegador (a partir de la bandera)
+if (idioma.actual() !== 'es' && window.Intl && Intl.DisplayNames) {
+  try {
+    const nombres = new Intl.DisplayNames([idioma.actual()], { type: 'region' });
+    for (const p of PAISES) {
+      const region = [...p.flag].map(c => String.fromCharCode(c.codePointAt(0) - 0x1F1E6 + 65)).join('');
+      p.name = nombres.of(region) || p.name;
+    }
+  } catch (_) { /* si falla, se quedan en español */ }
+}
 
 function renderPaises(lista) {
   const el = document.getElementById('countryList');
@@ -1345,20 +1355,20 @@ function limpiarErrorTelefono() {
 function validarTelefonoRegistro() {
   const prefijo = document.getElementById('prefixCode').textContent.trim();
   const numero = document.getElementById('reg-tel').value.trim();
-  if (prefijo === '+--') return { ok: false, error: 'Elige el prefijo de tu país.', campo: 'prefixBtn' };
-  if (!numero) return { ok: false, error: 'Escribe tu número de teléfono.', campo: 'reg-tel' };
+  if (prefijo === '+--') return { ok: false, error: t('login_js.elige_el_prefijo_de_tu_pais'), campo: 'prefixBtn' };
+  if (!numero) return { ok: false, error: t('login_js.escribe_tu_numero_de_telefono'), campo: 'reg-tel' };
   const completo = `${prefijo} ${numero}`;
   if (window.libphonenumber) {
     const n = libphonenumber.parsePhoneNumberFromString(completo);
     if (!n || !n.isValid()) {
       const pais = PAISES.find(p => p.code === prefijo);
-      return { ok: false, error: `El número no es válido${pais ? ' para ' + pais.name : ''}. Revísalo.`, campo: 'reg-tel' };
+      return { ok: false, error: (pais ? t('login_js.el_numero_no_es_valido_para', { pais: pais.name }) : t('login_js.el_numero_no_es_valido_revisalo')), campo: 'reg-tel' };
     }
     return { ok: true, valor: `+${n.countryCallingCode} ${n.nationalNumber}` };
   }
   // Sin la librería (no debería pasar): comprobación básica de longitud
   const digitos = numero.replace(/\D/g, '');
-  if (digitos.length < 6 || digitos.length > 15) return { ok: false, error: 'El número no parece válido.', campo: 'reg-tel' };
+  if (digitos.length < 6 || digitos.length > 15) return { ok: false, error: t('login_js.el_numero_no_parece_valido'), campo: 'reg-tel' };
   return { ok: true, valor: `${prefijo} ${digitos}` };
 }
 </script>
@@ -1380,7 +1390,7 @@ function validarTelefonoRegistro() {
         <h2 class="u-c-text u-mb-10 u-fs-1_4rem" id="aviso-login-titulo"></h2>
         <p class="u-c-text u-mb-24 u-fs-base u-op-0_8 u-lh-1_4" id="aviso-login-texto"></p>
         <button class="u-w-100p u-p-14 u-mb-10 u-r-md u-fw-700 u-cur-pointer u-b-none u-c-000 u-bg-gold" id="aviso-login-accion" style="display:none"></button>
-        <button class="u-w-100p u-p-14 u-r-md u-fw-700 u-cur-pointer u-b-none u-c-000 u-bg-gold" id="aviso-login-entendido" onclick="cerrarAvisoLogin()">Entendido</button>
+        <button class="u-w-100p u-p-14 u-r-md u-fw-700 u-cur-pointer u-b-none u-c-000 u-bg-gold" id="aviso-login-entendido" onclick="cerrarAvisoLogin()" data-i18n="login.entendido">Entendido</button>
     </div>
 </div>
 <script>

@@ -36,8 +36,8 @@ let cargandoInicial = true;
 // Se guarda por cuenta (el «sub» del token) para no usar el número de otra persona.
 function claveNGrupos() {
   try {
-    const t = vakaData.getToken(); if (!t) return null;
-    const sub = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub;
+    const tok = vakaData.getToken(); if (!tok) return null;
+    const sub = JSON.parse(atob(tok.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub;
     return sub ? 'vp_n_grupos_' + sub : null;
   } catch (_) { return null; }
 }
@@ -58,7 +58,7 @@ const skGrupos = (n = Math.min(5, Math.max(1, nGruposRecordados() ?? 3))) => Arr
       <div class="sk" style="height:10px;width:${[80, 66, 74][i % 3]}%;"></div>
     </div>
     <div class="sk u-w-58 u-h-14 u-shrink-0"></div>
-  </div>`).join('') + '<div class="u-t-center u-c-muted u-fs-sm u-mt-4">Cargando tus grupos…</div>';
+  </div>`).join('') + `<div class="u-t-center u-c-muted u-fs-sm u-mt-4">${t('estado.cargando_tus_grupos')}</div>`;
 const skFilas = (n = 4, avatar = true) => Array.from({ length: n }, (_, i) => `
   <div class="sk-fila" aria-hidden="true">
     ${avatar ? '<div class="sk u-w-38 u-h-38 u-r-50p u-shrink-0"></div>' : '<div class="sk u-w-8 u-h-8 u-r-50p u-shrink-0"></div>'}

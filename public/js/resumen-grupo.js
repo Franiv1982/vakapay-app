@@ -28,27 +28,27 @@ function pintarResumenSaldo() {
   const nGastos = (g.expenses || []).filter(e => !e.es_pago).length;
   const total = (g.expenses || []).filter(e => !e.es_pago).reduce((s, e) => s + (Number(e.baseAmt) || 0), 0);
   let estado, cifra, detalle, botones;
-  const btnGasto = (clase) => `<button type="button" class="btn ${clase}" onclick="irARegistrarGasto()">${icono('mas',15)} Añadir gasto</button>`;
+  const btnGasto = (clase) => `<button type="button" class="btn ${clase}" onclick="irARegistrarGasto()">${t('resumen_grupo.anadir_gasto', { v1: icono('mas',15) })}</button>`;
   if (!yo) {
-    estado = 'Total del grupo'; cifra = `<span>${importeEs(total)}</span>`; detalle = `${nGastos} gasto${nGastos !== 1 ? 's' : ''}`;
+    estado = t('resumen_grupo.total_del_grupo'); cifra = `<span>${importeEs(total)}</span>`; detalle = nGastosTexto(nGastos);
     botones = btnGasto('btn-gold');
   } else if (debo.length) {
-    const t = debo[0];
-    const de = escaparHtml(t.from).replace(/'/g, '&#39;'), a = escaparHtml(t.to).replace(/'/g, '&#39;');
-    estado = 'Debes'; cifra = `<span class="rojo">${importeEs(-saldo)}</span>`;
+    const d = debo[0];
+    const de = escaparHtml(d.from).replace(/'/g, '&#39;'), a = escaparHtml(d.to).replace(/'/g, '&#39;');
+    estado = t('comun.debes'); cifra = `<span class="rojo">${importeEs(-saldo)}</span>`;
     // Con una persona se nombra; con varias, solo cuántas (el detalle está en «Ver cuentas»)
-    detalle = debo.length === 1 ? `a ${escaparHtml(t.to)}` : `a ${debo.length} personas`;
+    detalle = debo.length === 1 ? t('resumen_grupo.a_persona', { nombre: escaparHtml(d.to) }) : t('resumen_grupo.a_n_personas', { n: debo.length });
     // A una persona: «Pagar a X» directo. A varias: «Ver cuentas», donde están todos los pagos
     botones = debo.length === 1
-      ? `<button type="button" class="btn btn-gold" onclick="openPayModal(${t.i},'${de}','${a}',${t.amount})">Pagar a ${escaparHtml(t.to)}</button>${btnGasto('btn-outline')}`
-      : `<button type="button" class="btn btn-gold" onclick="irASeccion('sec5', toggleCuentasSection, 'cuentasSectionWrap')">Ver cuentas</button>${btnGasto('btn-outline')}`;
+      ? `<button type="button" class="btn btn-gold" onclick="openPayModal(${d.i},'${de}','${a}',${d.amount})">${t('resumen_grupo.pagar_a', { v1: escaparHtml(d.to) })}</button>${btnGasto('btn-outline')}`
+      : `<button type="button" class="btn btn-gold" onclick="irASeccion('sec5', toggleCuentasSection, 'cuentasSectionWrap')">${t('resumen_grupo.ver_cuentas')}</button>${btnGasto('btn-outline')}`;
   } else if (meDeben.length) {
-    estado = 'Te deben'; cifra = `<span class="verde">${importeEs(saldo)}</span>`;
-    detalle = meDeben.length === 1 ? escaparHtml(meDeben[0].from) : `entre ${meDeben.length} personas`;
-    botones = btnGasto('btn-gold') + `<button type="button" class="btn btn-outline" onclick="irASeccion('sec5', toggleCuentasSection, 'cuentasSectionWrap')">Ver cuentas</button>`;
+    estado = t('comun.te_deben'); cifra = `<span class="verde">${importeEs(saldo)}</span>`;
+    detalle = meDeben.length === 1 ? escaparHtml(meDeben[0].from) : t('resumen_grupo.entre_n_personas', { n: meDeben.length });
+    botones = btnGasto('btn-gold') + `<button type="button" class="btn btn-outline" onclick="irASeccion('sec5', toggleCuentasSection, 'cuentasSectionWrap')">${t('resumen_grupo.ver_cuentas')}</button>`;
   } else {
-    estado = 'Estás al día'; cifra = `<span class="verde">${icono('ok',34)}</span>`;
-    detalle = nGastos ? `${nGastos} gasto${nGastos !== 1 ? 's' : ''} · total ${importeEs(total)}` : 'Aún no hay gastos';
+    estado = t('resumen_grupo.estas_al_dia'); cifra = `<span class="verde">${icono('ok',34)}</span>`;
+    detalle = nGastos ? t('resumen_grupo.gasto_total', { nGastos, v1: nGastos !== 1 ? 's' : '', v2: importeEs(total) }) : t('resumen_grupo.aun_no_hay_gastos');
     botones = btnGasto('btn-gold');
   }
   el.innerHTML = `
@@ -82,7 +82,7 @@ function abrirMenuGrupo(e) {
   e.stopPropagation();
   const g = groups[currentGroupIdx];
   // El menú dice exactamente lo que va a pasar
-  document.getElementById('menuGrupoSalir').textContent = otrosConCuenta(g) ? 'Salir del grupo' : 'Eliminar grupo';
+  document.getElementById('menuGrupoSalir').textContent = otrosConCuenta(g) ? t('resumen_grupo.salir_del_grupo') : t('resumen_grupo.eliminar_grupo');
   // Solo quien creó el grupo puede editarlo (el servidor rechaza a los demás)
   document.getElementById('menuGrupoEditar').style.display = esCreadorDelGrupo(g) ? '' : 'none';
   const m = document.getElementById('menuGrupo');
@@ -203,14 +203,14 @@ let _contactoParticipante = null; // { name, email, phone } elegido de la agenda
 
 async function addFromContacts() {
   if (!window.Capacitor || !Capacitor.isNativePlatform() || !Capacitor.Plugins.Contacts) {
-    toast('Tu navegador no soporta acceso a contactos. Usa la opción manual.', 'e');
+    toast(t('resumen_grupo.tu_navegador_no_soporta_acceso_a_con'), 'e');
     return;
   }
   try {
     const { Contacts } = Capacitor.Plugins;
     const permission = await Contacts.requestPermissions();
     if (permission.contacts !== 'granted') {
-      toast('Necesitas dar permiso de contactos', 'e');
+      toast(t('comun.necesitas_dar_permiso_de_contactos'), 'e');
       return;
     }
     const result = await Contacts.pickContact({
@@ -220,19 +220,19 @@ async function addFromContacts() {
     const name = c.name?.display || '';
     const tel = c.phones?.[0]?.number || '';
     const email = c.emails?.[0]?.address || '';
-    if (!name) { toast('El contacto no tiene nombre', 'e'); return; }
+    if (!name) { toast(t('comun.el_contacto_no_tiene_nombre'), 'e'); return; }
     // Si ya es amigo (mismo teléfono o email), se usa el nombre con el que está guardado
     const yaAmigo = buscarAmigoDuplicado({ email, phone: tel });
     const nombreFinal = yaAmigo ? yaAmigo.amigo.name : name;
-    if (yaAmigo) toast(`Ya está en tus amigos como "${yaAmigo.amigo.name}"`, 'i');
+    if (yaAmigo) toast(t('resumen_grupo.ya_esta_en_tus_amigos_como', { name: yaAmigo.amigo.name }), 'i');
     document.getElementById('memberName').value = nombreFinal.slice(0, 20);
     _contactoParticipante = { name: nombreFinal.slice(0, 20), email, phone: tel };
     document.getElementById('manualAddWrap').style.display = 'block';
     document.getElementById('friendPickerWrap').style.display = 'none';
-    if (!yaAmigo) toast(`Contacto "${name}" cargado. Pulsa Añadir para confirmar.`, 's');
+    if (!yaAmigo) toast(t('resumen_grupo.contacto_cargado_pulsa_anadir_para_c', { name }), 's');
   } catch(err) {
     console.error('Error accediendo a contactos:', err);
-    toast('No se pudo acceder a los contactos', 'e');
+    toast(t('comun.no_se_pudo_acceder_a_los_contactos'), 'e');
   }
 }
 
@@ -247,18 +247,18 @@ function renderMembers() {
   if (!el) return;
 
   el.innerHTML = mbs.length === 0
-  ? '<span class="u-c-muted u-fs-sm">Sin participantes aún...</span>'
+  ? `<span class="u-c-muted u-fs-sm">${t('resumen_grupo.sin_participantes_aun')}</span>`
   : mbs.map(m => {
     const isOwner = profile.id && g.owner_id && profile.id === g.owner_id;
     // Quien tiene cuenta aparece con el nombre de su cuenta: nadie más lo cambia
-    const editBtn = isOwner && !(g.memberIds && g.memberIds[m]) ? `<span class="chip-edit" aria-label="Cambiar el nombre de ${m}" onclick="event.stopPropagation();openRenameMember('${m}')"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></span>` : '';
+    const editBtn = isOwner && !(g.memberIds && g.memberIds[m]) ? `<span class="chip-edit" aria-label="${t('resumen_grupo.cambiar_el_nombre_de', { m })}" onclick="event.stopPropagation();openRenameMember('${m}')"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></span>` : '';
 
     // Sin importes: el saldo de cada uno está en «Cuentas finales»
     return `<div class="chip" data-name="${m}">
               ${htmlAvatar(m)}
               ${m}
               ${editBtn}
-              <span class="chip-x" aria-label="Quitar a ${m}" onclick="event.stopPropagation();removeMember('${m}')">${icono('cerrar',11)}</span>
+              <span class="chip-x" aria-label="${t('resumen_grupo.quitar_a', { m })}" onclick="event.stopPropagation();removeMember('${m}')">${icono('cerrar',11)}</span>
             </div>`;
   }).join('');
   
@@ -276,7 +276,7 @@ if (mbs.includes(prev)) ps.value = prev;
   const ic = document.getElementById('involvedChips');
   if (ic) {
     if (mbs.length === 0) {
-      ic.innerHTML = '<span class="u-c-muted u-fs-sm">Primero añade participantes</span>';
+      ic.innerHTML = `<span class="u-c-muted u-fs-sm">${t('resumen_grupo.primero_anade_participantes')}</span>`;
     } else {
       const wasSel = [...document.querySelectorAll('#involvedChips .chip.sel')].map(c => c.dataset.name);
       ic.innerHTML = mbs.map(m => `<div class="chip ${wasSel.includes(m) ? 'sel' : ''}" data-name="${m}" onclick="this.classList.toggle('sel');updateSelectAllBtn()"><div class="av">${m[0].toUpperCase()}</div>${m}</div>`).join('');
@@ -308,7 +308,7 @@ async function ejecutarRenombrarMiembro() {
   if (!trimmed || trimmed === oldName) { cerrarModalRenombrarMiembro(); return; }
   const g = groups[currentGroupIdx];
   if (Object.keys(g.members).includes(trimmed)) {
-    toast('Ya existe un participante con ese nombre', 'e'); return;
+    toast(t('resumen_grupo.ya_existe_un_participante_con_ese_no'), 'e'); return;
   }
   // Primero el servidor; si no lo acepta, no se cambia nada en el móvil
   try {
@@ -317,8 +317,8 @@ async function ejecutarRenombrarMiembro() {
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${vakaData.getToken()}` },
       body: JSON.stringify({ display_name: trimmed })
     });
-    if (!r.ok) { const d = await r.json().catch(() => ({})); toast(d.error || 'No se pudo cambiar el nombre.', 'e'); return; }
-  } catch (_) { toast('Sin conexión. Inténtalo de nuevo.', 'e'); return; }
+    if (!r.ok) { const d = await r.json().catch(() => ({})); toast(d.error || t('resumen_grupo.no_se_pudo_cambiar_el_nombre'), 'e'); return; }
+  } catch (_) { toast(t('comun.sin_conexion_intentalo_de_nuevo'), 'e'); return; }
   g.members[trimmed] = g.members[oldName];
   delete g.members[oldName];
   g.expenses.forEach(ex => {
@@ -342,7 +342,7 @@ function renderExpenses() {
 
   // Los pagos de deudas no se listan aquí: están en Cuentas finales → Pagos realizados
   if (nGastos === 0) {
-    el.innerHTML = '<div class="no-items"><div class="ni"><svg class="u-c-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div>Sin gastos registrados</div></div>';
+    el.innerHTML = `<div class="no-items"><div class="ni"><svg class="u-c-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div>${t('resumen_grupo.sin_gastos_registrados')}</div></div>`;
     if (sg) sg.style.display = 'none';
     return;
   }
@@ -361,9 +361,9 @@ function renderExpenses() {
     if (e.es_pago) return '';
     const displayCurrency = e.currency || base;
     // Normalización de seguridad para evitar "undefined"
-    const desc = e.desc || e.description || 'Sin descripción';
+    const desc = e.desc || e.description || t('comun.sin_descripcion');
     const payer = e.payer || e.payer_name || 'Desconocido';
-    const date = e.date || e.expense_date || 'Sin fecha';
+    const date = e.date || e.expense_date || t('comun.sin_fecha');
     const amount = Number(e.amount || e.amount_base || 0);
 
     if (e.es_pago) {
@@ -371,8 +371,8 @@ function renderExpenses() {
       return `<div class="group-card u-cur-pointer u-border-dashed" onclick="openGasto(${i},'gastos')">
       <div class="exp-ico c-other">${iconoCat('pago', 18)}</div>
       <div class="gc-info">
-        <div class="gc-name">Pago a ${destino}</div>
-        <div class="gc-meta"><strong>${payer}</strong> saldó deuda · ${fmtDate(date)}</div>
+        <div class="gc-name">${t('resumen_grupo.pago_a', { destino })}</div>
+        <div class="gc-meta">${t('resumen_grupo.saldo_deuda', { payer, v1: fmtDate(date) })}</div>
       </div>
       <div class="u-t-right">
         <div class="exp-amt u-c-success">${formatoImporte(amount, displayCurrency)}</div>
@@ -384,7 +384,7 @@ function renderExpenses() {
       <div class="exp-ico ${CAT_CSS[e.cat] || 'c-other'}">${iconoCat(e.cat, 18)}</div>
       <div class="gc-info">
         <div class="gc-name">${desc}</div>
-        <div class="gc-meta">Pagó <strong>${payer}</strong> · ${fmtDate(date)}</div>
+        <div class="gc-meta">${t('resumen_grupo.pago', { payer, v1: fmtDate(date) })}</div>
       </div>
       <div class="u-t-right">
         <div class="exp-amt">${formatoImporte(amount, displayCurrency)}</div>
@@ -436,7 +436,7 @@ function renderBalances(){
   const mbs = Object.entries(g.members);
   
   if(mbs.length === 0){
-    bl.innerHTML = '<div class="no-items"><div class="ni"><svg class="u-c-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div>Sin datos</div></div>';
+    bl.innerHTML = `<div class="no-items"><div class="ni"><svg class="u-c-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div>${t('resumen_grupo.sin_datos')}</div></div>`;
     return;
   }
 
@@ -453,5 +453,5 @@ function renderBalances(){
       </span>
     </div>`).join('');
     
-  document.getElementById('debtList').innerHTML = '<div class="no-items"><div class="ni"><svg class="icono" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></div><div>Pulsa «Actualizar cuentas» para verlas</div></div>';
+  document.getElementById('debtList').innerHTML = `<div class="no-items"><div class="ni"><svg class="icono" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></div><div>${t('resumen_grupo.pulsa_actualizar_cuentas_para_verlas')}</div></div>`;
 }

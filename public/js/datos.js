@@ -27,15 +27,21 @@ const SIMBOLO_IMPORTE = { EUR: '€', USD: 'US$', GBP: '£', ARS: 'ARS' };
 function formatoImporte(n, moneda = 'EUR', { signo = false, pdf = false } = {}) {
   const v = Math.round((Number(n) || 0) * 100) / 100;
   const [ent, dec] = Math.abs(v).toFixed(2).split('.');
-  const miles = ent.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  const texto = `${miles},${dec}${pdf ? ' ' : '\u00a0'}${SIMBOLO_IMPORTE[moneda] || moneda || '€'}`;
+  const simbolo = SIMBOLO_IMPORTE[moneda] || moneda || '€';
+  // Español: 1.234,56 €  ·  inglés: €1,234.56
+  const texto = window.idioma && idioma.actual() === 'en'
+    ? `${/^[A-Z]{3}$/.test(simbolo) ? simbolo + (pdf ? ' ' : '\u00a0') : simbolo}${ent.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}.${dec}`
+    : `${ent.replace(/\B(?=(\d{3})+(?!\d))/g, '.')},${dec}${pdf ? ' ' : '\u00a0'}${simbolo}`;
   if (v < 0) return (pdf ? '-' : '\u2212') + texto;
   return (signo && v > 0 ? '+' : '') + texto;
 }
 
+// «1 gasto», «3 gastos» en el idioma de la app
+const nGastosTexto = n => (n === 1 ? t('comun.un_gasto') : t('comun.n_gastos', { n }));
+
 // Texto escrito por la gente → seguro para meterlo en HTML (también en atributos).
 // Declarada aquí, al principio, para que exista desde la primera pantalla que se pinta.
-function escaparHtml(t) { return String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function escaparHtml(tx) { return String(tx ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
 // Traduce los gastos del servidor (description, category, payer_name...)
 // a los nombres que usa el frontend (desc, cat, payer...). Sin esto, los iconos salen como 💡.
@@ -45,7 +51,7 @@ function normalizeExpensesField(rawExpenses) {
     .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
     .map(e => ({
       ...e,
-      desc:     e.description || e.desc || 'Sin descripción',
+      desc:     e.description || e.desc || t('comun.sin_descripcion'),
       payer:    e.payer_name || e.payer || 'Desconocido',
       date:     e.expense_date || e.date || '',
       baseAmt:  Number(e.amount_base || e.baseAmt || e.amount) || 0,
@@ -63,9 +69,9 @@ class VakaDataService {
     this.#token = localStorage.getItem('vp_token');
   }
 
-  setToken(t) {
-    this.#token = t;
-    if (t) localStorage.setItem('vp_token', t);
+  setToken(tx) {
+    this.#token = tx;
+    if (tx) localStorage.setItem('vp_token', tx);
     else   localStorage.removeItem('vp_token');
   }
   getToken() { return this.#token; }
@@ -90,11 +96,11 @@ class VakaDataService {
     try {
       data = text ? JSON.parse(text) : {};
     } catch {
-      data = { error: text || 'Error de red o servidor' };
+      data = { error: text || t('datos.error_de_red_o_servidor') };
     }
 
     if (!res.ok) {
-      throw Object.assign(new Error(data.error || 'Error del servidor'), { status: res.status, datos: data });
+      throw Object.assign(new Error(data.error || t('comun.error_del_servidor')), { status: res.status, datos: data });
     }
     
     return data;
@@ -198,7 +204,7 @@ class VakaDataService {
     
     // 2. Primero el servidor: si no lo confirma, se lanza el error y la pantalla
     //    no cambia (antes se guardaba solo en el móvil y luego desaparecía).
-    if (!groupId) throw new Error("ID de grupo no encontrado");
+    if (!groupId) throw new Error(t('datos.id_de_grupo_no_encontrado'));
     await this.#req('POST', `/groups/${groupId}/expenses`, {
         description: desc,
         amount: Number(amount),   // importe original en su moneda
