@@ -104,7 +104,7 @@ router.post('/', requireAuth, async (req, res, next) => {
       INSERT INTO group_members (group_id, user_id, display_name)
       VALUES ($1, $2, $3)
     `, [groupId, req.user.id, ownerName]);
-    logActivity(req.user.id, 'group', `Grupo "${name}" creado`);
+    logActivity(req.user.id, 'group', 'grupo.creado', { grupo: name }, name);
     res.status(201).json(result.rows[0]);
   } catch (err) { next(err); }
 });
@@ -197,16 +197,19 @@ router.patch('/:id', requireAuth, async (req, res, next) => {
 
     // Actividad para todo el grupo: qué cambió
     const partes = [];
-    if (cambios.name && cambios.name !== actual.name) partes.push(`nombre «${actual.name}» → «${cambios.name}»`);
-    if (cambios.type && cambios.type !== actual.type) partes.push(`tipo ${TIPOS_GRUPO[actual.type] || actual.type} → ${TIPOS_GRUPO[cambios.type]}`);
+    if (cambios.name && cambios.name !== actual.name) partes.push({ campo: 'nombre', antes: actual.name, despues: cambios.name });
+    if (cambios.type && cambios.type !== actual.type) partes.push({ campo: 'tipo', antes: { t: 'tipo', v: actual.type }, despues: { t: 'tipo', v: cambios.type } });
     const iniNuevo = cambios.date_start || isoDia(actual.date_start), finNuevo = cambios.date_end || isoDia(actual.date_end);
     if (iniNuevo !== isoDia(actual.date_start) || finNuevo !== isoDia(actual.date_end)) {
-      partes.push(`fechas ${fechaLarga(actual.date_start)} – ${fechaLarga(actual.date_end)} → ${fechaLarga(iniNuevo)} – ${fechaLarga(finNuevo)}`);
+      const rango = (a, b) => ({ t: 'rango', desde: { t: 'fecha', v: isoDia(a) }, hasta: { t: 'fecha', v: isoDia(b) } });
+      partes.push({ campo: 'fechas', antes: rango(actual.date_start, actual.date_end), despues: rango(iniNuevo, finNuevo) });
     }
     if (partes.length) {
       const quien = await actorName(req.params.id, req.user.id);
-      await registrarEnGrupo(req.params.id, 'group', (uid, nombreGrupo) =>
-        `${uid === req.user.id ? 'Cambiaste' : `${quien} cambió`} el grupo "${nombreGrupo}": ${partes.join('; ')}`);
+      const cambiosGrupo = { t: 'cambios', v: partes };
+      await registrarEnGrupo(req.params.id, 'group', uid => uid === req.user.id
+        ? ['grupo.cambiado.yo', { cambios: cambiosGrupo }]
+        : ['grupo.cambiado', { quien, cambios: cambiosGrupo }]);
     }
     res.json(result.rows[0]);
   } catch (err) { next(err); }
@@ -323,10 +326,10 @@ router.post('/:id/members', requireAuth, async (req, res, next) => {
 
     // Actividad para todo el grupo y aviso en el chat
     const quien = await actorName(req.params.id, req.user.id);
-    await registrarEnGrupo(req.params.id, 'member', (uid, nombreGrupo) => uid === req.user.id
-      ? `Añadiste a ${display_name} al grupo "${nombreGrupo}"`
-      : `${quien} añadió a ${display_name} al grupo "${nombreGrupo}"`);
-    await mensajeSistema(req.params.id, `➕ ${quien} añadió a ${display_name} al grupo`);
+    await registrarEnGrupo(req.params.id, 'member', uid => uid === req.user.id
+      ? ['miembro.anadido.yo', { miembro: display_name }]
+      : ['miembro.anadido', { quien, miembro: display_name }]);
+    await mensajeSistema(req.params.id, 'chat.miembro.anadido', { quien, miembro: display_name });
     res.status(201).json(result.rows[0]);
   } catch (err) { next(err); }
 });
@@ -361,10 +364,10 @@ router.delete('/:id/members/:name', requireAuth, async (req, res, next) => {
     }
     await db.query('DELETE FROM group_members WHERE id = $1', [member.id]);
     const quien = await actorName(req.params.id, req.user.id);
-    await registrarEnGrupo(req.params.id, 'member', (uid, nombreGrupo) => uid === req.user.id
-      ? `Quitaste a ${member.display_name} del grupo "${nombreGrupo}"`
-      : `${quien} quitó a ${member.display_name} del grupo "${nombreGrupo}"`);
-    await mensajeSistema(req.params.id, `➖ ${quien} quitó a ${member.display_name} del grupo`);
+    await registrarEnGrupo(req.params.id, 'member', uid => uid === req.user.id
+      ? ['miembro.quitado.yo', { miembro: member.display_name }]
+      : ['miembro.quitado', { quien, miembro: member.display_name }]);
+    await mensajeSistema(req.params.id, 'chat.miembro.quitado', { quien, miembro: member.display_name });
     res.status(204).end();
   } catch (err) { next(err); }
 });
@@ -422,7 +425,7 @@ router.post('/:id/share-link/renovar', requireAuth, async (req, res, next) => {
     await db.query('DELETE FROM share_tokens WHERE group_id = $1', [req.params.id]);
     await db.query('INSERT INTO share_tokens (group_id, token) VALUES ($1, $2)', [req.params.id, token]);
     const quien = await actorName(req.params.id, req.user.id);
-    await mensajeSistema(req.params.id, `🔗 ${quien} cambió el enlace de invitación. El anterior ya no funciona.`);
+    await mensajeSistema(req.params.id, 'chat.enlace.renovado', { quien });
     res.status(201).json({ token, url: `/shared/${token}` });
   } catch (err) { next(err); }
 });

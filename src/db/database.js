@@ -216,6 +216,11 @@ const initSchema = async () => {
       DELETE FROM login_intentos WHERE actualizado < NOW() - INTERVAL '2 days';
       ALTER TABLE mensajes ADD COLUMN IF NOT EXISTS imagen TEXT;   -- foto (data:image/jpeg;base64,...)
       ALTER TABLE mensajes ADD COLUMN IF NOT EXISTS gif TEXT;      -- URL del GIF (GIPHY)
+      -- Actividad y mensajes automáticos como evento + datos (cada uno los lee en su idioma: utils/eventos.js)
+      ALTER TABLE activity_log ADD COLUMN IF NOT EXISTS evento TEXT;
+      ALTER TABLE activity_log ADD COLUMN IF NOT EXISTS datos JSONB;
+      ALTER TABLE mensajes ADD COLUMN IF NOT EXISTS evento TEXT;
+      ALTER TABLE mensajes ADD COLUMN IF NOT EXISTS datos JSONB;
       CREATE TABLE IF NOT EXISTS reacciones (
         mensaje_id INTEGER NOT NULL REFERENCES mensajes(id) ON DELETE CASCADE,
         user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,

@@ -91,13 +91,11 @@ router.post('/:token/join', requireAuth, async (req, res, next) => {
     // Actividad: quien entra y todos los del grupo lo ven
     const reclamado = !!req.body.reclamar;
     const antes = reclamado && req.body.reclamar !== displayName ? req.body.reclamar : null;   // «Pepe trabajo» → «Pepe»
-    await registrarEnGrupo(groupId, 'member', (uid, nombreGrupo) => uid === req.user.id
-      ? `Te uniste al grupo "${nombreGrupo}"${reclamado ? ` como ${displayName}` : ''}`
-      : antes ? `${antes} se unió al grupo "${nombreGrupo}" con su cuenta como ${displayName}`
-        : `${displayName} se unió al grupo "${nombreGrupo}" ${reclamado ? 'con su cuenta' : 'con el enlace de invitación'}`);
-    await mensajeSistema(groupId, antes
-      ? `👋 ${antes} se unió al grupo con su cuenta como ${displayName}`
-      : reclamado ? `👋 ${displayName} se unió al grupo con su cuenta` : `👋 ${displayName} se unió al grupo`);
+    const forma = antes ? 'antes' : reclamado ? 'cuenta' : 'enlace';
+    await registrarEnGrupo(groupId, 'member', uid => uid === req.user.id
+      ? ['miembro.unido.yo', { como: reclamado ? displayName : undefined }]
+      : ['miembro.unido.' + forma, { antes: antes || undefined, nombre: displayName }]);
+    await mensajeSistema(groupId, 'chat.miembro.unido.' + forma, { antes: antes || undefined, nombre: displayName });
     res.status(201).json({ joined: true, group: grupo, display_name: displayName, reclamado: !!req.body.reclamar });
   } catch (err) { next(err); }
 });

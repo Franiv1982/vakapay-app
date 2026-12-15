@@ -10,14 +10,17 @@ async function refrescarActividad() {
   } catch (_) {}
 }
 
-async function logActivity(msg) {
+// Avisos que crea la propia app: evento + datos (el servidor los guarda así y cada
+// uno los lee en su idioma). Aquí se muestra al momento con el texto de la app.
+async function logActivity(evento, datos = {}) {
   const groupName = (currentGroupIdx !== null && currentGroupIdx >= 0 && groups[currentGroupIdx])
     ? groups[currentGroupIdx].name
     : null;
+  const msg = t('evento.' + evento, datos);
   const entry = { msg, time: new Date().toISOString(), groupName };
   activity.unshift(entry);
   if (activity.length > 100) activity.pop();
-  await vakaData.logActivity(msg, groupName);
+  await vakaData.logActivity(msg, groupName, evento, datos);
 }
 
 function renderActivity() {

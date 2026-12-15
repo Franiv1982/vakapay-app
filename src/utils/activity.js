@@ -1,11 +1,18 @@
-// src/utils/activity.js — PostgreSQL
+// src/utils/activity.js — Actividad y mensajes automáticos del chat (PostgreSQL)
+// Cada aviso se guarda como evento + datos (utils/eventos.js) para que cada persona
+// lo lea en su idioma. En «message»/«texto» se guarda también la frase en español,
+// que es la que ven las versiones antiguas de la app.
 const db = require('../db/database');
+const { texto, textoChat } = require('./eventos');
 
-async function logActivity(userId, type, message) {
+const json = d => JSON.stringify(d || {});
+
+// Aviso solo para una persona (amigos, grupo creado…)
+async function logActivity(userId, type, evento, datos = {}, groupName = null) {
   try {
     await db.query(
-      'INSERT INTO activity_log (user_id, type, message) VALUES ($1, $2, $3)',
-      [userId, type, message]
+      'INSERT INTO activity_log (user_id, type, message, group_name, evento, datos) VALUES ($1, $2, $3, $4, $5, $6)',
+      [userId, type, texto(evento, datos, 'es'), groupName, evento, json(datos)]
     );
   } catch (err) {
     console.error('Error logging activity:', err.message);
@@ -23,54 +30,53 @@ async function actorName(groupId, userId) {
     );
     if (m.rows[0]) return m.rows[0].display_name;
   } catch (_) {}
-  return 'Alguien';
+  return null;   // «Alguien», en el idioma de quien lo lee
 }
 
-// Registra la misma entrada de actividad para TODOS los usuarios del grupo
-// (propietario + participantes con cuenta), para que todos vean los cambios.
-// `buildMessage` recibe (nombreDeQuienLoHizo, nombreDelGrupo) y devuelve el texto.
-async function logGroupActivity(groupId, actorId, type, buildMessage) {
+// Personas con cuenta del grupo (y su creador)
+async function personasDelGrupo(groupId) {
+  const g = (await db.query('SELECT name, owner_id FROM groups WHERE id = $1', [groupId])).rows[0];
+  if (!g) return null;
+  const m = await db.query('SELECT DISTINCT user_id FROM group_members WHERE group_id = $1 AND user_id IS NOT NULL', [groupId]);
+  const ids = new Set(m.rows.map(r => r.user_id));
+  if (g.owner_id) ids.add(g.owner_id);
+  return { nombre: g.name, ids };
+}
+
+// Gastos y pagos: el mismo aviso para TODOS los del grupo con cuenta y, en el
+// chat, el mismo sin «en "Grupo"». datos.quien y datos.grupo se añaden aquí.
+async function logGroupActivity(groupId, actorId, type, evento, datos = {}) {
   try {
-    const gRes = await db.query('SELECT name, owner_id FROM groups WHERE id = $1', [groupId]);
-    const group = gRes.rows[0];
-    if (!group) return;
-
-    const mRes = await db.query(
-      'SELECT DISTINCT user_id FROM group_members WHERE group_id = $1 AND user_id IS NOT NULL',
-      [groupId]
-    );
-    const userIds = new Set(mRes.rows.map(r => r.user_id));
-    if (group.owner_id) userIds.add(group.owner_id);
-    userIds.add(actorId);
-
-    const message = buildMessage(await actorName(groupId, actorId), group.name);
-    for (const uid of userIds) {
+    const g = await personasDelGrupo(groupId);
+    if (!g) return;
+    g.ids.add(actorId);
+    const d = { ...datos, quien: await actorName(groupId, actorId), grupo: g.nombre };
+    for (const uid of g.ids) {
       await db.query(
-        'INSERT INTO activity_log (user_id, type, message, group_name) VALUES ($1, $2, $3, $4)',
-        [uid, type, message, group.name]
+        'INSERT INTO activity_log (user_id, type, message, group_name, evento, datos) VALUES ($1, $2, $3, $4, $5, $6)',
+        [uid, type, texto(evento, d, 'es'), g.nombre, evento, json(d)]
       );
     }
-    await mensajeSistema(groupId, `${type === 'payment' ? '💸' : '🧾'} ${message.replace(` en "${group.name}"`, '')}`);
+    await mensajeSistema(groupId, evento, d);
   } catch (err) {
     console.error('Error logging group activity:', err.message);
   }
 }
 
-// Registra un aviso en la actividad de todos los del grupo con cuenta (y del creador).
-// textoPara(userId, nombreDelGrupo) devuelve el texto para esa persona, o null para no avisarle;
-// así quien lo hizo lee "Añadiste a..." y los demás "Ana añadió a...".
-async function registrarEnGrupo(groupId, type, textoPara) {
+// Aviso en la actividad de todos los del grupo con cuenta (y del creador).
+// eventoPara(userId, nombreDelGrupo) devuelve [evento, datos] para esa persona, o null
+// para no avisarle; así quien lo hizo lee «Añadiste a…» y los demás «Ana añadió a…».
+async function registrarEnGrupo(groupId, type, eventoPara) {
   try {
-    const g = (await db.query('SELECT name, owner_id FROM groups WHERE id = $1', [groupId])).rows[0];
+    const g = await personasDelGrupo(groupId);
     if (!g) return;
-    const m = await db.query('SELECT DISTINCT user_id FROM group_members WHERE group_id = $1 AND user_id IS NOT NULL', [groupId]);
-    const ids = new Set(m.rows.map(r => r.user_id));
-    if (g.owner_id) ids.add(g.owner_id);
-    for (const uid of ids) {
-      const texto = textoPara(uid, g.name);
-      if (texto) {
-        await db.query('INSERT INTO activity_log (user_id, type, message, group_name) VALUES ($1, $2, $3, $4)', [uid, type, texto, g.name]);
-      }
+    for (const uid of g.ids) {
+      const r = eventoPara(uid, g.nombre);
+      if (!r) continue;
+      const [evento, datos] = r;
+      const d = { ...datos, grupo: g.nombre };
+      await db.query('INSERT INTO activity_log (user_id, type, message, group_name, evento, datos) VALUES ($1, $2, $3, $4, $5, $6)',
+        [uid, type, texto(evento, d, 'es'), g.nombre, evento, json(d)]);
     }
   } catch (err) {
     console.error('Error registrando actividad del grupo:', err.message);
@@ -78,9 +84,10 @@ async function registrarEnGrupo(groupId, type, textoPara) {
 }
 
 // Mensaje automático en el chat del grupo (gastos, pagos, altas y bajas)
-async function mensajeSistema(groupId, texto, cliente = db) {
+async function mensajeSistema(groupId, evento, datos = {}, cliente = db) {
   try {
-    await cliente.query("INSERT INTO mensajes (group_id, texto, tipo) VALUES ($1, $2, 'sistema')", [groupId, texto]);
+    await cliente.query("INSERT INTO mensajes (group_id, texto, tipo, evento, datos) VALUES ($1, $2, 'sistema', $3, $4)",
+      [groupId, textoChat(evento, datos, 'es'), evento, json(datos)]);
   } catch (err) {
     console.error('Error en mensaje de sistema del chat:', err.message);
   }

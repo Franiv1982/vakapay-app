@@ -332,9 +332,9 @@ class VakaDataService {
   } catch(_) {}
   return this.#read(this.#KEYS.activity) ?? [];
 }
-async logActivity(msg, groupName = null) {
+async logActivity(msg, groupName = null, evento = null, datos = null) {
   try {
-    await this.#req('POST', '/activity', { message: msg, type: 'other', group_name: groupName });
+    await this.#req('POST', '/activity', { message: msg, type: 'other', group_name: groupName, evento, datos });
   } catch(_) {}
   const act = this.#read(this.#KEYS.activity) ?? [];
   act.unshift({msg, message: msg, time: new Date().toISOString(), groupName});

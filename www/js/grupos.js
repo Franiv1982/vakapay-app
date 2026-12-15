@@ -360,7 +360,7 @@ async function deleteGroup(idx) {
     renderGroupsList();
     updateStats();
 
-    await logActivity(`Saliste del grupo "${g.name}"`);
+    await logActivity('grupo.salir', { grupo: g.name });
     toast(window._grupoSaliendo ? t('grupos.has_salido_del_grupo') : t('grupos.grupo_eliminado'), 's');
 
     if (currentGroupIdx === idx) {

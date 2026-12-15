@@ -85,3 +85,31 @@ test('Cuenta → Idioma: elegir se guarda en la cuenta y cambia la app', async (
   await expect.poll(async () => (await api(request, 'GET', '/users/me', null, ana.token)).datos.idioma).toBe(null);
   expect((await api(request, 'PATCH', '/users/me', { idioma: 'fr' }, ana.token)).status).toBe(400);
 });
+
+test('actividad y avisos del chat: se guardan como evento y cada uno los lee en su idioma', async ({ page, request }) => {
+  const ana = await crearUsuario(request, 'Ana');
+  await crearGrupo(request, ana, { nombre: 'Viaje', miembros: ['Bea'], gasto: { desc: 'Cena', importe: 1234.5, cat: 'food' } });
+  const API = process.env.VP_API_PRUEBAS || 'http://localhost:3999';
+  const pedir = async (ruta, idioma) => (await request.fetch(`${API}/api/v1${ruta}`, {
+    headers: { Authorization: `Bearer ${ana.token}`, ...(idioma ? { 'X-Idioma': idioma } : {}) } })).json();
+  // Sin idioma (versiones antiguas de la app): en español, como siempre
+  expect((await pedir('/activity')).map(a => a.message)).toContain('Ana registró "Cena" · 1.234,50 € (pagó Ana) en "Viaje"');
+  const en = (await pedir('/activity', 'en')).map(a => a.message);
+  expect(en).toContain('Ana added "Cena" · €1,234.50 (paid by Ana) in "Viaje"');
+  expect(en).toContain('You added Bea to the group "Viaje"');
+  expect(en).toContain('Group "Viaje" created');
+  const grupos = await pedir('/groups');
+  const g = (grupos.groups || grupos)[0];
+  const chat = (await pedir(`/groups/${g.id}/chat`, 'en')).mensajes.filter(m => m.tipo === 'sistema').map(m => m.texto);
+  expect(chat).toContain('➕ Ana added Bea to the group');
+  expect(chat).toContain('🧾 Ana added "Cena" · €1,234.50 (paid by Ana)');
+
+  // En la app: al cambiar a inglés, la actividad se vuelve a pedir y sale en inglés
+  await entrar(page, ana);
+  await page.click('[data-page="page-cuenta"]'); await page.click('#btnIdioma');
+  await page.locator('#modalIdioma [data-idioma-opcion="en"]').click();
+  await expect(page.locator('#toast')).toContainText('Language saved');
+  await page.evaluate(() => cerrarVentanaCuenta());
+  await page.click('[data-page="page-actividad"]');
+  await expect(page.locator('#activityList')).toContainText('You added Bea to the group "Viaje"');
+});

@@ -146,6 +146,9 @@ function repintarIdioma() {
   intentar(renderFriends);
   intentar(populateFriendGroupSelect);
   intentar(renderActivity);
+  // La actividad y el chat los escribe el servidor en el idioma que se le pide: se vuelven a pedir
+  intentar(() => typeof refrescarActividad === 'function' && refrescarActividad());
+  intentar(() => typeof chatAbierto === 'function' && chatAbierto() && cargarChat(true));
   intentar(() => typeof pintarAvisosChat === 'function' && pintarAvisosChat());
   intentar(updateStats);
   intentar(() => typeof currentGroupIdx === 'number' && currentGroupIdx >= 0 && renderAll());
@@ -201,7 +204,7 @@ async function saveProfile() {
     cerrarVentanaCuenta();
     updateProfilePreview();
     updateReadMode();
-    await logActivity('Perfil actualizado');
+    await logActivity('perfil.actualizado');
     renderActivity();
     toast(t('cuenta.perfil_guardado'), 's');
     // Si cambió el nombre, en los grupos ya aparece con el nuevo: se recargan

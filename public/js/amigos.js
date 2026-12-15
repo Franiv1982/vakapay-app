@@ -450,7 +450,7 @@ async function saveEditFriend(){
   const i = actual >= 0 ? actual : idx;
   friends[i]={...friends[i],name:newName,email,phone,contact:email||phone||'',avatar:nuevaFoto};
   delete friends[i]._tmpAvatar; delete friends[i]._quitarAvatar;
-  saveFriends();logActivity(`Amigo "${newName}" actualizado`);saveActivity();renderActivity();
+  saveFriends();logActivity('amigo.actualizado', { nombre: newName });saveActivity();renderActivity();
   closeFriendModal();renderFriends();renderFriendPicker();updateStats();
   // Un solo aviso con todo lo que se hizo; si algo no se pudo, se dice
   const resumen = [t('amigos.amigo_actualizado'), ...grupos.hechos].join(' · ');
