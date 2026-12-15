@@ -174,8 +174,10 @@ input[readonly]{opacity:.65;cursor:not-allowed}
 .opciones-tema small.idioma-pronto{color:var(--gold-text);font-weight:700}
 
 /* Botón «Limpiar» de la pantalla Actividad (pequeño, junto al título) */
-.btn-limpiar{width:40px;height:40px;flex:0 0 auto;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
-.btn-limpiar svg{width:18px;height:18px}
+.btn-limpiar{width:40px;height:40px;flex:0 0 auto;padding:0;border:none;background:none;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border-radius:var(--r-sm);transition:color .2s}
+@media (hover:hover){.btn-limpiar:hover{color:var(--gold)}}
+.btn-limpiar:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn-limpiar svg{width:20px;height:20px}
 .btn-limpiar span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .opciones-tema button[hidden]{display:none}
 .fila-limpiar{display:flex;justify-content:flex-end;margin:0 0 8px}
