@@ -41,6 +41,7 @@ if (groupsChevron) groupsChevron.style.transform = 'rotate(180deg)';
   // Lógica adicional para otras páginas
   if (id === 'page-amigos') {
     populateFriendGroupSelect();
+    refrescarSiProcede();   // por si otra persona cambió algún grupo (#150)
     document.getElementById('hbadge').style.display = 'none';
   }
   if (id === 'page-cuenta') {

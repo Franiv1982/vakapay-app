@@ -59,3 +59,35 @@ test('añadir amigo: «Limpiar» vacía el formulario y al salir de Amigos se va
   // Las notas ya no existen
   await expect(page.locator('#editFriendNotes')).toHaveCount(0);
 });
+
+test('#150: al eliminar un grupo, Amigos deja de mostrarlo; y la otra persona lo ve al volver a Amigos', async ({ page, request }) => {
+  const ana = await crearUsuario(request, 'Ana');
+  const luis = await crearUsuario(request, 'Luis');
+  // Grupo solo de Ana con Bea (sin cuenta) y grupo compartido con Luis (con cuenta)
+  const solo = await crearGrupo(request, ana, { nombre: 'Playa', miembros: ['Bea'] });
+  await api(request, 'POST', '/friends', { name: 'Bea' }, ana.token);
+  const compartido = await crearGrupo(request, ana, { nombre: 'Piso', miembros: ['Luis'] });
+  const { datos: enlace } = await api(request, 'POST', `/groups/${compartido.id}/share-link`, {}, ana.token);
+  await api(request, 'POST', `/invite/${enlace.token}/join`, { reclamar: 'Luis' }, luis.token);
+
+  // 1) Ana elimina «Playa» desde la app: la ficha de Bea deja de mostrarlo sin recargar
+  await entrar(page, ana);
+  await page.click('[data-page="page-amigos"]');
+  const fichaBea = page.locator('.friend-item', { hasText: 'Bea' });
+  await expect(fichaBea).toContainText('Playa');
+  await page.evaluate(nombre => deleteGroup(groups.findIndex(g => g.name === nombre)), 'Playa');
+  await expect(page.locator('#toast')).toContainText(/eliminado|salido/);
+  await expect(fichaBea).not.toContainText('Playa');
+  expect(solo.id).toBeTruthy();
+
+  // 2) Luis tiene a Ana en Amigos con «Piso»; Ana sale del grupo desde otro dispositivo
+  await entrar(page, luis);
+  await page.click('[data-page="page-amigos"]');
+  const fichaAna = page.locator('.friend-item', { hasText: 'Ana' });
+  await expect(fichaAna).toContainText('Piso');
+  await page.click('[data-page="page-grupos"]');
+  await api(request, 'DELETE', `/groups/${compartido.id}`, null, ana.token);
+  await page.evaluate(() => { _ultimoRefresco = 0; });   // sin esperar los 20 s entre refrescos
+  await page.click('[data-page="page-amigos"]');
+  await expect(fichaAna).not.toContainText('Piso');
+});

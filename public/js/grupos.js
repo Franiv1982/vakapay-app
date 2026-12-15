@@ -356,8 +356,12 @@ async function deleteGroup(idx) {
     }
 
     groups.splice(idx, 1);
+    if (typeof currentGroupIdx === 'number' && currentGroupIdx > idx) currentGroupIdx--;
 
+    // Grupos y Amigos al momento (las fichas de amigos dejan de mostrar el grupo);
+    // después se vuelve a pedir todo al servidor
     renderGroupsList();
+    renderFriends(); renderFriendPicker(); populateFriendGroupSelect();
     updateStats();
 
     await logActivity('grupo.salir', { grupo: g.name });
@@ -368,6 +372,7 @@ async function deleteGroup(idx) {
       const badge = document.getElementById('hbadge');
       if (badge) badge.style.display = 'none';
     }
+    refrescarGruposYAmigos();
   } catch (e) {
     console.error("Error al salir del grupo:", e);
     toast(t('grupos.no_se_pudo_salir_del_grupo'), 'e');
