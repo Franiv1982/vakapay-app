@@ -13,6 +13,9 @@
 //   4. Cada clase u-… que se usa existe en css/utilidades.css.
 //   5. Los archivos que cargan las páginas (<script src>, <link href>) existen.
 //   6. www/ es copia exacta de public/ (si no: «node scripts/sync-www.js»).
+//   7. Textos (idiomas/es.js y en.js): cada clave que usa el HTML (data-i18n…)
+//      o el JS (t('clave')) existe en los dos idiomas, con las mismas {variables};
+//      el texto del HTML es idéntico al de es.js, y no sobran claves sin usar.
 //
 // Uso: npm run comprobar   (sale con error si algo falla)
 // ================================================================
@@ -151,9 +154,57 @@ if (fs.existsSync(WWW)) {
   }
 }
 
+// ── 7. Textos en los dos idiomas ─────────────────────────────────
+const vm = require('vm');
+const TEXTOS = {};
+for (const id of ['es', 'en']) {
+  const caja = { window: {} };
+  vm.runInNewContext(leer(path.join(PUBLIC, `idiomas/${id}.js`)), caja);
+  TEXTOS[id] = caja.window.TEXTOS[id];
+}
+const normal = (x) => String(x).replace(/\s+/g, ' ').trim();
+const desHtml = (x) => x.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, '\u00a0');
+const usadas = new Set();
+const prefijosDinamicos = new Set();
+for (const h of ['index.html', 'login.html']) {
+  const html = leer(path.join(PUBLIC, h));
+  // Texto de elementos con data-i18n: tiene que ser el de es.js
+  for (const m of html.matchAll(/<[a-z][^>]*\sdata-i18n="([\w.]+)"[^>]*>([^<]*)</g)) {
+    usadas.add(m[1]);
+    if (TEXTOS.es[m[1]] !== undefined && normal(desHtml(m[2])) !== normal(TEXTOS.es[m[1]])) fallo(`${h}: el texto de data-i18n="${m[1]}" no es el de es.js («${normal(m[2]).slice(0, 50)}»)`);
+  }
+  // Atributos traducibles
+  for (const tag of html.matchAll(/<[a-z][^>]*>/g)) {
+    for (const m of tag[0].matchAll(/\sdata-i18n-(placeholder|aria-label|title|alt)="([\w.]+)"/g)) {
+      usadas.add(m[2]);
+      const val = (tag[0].match(new RegExp(`\\s${m[1]}="([^"]*)"`)) || [])[1];
+      if (TEXTOS.es[m[2]] !== undefined && normal(desHtml(val || '')) !== normal(TEXTOS.es[m[2]])) fallo(`${h}: el ${m[1]} de «${m[2]}» no es el de es.js`);
+    }
+  }
+}
+const codigoJs = [...astDe.keys()].map(f => [f, leer(f)]);
+for (const h of ['index.html', 'login.html']) codigoJs.push([path.join(PUBLIC, h), [...leer(path.join(PUBLIC, h)).matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n')]);
+for (const [f, codigo] of codigoJs) {
+  if (/idiomas[\\/]/.test(f) || f.endsWith('idioma.js')) continue;
+  for (const m of codigo.matchAll(/\bt\('([\w.]+)'(\s*\+)?/g)) {
+    if (m[2] || m[1].endsWith('.')) { prefijosDinamicos.add(m[1]); continue; }
+    usadas.add(m[1]);
+    if (TEXTOS.es[m[1]] === undefined) fallo(`${rel(f)}: usa t('${m[1]}'), que no está en idiomas/es.js`);
+  }
+}
+const vars = (x) => new Set([...String(x).matchAll(/\{(\w+)\}/g)].map(m => m[1]));
+for (const k of usadas) if (TEXTOS.es[k] === undefined && !k.startsWith('idioma.')) fallo(`El HTML usa la clave «${k}», que no está en idiomas/es.js`);
+for (const [k, v] of Object.entries(TEXTOS.es)) {
+  if (TEXTOS.en[k] === undefined) { fallo(`idiomas/en.js: falta «${k}»`); continue; }
+  const ve = vars(v);
+  for (const x of vars(TEXTOS.en[k])) if (!ve.has(x)) fallo(`idiomas/en.js: «${k}» usa {${x}}, que no existe en español`);
+  if (!usadas.has(k) && ![...prefijosDinamicos].some(p => k.startsWith(p))) fallo(`idiomas/es.js: la clave «${k}» no se usa en ningún sitio`);
+}
+for (const k of Object.keys(TEXTOS.en)) if (TEXTOS.es[k] === undefined) fallo(`idiomas/en.js: sobra «${k}» (no está en es.js)`);
+
 // ── Resultado ────────────────────────────────────────────────────
 if (errores.length) {
   console.error(`✗ ${errores.length} problema(s):\n` + errores.map(e => '  · ' + e).join('\n'));
   process.exit(1);
 }
-console.log(`✓ Todo bien: ${astDe.size} archivos JS, 2 páginas, ${utilidades.size} clases de utilidad, www/ al día.`);
+console.log(`✓ Todo bien: ${astDe.size} archivos JS, 2 páginas, ${utilidades.size} clases de utilidad, ${Object.keys(TEXTOS.es).length} textos en es y en, www/ al día.`);

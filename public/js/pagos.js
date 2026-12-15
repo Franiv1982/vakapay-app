@@ -10,11 +10,11 @@ const totalPago = d => +(Number(d.amount) + (d.extras || []).reduce((s, x) => s 
 function pintarPagarTambien(idCont, datos, alCambiar) {
   const el = document.getElementById(idCont);
   datos.extras = [];
-  const otros = (_deudasActuales || []).filter(t => t.to === datos.to && t.from !== datos.from);
+  const otros = (_deudasActuales || []).filter(tr => tr.to === datos.to && tr.from !== datos.from);
   if (!otros.length) { el.style.display = 'none'; el.innerHTML = ''; return; }
-  el.innerHTML = `<div class="pt-titulo">Pagar también por…</div>` +
-    otros.map((t, i) => `<label><input type="checkbox" data-i="${i}"><span class="pt-nombre">${escaparHtml(t.from)}</span><span class="pt-imp">${formatAmountBase(t.amount, getBase())}</span></label>`).join('') +
-    `<div class="pt-nota">Marca a quien también pagas a ${escaparHtml(datos.to)}. Se saldará la deuda de cada uno, con el mismo comprobante.</div>`;
+  el.innerHTML = `<div class="pt-titulo">${t('pagos.pagar_tambien_por')}</div>` +
+    otros.map((tr, i) => `<label><input type="checkbox" data-i="${i}"><span class="pt-nombre">${escaparHtml(tr.from)}</span><span class="pt-imp">${formatAmountBase(tr.amount, getBase())}</span></label>`).join('') +
+    `<div class="pt-nota">${t('pagos.marca_a_quien_tambien_pagas_a_se_sal', { v1: escaparHtml(datos.to) })}</div>`;
   el.style.display = 'block';
   el.querySelectorAll('input').forEach(cb => cb.onchange = () => {
     datos.extras = [...el.querySelectorAll('input:checked')].map(c => otros[+c.dataset.i]);
@@ -34,7 +34,7 @@ function renderPagosRealizados() {
   const contador = document.getElementById('pagosCounter');
   if (contador) contador.textContent = pagos.length ? `(${pagos.length})` : '';
   if (!pagos.length) {
-    cont.innerHTML = '<div class="no-items"><div class="ni"><svg class="icono" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></div><div>Aún no hay pagos registrados.<br>Aparecerán aquí cuando se salden deudas en «Cuentas finales».</div></div>';
+    cont.innerHTML = `<div class="no-items"><div class="ni"><svg class="icono" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></div><div>${t('pagos.aun_no_hay_pagos_registrados_aparece')}</div></div>`;
     return;
   }
   const base = getBase();
@@ -42,7 +42,7 @@ function renderPagosRealizados() {
     const para = (e.involved || [])[0] || '';
     const pagoPor = (String(e.desc || '').match(/\(pagó ([^)]+)\)$/) || [])[1];
     const quien = nombrePorId[String(e.member_id)];
-    const detalles = [fmtDate(e.date), pagoPor ? `pagó ${pagoPor}` : '', quien ? `registró ${quien}` : ''].filter(Boolean).join(' · ');
+    const detalles = [fmtDate(e.date), pagoPor ? t('pagos.pago', { pagoPor }) : '', quien ? t('pagos.registro', { quien }) : ''].filter(Boolean).join(' · ');
     if (e.por_confirmar) return tarjetaPagoPendiente(e, i, para, detalles, base);
     // Cada pago es una tarjeta (como en Lista de gastos): tocarla abre el detalle; 🧾 abre el comprobante
     return `<div class="group-card u-gap-10 u-p-12-12 u-mb-8" onclick="openGasto(${i},'pagos')">
@@ -72,14 +72,14 @@ function tarjetaPagoPendiente(e, i, para, detalles, base) {
   const yo = miNombreEnGrupo(g);
   const hasta = fechaDiaMes(e.pago_confirmar_antes);
   const imp = formatAmountBase(Number(e.baseAmt) || 0, base);
-  const etiqueta = yo === para ? `Confírmalo antes del ${hasta}. Si no respondes, se dará por recibido.`
-    : yo === e.payer ? `Esperando que ${para} lo confirme. Si no responde, se confirmará solo el ${hasta}.`
-    : `Pendiente de que ${para} lo confirme (como máximo hasta el ${hasta}).`;
+  const etiqueta = yo === para ? t('pagos.confirmalo_antes_del_si_no_respondes', { hasta })
+    : yo === e.payer ? t('pagos.esperando_que_lo_confirme_si_no_resp', { para, hasta })
+    : t('pagos.pendiente_de_que_lo_confirme_como_ma', { para, hasta });
   const botones = yo === para ? `
       <div class="u-d-flex u-dir-column u-gap-8 u-mt-10" onclick="event.stopPropagation()">
-        <button type="button" class="btn btn-gold" onclick="confirmarPagoPendiente(${i})"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Confirmar: recibí ${imp}</button>
-        <button type="button" class="btn btn-outline" onclick="abrirPagoPendiente(${i},'otro')">Recibí otro importe</button>
-        <button type="button" class="btn btn-danger" onclick="abrirPagoPendiente(${i},'rechazar')">Rechazar: no he recibido nada</button>
+        <button type="button" class="btn btn-gold" onclick="confirmarPagoPendiente(${i})"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> ${t('pagos.confirmar_recibi', { imp })}</button>
+        <button type="button" class="btn btn-outline" onclick="abrirPagoPendiente(${i},'otro')">${t('pagos.recibi_otro_importe')}</button>
+        <button type="button" class="btn btn-danger" onclick="abrirPagoPendiente(${i},'rechazar')">${t('pagos.rechazar_no_he_recibido_nada')}</button>
       </div>` : '';
   return `<div class="u-b-x65d6c u-bg-x3c1ef u-r-md u-mb-8 u-p-12-12 u-cur-pointer" onclick="openGasto(${i},'pagos')">
     <div class="u-d-flex u-ai-center u-gap-10">
@@ -105,12 +105,12 @@ async function enviarConfirmacionPago(e, importe) {
       body: JSON.stringify(importe === undefined ? {} : { importe })
     });
     const d = await res.json().catch(() => ({}));
-    if (!res.ok) { toast(d.error || 'No se pudo confirmar el pago', 'e'); await recargarGrupoDelServidor(g); return false; }
-    toast(d.parcial ? `Pago confirmado por ${formatAmountBase(d.importe)}. El resto sigue pendiente.` : 'Pago confirmado', 's');
+    if (!res.ok) { toast(d.error || t('pagos.no_se_pudo_confirmar_el_pago'), 'e'); await recargarGrupoDelServidor(g); return false; }
+    toast(d.parcial ? t('pagos.pago_confirmado_por_el_resto_sigue_p', { v1: formatAmountBase(d.importe) }) : t('pagos.pago_confirmado'), 's');
     await recargarGrupoDelServidor(g);
     refrescarActividad();
     return true;
-  } catch (_) { toast('Sin conexión. Inténtalo de nuevo.', 'e'); return false; }
+  } catch (_) { toast(t('comun.sin_conexion_intentalo_de_nuevo'), 'e'); return false; }
 }
 function confirmarPagoPendiente(i) {
   const e = groups[currentGroupIdx].expenses[i];
@@ -123,16 +123,16 @@ function abrirPagoPendiente(i, modo) {
   _pagoPendiente = { e, modo };
   const total = Number(e.baseAmt) || 0;
   const otro = modo === 'otro';
-  document.getElementById('pp-titulo').textContent = otro ? `¿Cuánto recibiste de ${e.payer}?` : '¿Rechazar el pago?';
+  document.getElementById('pp-titulo').textContent = otro ? t('pagos.cuanto_recibiste_de', { payer: e.payer }) : t('pagos.rechazar_el_pago');
   document.getElementById('pp-texto').textContent = otro
-    ? `${e.payer} registró un pago de ${formatAmountBase(total)}. Escribe lo que te llegó de verdad.`
-    : `Úsalo si no has recibido nada de ${e.payer}. El pago de ${formatAmountBase(total)} se anula y la deuda vuelve a «Cuentas finales».`;
+    ? t('pagos.registro_un_pago_de_escribe_lo_que_t', { payer: e.payer, v1: formatAmountBase(total) })
+    : t('pagos.usalo_si_no_has_recibido_nada_de_el', { payer: e.payer, v1: formatAmountBase(total) });
   document.getElementById('pp-importe-wrap').style.display = otro ? 'block' : 'none';
   const inp = document.getElementById('pp-importe');
   inp.value = ''; inp.max = total;
   document.getElementById('pp-resumen').style.display = 'none';
   const btn = document.getElementById('pp-aceptar');
-  btn.textContent = otro ? 'Confirmar' : 'Sí, rechazar';
+  btn.textContent = otro ? t('pagos.confirmar') : t('pagos.si_rechazar');
   btn.className = otro ? 'btn btn-gold' : 'btn btn-peligro';
   btn.disabled = otro;
   btn.style.opacity = otro ? '.5' : '1';
@@ -148,14 +148,14 @@ function actualizarPagoPendiente() {
   const btn = document.getElementById('pp-aceptar');
   const ok = Number.isFinite(v) && v > 0 && v <= total;
   btn.disabled = !ok; btn.style.opacity = ok ? '1' : '.5';
-  if (!Number.isFinite(v) || v <= 0) { res.style.display = 'none'; btn.textContent = 'Confirmar'; return; }
+  if (!Number.isFinite(v) || v <= 0) { res.style.display = 'none'; btn.textContent = t('pagos.confirmar'); return; }
   res.style.display = 'block';
   res.innerHTML = '';
-  const linea = (t, ic, color) => { const d = document.createElement('div'); if (ic) { const i = document.createElement('span'); i.innerHTML = icono(ic, 14) + ' '; if (color) i.style.color = color; d.appendChild(i); } d.appendChild(document.createTextNode(t)); res.appendChild(d); };
-  if (v > total) { linea(`No puede ser más de ${formatAmountBase(total)}, lo que registró ${_pagoPendiente.e.payer}.`, 'alerta', 'var(--gold)'); return; }
-  linea(`Pago confirmado por ${formatAmountBase(v)}`, 'ok', 'var(--success)');
-  if (total - v > 0.004) linea(`${_pagoPendiente.e.payer} seguirá debiéndote ${formatAmountBase(total - v)} en «Cuentas finales»`, 'punto', 'var(--danger)');
-  btn.textContent = `Confirmar ${formatAmountBase(v)}`;
+  const linea = (tx, ic, color) => { const d = document.createElement('div'); if (ic) { const i = document.createElement('span'); i.innerHTML = icono(ic, 14) + ' '; if (color) i.style.color = color; d.appendChild(i); } d.appendChild(document.createTextNode(tx)); res.appendChild(d); };
+  if (v > total) { linea(t('pagos.no_puede_ser_mas_de_lo_que_registro', { v1: formatAmountBase(total), payer: _pagoPendiente.e.payer }), 'alerta', 'var(--gold)'); return; }
+  linea(t('pagos.pago_confirmado_por', { v1: formatAmountBase(v) }), 'ok', 'var(--success)');
+  if (total - v > 0.004) linea(t('pagos.seguira_debiendote_en_cuentas_finale', { payer: _pagoPendiente.e.payer, v1: formatAmountBase(total - v) }), 'punto', 'var(--danger)');
+  btn.textContent = t('pagos.confirmar_2', { v1: formatAmountBase(v) });
 }
 function cerrarPagoPendiente() {
   document.getElementById('modal-pago-pendiente').style.display = 'none';
@@ -178,11 +178,11 @@ async function aceptarPagoPendiente() {
     const res = await fetch(`${API_BASE}/api/v1/groups/${g.id}/expenses/${e.id}`, {
       method: 'DELETE', headers: { 'Authorization': `Bearer ${vakaData.getToken()}` }
     });
-    if (!res.ok) { const d = await res.json().catch(() => ({})); toast(d.error || 'No se pudo rechazar el pago', 'e'); return; }
-    toast('Pago rechazado. La deuda vuelve a «Cuentas finales».', 'i');
+    if (!res.ok) { const d = await res.json().catch(() => ({})); toast(d.error || t('pagos.no_se_pudo_rechazar_el_pago'), 'e'); return; }
+    toast(t('pagos.pago_rechazado_la_deuda_vuelve_a_cue'), 'i');
     await recargarGrupoDelServidor(g);
     refrescarActividad();
-  } catch (_) { toast('Sin conexión. Inténtalo de nuevo.', 'e'); }
+  } catch (_) { toast(t('comun.sin_conexion_intentalo_de_nuevo'), 'e'); }
 }
 
 // Aviso con título y texto (por ejemplo, por qué aún no puedes salir de un grupo)
@@ -250,7 +250,7 @@ function selectPayMethod(el, method) {
     <div class="u-d-flex u-ai-center u-jc-space-between u-gap-8 u-p-6-0 u-bb-1-solid-tint-1">
       <div class="u-minw-0"><div class="u-c-muted u-fs-xs u-tt-uppercase u-ls-_5">${etiqueta}</div>
       <div class="u-fw-800 u-c-text u-wb-break-all">${valor}</div></div>
-      <button type="button" class="btn btn-outline btn-sm u-shrink-0 u-fs-xs u-p-4-10" onclick="copiarTexto(${JSON.stringify(copiar).replace(/"/g, '&quot;')})">Copiar</button>
+      <button type="button" class="btn btn-outline btn-sm u-shrink-0 u-fs-xs u-p-4-10" onclick="copiarTexto(${JSON.stringify(copiar).replace(/"/g, '&quot;')})">${t('comun.copiar')}</button>
     </div>`;
   let html = '';
   if (_cobro === 'cargando') {
@@ -262,22 +262,22 @@ function selectPayMethod(el, method) {
     const telBizum = (_cobro && _cobro.bizum) || (amigo && amigo.phone) || '';
     const desdeAmigos = !(_cobro && _cobro.bizum) && !!telBizum;
     html = telBizum
-      ? `<div class="u-mb-6">Envía un Bizum a <strong>${to}</strong> desde la app de tu banco:</div>
-         ${fila(desdeAmigos ? 'Teléfono (de tus amigos)' : 'Teléfono', telBizum, telBizum.replace(/\s+/g, ''))}${fila('Importe', formatAmountBase(Number(importe), base), importe.replace('.', ','))}${fila('Concepto', concepto, concepto)}
-         ${desdeAmigos ? `<div class="u-mt-8 u-c-gold-text u-fs-sm">${to} no ha configurado Bizum en su perfil; es el número que tienes guardado en Amigos. Comprueba que sea el que usa para Bizum.</div>` : ''}`
-      : `<strong>${to}</strong> aún no ha añadido su teléfono para Bizum, y tampoco lo tienes en Amigos. Puedes añadirlo en Amigos o elegir otro método.`;
+      ? `<div class="u-mb-6">${t('pagos.envia_un_bizum_a_desde_la_app_de_tu', { to })}</div>
+         ${fila(desdeAmigos ? t('pagos.telefono_de_tus_amigos') : t('pagos.telefono'), telBizum, telBizum.replace(/\s+/g, ''))}${fila(t('pagos.importe'), formatAmountBase(Number(importe), base), importe.replace('.', ','))}${fila('Concepto', concepto, concepto)}
+         ${desdeAmigos ? `<div class="u-mt-8 u-c-gold-text u-fs-sm">${t('pagos.no_ha_configurado_bizum_en_su_perfil', { to })}</div>` : ''}`
+      : `${t('pagos.aun_no_ha_anadido_su_telefono_para_b', { to })}`;
   } else if (method === 'transferencia') {
     html = (_cobro && _cobro.iban)
-      ? `<div class="u-mb-6">Haz una transferencia a <strong>${to}</strong> desde la app de tu banco:</div>
-         ${fila('Titular', _cobro.titular || to, _cobro.titular || to)}${fila('IBAN', formatearIban(_cobro.iban), _cobro.iban)}${fila('Importe', formatAmountBase(Number(importe), base), importe.replace('.', ','))}${fila('Concepto', concepto, concepto)}`
-      : `<strong>${to}</strong> aún no ha añadido su IBAN. Puedes pedírselo o elegir otro método.`;
+      ? `<div class="u-mb-6">${t('pagos.haz_una_transferencia_a_desde_la_app', { to })}</div>
+         ${fila('Titular', _cobro.titular || to, _cobro.titular || to)}${fila('IBAN', formatearIban(_cobro.iban), _cobro.iban)}${fila(t('pagos.importe'), formatAmountBase(Number(importe), base), importe.replace('.', ','))}${fila('Concepto', concepto, concepto)}`
+      : `${t('pagos.aun_no_ha_anadido_su_iban_puedes_ped', { to })}`;
   } else if (method === 'efectivo') {
-    html = `Entrega <strong>${formatAmountBase(Number(importe), base)}</strong> en efectivo a <strong>${to}</strong> y después pulsa <strong>«Marcar saldado»</strong>.`;
+    html = `${t('pagos.entrega_en_efectivo_a_y_despues_puls', { v1: formatAmountBase(Number(importe), base), to })}`;
   }
   if (method === 'transferencia' && _cobro && !_cobro.tiene_cuenta) {
-    html = `<strong>${to}</strong> no tiene cuenta en VakaPay, así que no tiene datos de cobro guardados. Acordad el pago entre vosotros y pulsa «Marcar saldado».`;
+    html = `${t('pagos.no_tiene_cuenta_en_vakapay_asi_que_n', { to })}`;
   }
-  det.innerHTML = html + (method !== 'efectivo' ? '<div class="u-mt-8 u-c-muted u-fs-sm">Cuando hayas pagado, adjunta la captura y pulsa «Marcar saldado».</div>' : '');
+  det.innerHTML = html + (method !== 'efectivo' ? `<div class="u-mt-8 u-c-muted u-fs-sm">${t('pagos.cuando_hayas_pagado_adjunta_la_captu')}</div>` : '');
   det.style.display = 'block';
 }
 
@@ -346,10 +346,10 @@ async function registrarPago({ from, to, amount }, archivoComprobante, extras = 
     await recargarGrupoDelServidor(g);
     if (typeof refrescarActividad === 'function') refrescarActividad();
     if (rechazados.length) {
-      mostrarModalInfo(hechos.length ? 'Algunos pagos no se registraron' : 'Pago no registrado',
+      mostrarModalInfo(hechos.length ? t('pagos.algunos_pagos_no_se_registraron') : t('pagos.pago_no_registrado'),
         (hechos.length ? `Registrados: ${hechos.map(p => p.from).join(', ')}.\n\n` : '') + rechazados.join('\n'));
     } else {
-      toast(`${from} saldó ${formatAmountBase(pagos.reduce((s, p) => s + Number(p.amount), 0), getBase())} a ${to} (${pagos.map(p => p.from).join(', ')})`, 's');
+      toast(t('pagos.saldo_a', { from, v1: formatAmountBase(pagos.reduce((s, p) => s + Number(p.amount), 0), getBase()), to, v2: pagos.map(p => p.from).join(', ') }), 's');
     }
     return 'ok';
   } finally { _registrandoPago = false; }
@@ -364,7 +364,7 @@ async function enviarPago(g, { from, to, amount, pagadoPor }, ticket) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${vakaData.getToken()}` },
       body: JSON.stringify({
-        description: pagadoPor ? `Pago de ${from} a ${to} (pagó ${pagadoPor})` : `Pago de ${from} a ${to}`,
+        description: pagadoPor ? t('pagos.pago_de_a_pago', { from, to, pagadoPor }) : t('pagos.pago_de_a', { from, to }),
         amount: importe, amount_base: importe, currency: getBase(),
         category: 'other', payer_name: from, expense_date: fecha,
         involved: [to], es_pago: true, ticket, pagado_por: pagadoPor || null
@@ -372,9 +372,9 @@ async function enviarPago(g, { from, to, amount, pagadoPor }, ticket) {
     });
     const data = await res.json().catch(() => ({}));
     if (res.ok) return { ok: true };
-    return { ok: false, rechazado: res.status === 409 && !!data.pago_rechazado, error: data.error || 'No se pudo registrar el pago' };
+    return { ok: false, rechazado: res.status === 409 && !!data.pago_rechazado, error: data.error || t('pagos.no_se_pudo_registrar_el_pago') };
   } catch (_) {
-    return { ok: false, rechazado: false, error: 'Sin conexión. Revisa tu conexión e inténtalo de nuevo.' };
+    return { ok: false, rechazado: false, error: t('pagos.sin_conexion_revisa_tu_conexion_e_in') };
   }
 }
 async function _registrarPago(g, { from, to, amount }, archivoComprobante) {
@@ -390,7 +390,7 @@ async function _registrarPago(g, { from, to, amount }, archivoComprobante) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${vakaData.getToken()}` },
       body: JSON.stringify({
-        description: `Pago de ${from} a ${to}`,
+        description: t('pagos.pago_de_a', { from, to }),
         amount: importe, amount_base: importe, currency: getBase(),
         category: 'other', payer_name: from, expense_date: fecha,
         involved: [to], es_pago: true, ticket
@@ -401,17 +401,17 @@ async function _registrarPago(g, { from, to, amount }, archivoComprobante) {
       // La deuda ya no es la que se veía (p. ej. otro móvil ya registró este pago):
       // se recargan los saldos y la lista de deudas, y se explica por qué
       await recargarGrupoDelServidor(g);
-      mostrarModalInfo('Pago no registrado', data.error);
+      mostrarModalInfo(t('pagos.pago_no_registrado'), data.error);
       return 'ok';
     }
-    if (!res.ok) { const e = new Error(data.error || 'No se pudo registrar el pago'); e.status = res.status; throw e; }
+    if (!res.ok) { const e = new Error(data.error || t('pagos.no_se_pudo_registrar_el_pago')); e.status = res.status; throw e; }
   } catch (err) {
-    toast(textoError(err, 'No se pudo registrar el pago.'), 'e');
+    toast(textoError(err, t('pagos.no_se_pudo_registrar_el_pago_2')), 'e');
     return 'error';
   }
   await recargarGrupoDelServidor(g);
   if (typeof refrescarActividad === 'function') refrescarActividad();
-  toast(`Pago de ${from} a ${to} registrado`, 's');
+  toast(t('pagos.pago_de_a_registrado', { from, to }), 's');
   return 'ok';
 }
 
@@ -442,7 +442,7 @@ async function recargarGrupoDelServidor(g, { aviso = false } = {}) {
 // sigue abierta para reintentar.
 let _guardandoPago = false;
 async function guardarPagoDesdeVentana(idBoton, idVentana, datos, archivo, cerrar) {
-  const listo = bloquearBoton(document.getElementById(idBoton), 'Guardando…');
+  const listo = bloquearBoton(document.getElementById(idBoton), t('comun.guardando'));
   if (!listo) return;
   // Toda la ventana quieta: método de pago, comprobante, Cancelar, Cerrar…
   const soltarVentana = bloquearZona(document.querySelector(`#${idVentana} .modal-sheet`) || document.getElementById(idVentana));
@@ -463,7 +463,7 @@ function confirmPayment(settle){
     guardarPagoDesdeVentana('btnMarcarSaldado', 'payModal', _payData, archivo, closePayModal);
     return;
   }
-  toast('Pago registrado, pendiente de confirmación','i');
+  toast(t('pagos.pago_registrado_pendiente_de_confirm'),'i');
   closePayModal();
 }
 
@@ -471,14 +471,14 @@ function confirmPayment(settle){
 let _proofData = null;
 function openProofModal(idx,from,to,amount){
   _proofData={idx,from,to,amount};
-  document.getElementById('proofTitle').textContent=`Confirmar cobro: ${from} → ${to}`;
+  document.getElementById('proofTitle').textContent=t('pagos.confirmar_cobro', { from, to });
   // Cualquier participante puede registrar el pago de otro (p. ej. alguien sin cuenta que pagó en efectivo).
   // Queda en la Actividad del grupo quién lo registró, y se puede anular.
   // Solo lo abre el acreedor: confirma que le han pagado (efectivo, alguien sin cuenta...)
   _proofData.extras = [];
   document.getElementById('proofTambien').style.display = 'none';
   document.getElementById('proofSubtitulo').textContent =
-    `Confirma que ${from} te ha pagado ${formatAmountBase(amount, getBase())}. Puedes adjuntar una foto del pago (opcional).`;
+    t('pagos.confirma_que_te_ha_pagado_puedes_adj', { from, v1: formatAmountBase(amount, getBase()) });
   document.getElementById('proofThumbView').style.display='none';
   document.getElementById('proofFileInput').value='';
   document.getElementById('proofModal').style.display = '';
@@ -512,7 +512,7 @@ function sendProof(settle){
     guardarPagoDesdeVentana('btnConfirmarCobro', 'proofModal', _proofData, archivo, closeProofModal);
     return;
   }
-  toast('Comprobante enviado al acreedor','s');
+  toast(t('pagos.comprobante_enviado_al_acreedor'),'s');
   closeProofModal();
 }
 /* ============================================================
@@ -542,7 +542,7 @@ function handleLogout() {
     }
 
     // Personalizamos el mensaje con el nombre detectado
-    msg.innerText = `${nombreFinal}, ¿estás seguro de que quieres cerrar tu sesión ahora?`;
+    msg.innerText = t('pagos.estas_seguro_de_que_quieres_cerrar_t', { nombreFinal });
     
     const todas = document.getElementById('logoutTodos'); if (todas) todas.checked = false;
     modal.style.display = 'flex';

@@ -12,7 +12,7 @@
 // ================================================================
 (function () {
   const IDIOMAS = ['es', 'en'];
-  const DISPONIBLES = ['es'];   // fase 2: ['es', 'en']
+  const DISPONIBLES = ['es', 'en'];
   const CLAVE = 'vp_idioma';
 
   function delDispositivo() {
@@ -37,12 +37,25 @@
     return s;
   }
 
+  // Traduce los elementos marcados con data-i18n (y data-i18n-placeholder,
+  // -aria-label, -title, -alt). Solo cambia los que siguen con el texto original
+  // en español: si la app ya pintó otra cosa (un nombre, un importe…), no se toca.
+  // Así se puede llamar en cualquier momento sin pisar nada.
   function traducirPagina(raiz) {
-    const r = raiz || document;
-    r.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
-    r.querySelectorAll('[data-i18n-placeholder]').forEach(el => el.setAttribute('placeholder', t(el.dataset.i18nPlaceholder)));
-    r.querySelectorAll('[data-i18n-aria-label]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAriaLabel)));
-    r.querySelectorAll('[data-i18n-title]').forEach(el => el.setAttribute('title', t(el.dataset.i18nTitle)));
+    if (actual === 'es') return;   // el HTML ya está en español
+    const r = raiz || document, es = (window.TEXTOS && TEXTOS.es) || {};
+    const igual = (a, b) => String(a || '').replace(/\s+/g, ' ').trim() === String(b || '').replace(/\s+/g, ' ').trim();
+    r.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (igual(el.textContent, es[k])) el.textContent = t(k);
+    });
+    for (const a of ['placeholder', 'aria-label', 'title', 'alt']) {
+      const dato = 'i18n' + a.replace(/(^|-)(\w)/g, (m, g, c) => c.toUpperCase());
+      r.querySelectorAll(`[data-i18n-${a}]`).forEach(el => {
+        const k = el.dataset[dato];
+        if (igual(el.getAttribute(a), es[k])) el.setAttribute(a, t(k));
+      });
+    }
   }
 
   // Elegir idioma ('es', 'en' o null = automático). Devuelve true si cambió el
@@ -58,7 +71,7 @@
 
   window.t = t;
   window.idioma = {
-    actual: () => actual, elegido, delDispositivo, poner, traducirPagina,
+    actual: () => actual, locale: () => (actual === 'en' ? 'en-GB' : 'es-ES'), elegido, delDispositivo, poner, traducirPagina,
     disponibles: DISPONIBLES.slice(), todos: IDIOMAS.slice(),
   };
 

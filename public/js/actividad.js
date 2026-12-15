@@ -31,12 +31,12 @@ function renderActivity() {
     : activity;
 
   if (sub) sub.innerHTML = filterGroup
-    ? 'Grupo: ' + groups[currentGroupIdx].name
-    : '<span class="u-c-text">Todas las acciones</span>';
+    ? t('actividad.grupo') + groups[currentGroupIdx].name
+    : `<span class="u-c-text">${t('actividad.todas_las_acciones')}</span>`;
 
   if (filtered.length === 0 && cargandoInicial) { el.innerHTML = skFilas(5, false); return; }
   if (filtered.length === 0) {
-    el.innerHTML = '<div class="no-items"><div class="ni"><svg class="u-c-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="u-c-text">Sin actividad' + (filterGroup ? ' en este grupo' : ' reciente') + '</div></div>';
+    el.innerHTML = `<div class="no-items"><div class="ni"><svg class="u-c-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="u-c-text">${t('actividad.sin_actividad')}` + (filterGroup ? t('actividad.en_este_grupo') : ' reciente') + '</div></div>';
     return;
   }
 
@@ -47,11 +47,11 @@ function renderActivity() {
     const ayer = new Date(); ayer.setDate(hoy.getDate() - 1);
     let fecha;
     if (d.toDateString() === hoy.toDateString()) {
-      fecha = 'Hoy';
+      fecha = t('comun.hoy');
     } else if (d.toDateString() === ayer.toDateString()) {
-      fecha = 'Ayer';
+      fecha = t('comun.ayer');
     } else {
-      fecha = d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+      fecha = d.toLocaleDateString(idioma.locale(), { weekday: 'long', day: 'numeric', month: 'long' });
     }
     if (!byDate[fecha]) byDate[fecha] = [];
     byDate[fecha].push(a);
@@ -90,8 +90,8 @@ function toggleActDay(id) {
 
 function formatRelTime(d){
   const diff=Date.now()-d.getTime();
-  if(diff<60000)return'Ahora mismo';
+  if(diff<60000)return t('actividad.ahora_mismo');
   if(diff<3600000)return`Hace ${Math.floor(diff/60000)} min`;
   if(diff<86400000)return`Hace ${Math.floor(diff/3600000)} h`;
-  return d.toLocaleDateString('es-ES');
+  return d.toLocaleDateString(idioma.locale());
 }

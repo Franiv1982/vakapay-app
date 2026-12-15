@@ -6,7 +6,7 @@ function populateFriendGroupSelect(){
   const sel=document.getElementById('friendGroupLink');
   if(!sel)return;
   const prev=sel.value;
-  sel.innerHTML='<option value="">— Sin vincular —</option>'+
+  sel.innerHTML=`<option value="">${t('amigos.sin_vincular')}</option>`+
     groups.map(g=>`<option value="${g.id}">${g.name}</option>`).join('');
   if(prev)sel.value=prev;
 }
@@ -15,7 +15,7 @@ function populateFriendGroupSelect(){
 // (sin distinguir mayúsculas ni espacios). Igual que en el servidor.
 const _normEmail  = e => String(e || '').trim().toLowerCase();
 const _normNombre = n => String(n || '').trim().replace(/\s+/g, ' ').toLowerCase();
-const _normTel    = t => { const d = String(t || '').replace(/\D/g, ''); return d.length >= 6 ? d.slice(-9) : ''; };
+const _normTel    = tx => { const d = String(tx || '').replace(/\D/g, ''); return d.length >= 6 ? d.slice(-9) : ''; };
 function buscarAmigoDuplicado({ name, email, phone }, excluirIdx = null) {
   const em = _normEmail(email), tel = _normTel(phone), nom = _normNombre(name);
   for (let i = 0; i < friends.length; i++) {
@@ -32,10 +32,10 @@ function buscarAmigoDuplicado({ name, email, phone }, excluirIdx = null) {
 function mostrarModalDuplicado({ titulo = 'Contacto duplicado', nombre, motivo, valor }) {
   document.getElementById('dup-titulo').textContent = titulo;
   document.getElementById('dup-nombre').textContent = nombre || '';
-  const det = motivo === 'email' ? `Coincide el email${valor ? ': ' + valor : ''}`
-            : motivo === 'teléfono' ? `Coincide el teléfono${valor ? ': ' + valor : ''}`
-            : motivo === 'participante' ? 'Ya forma parte de este grupo'
-            : 'Ya existe con el mismo nombre';
+  const det = motivo === 'email' ? t('amigos.coincide_el_email', { v1: valor ? ': ' + valor : '' })
+            : motivo === 'teléfono' ? t('amigos.coincide_el_telefono', { v1: valor ? ': ' + valor : '' })
+            : motivo === 'participante' ? t('amigos.ya_forma_parte_de_este_grupo')
+            : t('amigos.ya_existe_con_el_mismo_nombre');
   document.getElementById('dup-motivo').textContent = det;
   document.getElementById('modal-duplicado').style.display = 'flex';
   document.body.style.overflow = 'hidden';
@@ -51,12 +51,12 @@ async function addFriend(){
   const last=document.getElementById('friendLastName').value.trim();
   const email=document.getElementById('friendEmail')?.value.trim()||'';
   const phone=document.getElementById('friendPhone')?.value.trim()||'';
-  if(!n){toast('Escribe un nombre','e');return;}
-  if(n.length>20){toast('El nombre no puede superar 20 caracteres','e');return;}
-  if(last.length>20){toast('El apellido no puede superar 20 caracteres','e');return;}
+  if(!n){toast(t('comun.escribe_un_nombre'),'e');return;}
+  if(n.length>20){toast(t('comun.el_nombre_no_puede_superar_20_caract'),'e');return;}
+  if(last.length>20){toast(t('amigos.el_apellido_no_puede_superar_20_cara'),'e');return;}
   const fullName=last?n+' '+last:n;
   const dup = buscarAmigoDuplicado({ name: fullName, email, phone });
-  if (dup) { mostrarModalDuplicado({ titulo: 'Este amigo ya existe', nombre: dup.amigo.name, motivo: dup.motivo, valor: _valorDup(dup, { email, phone }) }); return; }
+  if (dup) { mostrarModalDuplicado({ titulo: t('amigos.este_amigo_ya_existe'), nombre: dup.amigo.name, motivo: dup.motivo, valor: _valorDup(dup, { email, phone }) }); return; }
   try {
     const friend = await vakaData.addFriend({name:fullName, email, phone});
     friends.push({...friend, name:fullName, email, phone, contact:email||phone, addedAt:new Date().toISOString()});
@@ -68,7 +68,7 @@ async function addFriend(){
     if (gSel) {
       const res = await agregarAmigoAGrupo(gSel, fullName, { email, phone });
       vinculado = res.ok;
-      if (!res.ok) toast(`${fullName} se guardó como amigo, pero no se pudo añadir a "${gSel.name}": ${res.error || 'inténtalo desde el grupo'}`, 'e');
+      if (!res.ok) toast(t('amigos.se_guardo_como_amigo_pero_no_se_pudo', { fullName, name: gSel.name, v1: res.error || t('amigos.intentalo_desde_el_grupo') }), 'e');
       await refrescarGruposYAmigos();
     }
     renderFriends();renderFriendPicker();updateStats();
@@ -78,17 +78,17 @@ async function addFriend(){
     if(document.getElementById('friendPhone')) document.getElementById('friendPhone').value='';
     document.getElementById('friendGroupLink').value='';
     actualizarBotonLimpiarAmigo();
-    if (!gSel) toast(`${fullName} añadido como amigo`,'s');
-    else if (vinculado) toast(`${fullName} añadido como amigo y a "${gSel.name}"`,'s');
+    if (!gSel) toast(t('amigos.anadido_como_amigo', { fullName }),'s');
+    else if (vinculado) toast(t('amigos.anadido_como_amigo_y_a', { fullName, name: gSel.name }),'s');
     saveActivity();renderActivity();
   } catch(err) {
     // 409: el servidor detectó que ya existe (p. ej. añadido desde otro dispositivo o por invitación)
     if (err.status === 409) {
       friends = await vakaData.getFriends() || friends; renderFriends();
       const d = buscarAmigoDuplicado({ name: fullName, email, phone });
-      mostrarModalDuplicado({ titulo: 'Este amigo ya existe', nombre: d ? d.amigo.name : fullName, motivo: d ? d.motivo : 'nombre', valor: d ? _valorDup(d, { email, phone }) : '' });
+      mostrarModalDuplicado({ titulo: t('amigos.este_amigo_ya_existe'), nombre: d ? d.amigo.name : fullName, motivo: d ? d.motivo : 'nombre', valor: d ? _valorDup(d, { email, phone }) : '' });
     } else {
-      toast('No se pudo añadir amigo.', 'e');
+      toast(t('amigos.no_se_pudo_anadir_amigo'), 'e');
     }
     console.error(err);
   }
@@ -117,29 +117,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
 async function rellenarAmigoDesdeContactos() {
   if (!window.Capacitor || !Capacitor.isNativePlatform() || !Capacitor.Plugins.Contacts) {
-    toast('Tu navegador no permite leer los contactos. Escríbelo a mano.', 'e'); return;
+    toast(t('amigos.tu_navegador_no_permite_leer_los_con'), 'e'); return;
   }
   try {
     const { Contacts } = Capacitor.Plugins;
     const permiso = await Contacts.requestPermissions();
-    if (permiso.contacts !== 'granted') { toast('Necesitas dar permiso de contactos', 'e'); return; }
+    if (permiso.contacts !== 'granted') { toast(t('comun.necesitas_dar_permiso_de_contactos'), 'e'); return; }
     const { contact: c } = await Contacts.pickContact({ projection: { name: true, phones: true, emails: true } });
     const nombre = (c.name?.given || '').trim(), apellido = (c.name?.family || '').trim();
     const completo = (c.name?.display || '').trim();
     const tel = c.phones?.[0]?.number || '', email = c.emails?.[0]?.address || '';
-    if (!nombre && !completo) { toast('El contacto no tiene nombre', 'e'); return; }
+    if (!nombre && !completo) { toast(t('comun.el_contacto_no_tiene_nombre'), 'e'); return; }
     const dup = buscarAmigoDuplicado({ name: completo, email, phone: tel });
-    if (dup) { mostrarModalDuplicado({ titulo: 'Este amigo ya existe', nombre: dup.amigo.name, motivo: dup.motivo, valor: _valorDup(dup, { email, phone: tel }) }); return; }
+    if (dup) { mostrarModalDuplicado({ titulo: t('amigos.este_amigo_ya_existe'), nombre: dup.amigo.name, motivo: dup.motivo, valor: _valorDup(dup, { email, phone: tel }) }); return; }
     document.getElementById('friendName').value = (nombre || completo).slice(0, 20);
     document.getElementById('friendLastName').value = (nombre ? apellido : '').slice(0, 20);
     document.getElementById('friendEmail').value = email;
     document.getElementById('friendPhone').value = tel;
     actualizarBotonLimpiarAmigo();
-    toast('Contacto cargado. Revisa los datos y pulsa Añadir Amigo.', 's');
+    toast(t('amigos.contacto_cargado_revisa_los_datos_y'), 's');
   } catch (err) {
     if (/cancel/i.test(err?.message || '')) return;
     console.error('Error accediendo a contactos:', err);
-    toast('No se pudo acceder a los contactos', 'e');
+    toast(t('comun.no_se_pudo_acceder_a_los_contactos'), 'e');
   }
 }
 (function () {
@@ -151,7 +151,7 @@ function renderFriends(){
   populateFriendGroupSelect();
   const el=document.getElementById('friendsList');
   if(friends.length===0&&cargandoInicial){el.innerHTML=skFilas(4,true);return;}
-  if(friends.length===0){el.innerHTML='<div class="no-items"><div class="ni"><svg class="u-c-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div>Sin amigos añadidos aún</div></div>';return;}
+  if(friends.length===0){el.innerHTML=`<div class="no-items"><div class="ni"><svg class="u-c-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div>${t('amigos.sin_amigos_anadidos_aun')}</div></div>`;return;}
   el.innerHTML=friends.map((f,i)=>{
     const inGroups=groups.filter(g=>nombreDelAmigoEnGrupo(f, g)).map(g=>iconoTipo(g.type, 12)+' '+escaparHtml(g.name));
     const fotoAmigo=f.fotoCuenta||f.avatar;   // la de su cuenta manda
@@ -159,10 +159,10 @@ function renderFriends(){
       ?`<img class="u-w-100p u-h-100p u-fit-cover u-r-50p" src="${fotoAmigo}" alt="">`
       :`<span class="u-fs-md u-fw-900 u-c-gold-text">${f.name[0].toUpperCase()}</span>`;
     return`<div class="friend-item">
-      <button type="button" class="fi-av fi-av-boton" onclick="ampliarFotoAmigo(${i})" aria-label="Ver ${fotoAmigo ? 'la foto' : 'la inicial'} de ${escaparHtml(f.name)} en grande">${avatarContent}</button>
+      <button type="button" class="fi-av fi-av-boton" onclick="ampliarFotoAmigo(${i})" aria-label="${fotoAmigo ? t('amigos.ver_la_foto_de_en_grande', { name: escaparHtml(f.name) }) : t('amigos.ver_la_inicial_de_en_grande', { name: escaparHtml(f.name) })}">${avatarContent}</button>
       <div class="fi-info">
         <div class="fi-name">${f.name}</div>
-        <div class="fi-sub">${[f.email,f.phone].filter(Boolean).join(' · ')||f.contact||'Sin contacto'}</div>
+        <div class="fi-sub">${[f.email,f.phone].filter(Boolean).join(' · ')||f.contact||t('amigos.sin_contacto')}</div>
         ${inGroups.length?`<div class="u-mt-4 u-d-flex u-wrap-wrap u-gap-4">${inGroups.map(g=>`<span class="u-bg-xbdf8a u-b-x1b470 u-r-lg u-p-1-8 u-fs-2xs u-c-gold-text u-fw-700">${g}</span>`).join('')}</div>`:''}
       </div>
       <div class="u-d-flex u-gap-6">
@@ -199,7 +199,7 @@ function openFriendModal(idx){
   document.getElementById('editFriendLastName').value=parts.slice(1).join(' ')||'';
   document.getElementById('editFriendEmail').value=f.email||f.contact||'';
   document.getElementById('editFriendPhone').value=f.phone||'';
-  document.getElementById('friendModalTitle').innerHTML='<svg class="u-va-middle u-mr-6" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Editar: '+f.name;
+  document.getElementById('friendModalTitle').innerHTML=`<svg class="u-va-middle u-mr-6" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>${t('amigos.editar')} `+f.name;
   const av=document.getElementById('friendModalAvatar');
   const fotoAmigo=f.fotoCuenta||f.avatar;   // la de su cuenta manda
   av.innerHTML=fotoAmigo?`<img class="u-w-100p u-h-100p u-fit-cover" src="${fotoAmigo}" alt="">`:escaparHtml(f.name[0].toUpperCase());
@@ -213,7 +213,7 @@ function openFriendModal(idx){
   document.getElementById('friendCuentaAviso').style.display=conCuenta?'':'none';
   ['editFriendEmail','editFriendPhone'].forEach(id=>{const c=document.getElementById(id);c.readOnly=conCuenta;c.setAttribute('aria-readonly',conCuenta?'true':'false');});
   const gc=document.getElementById('editFriendGroups');
-  if(groups.length===0){gc.innerHTML='<span class="u-c-muted u-fs-sm">No hay grupos creados aún</span>';}
+  if(groups.length===0){gc.innerHTML=`<span class="u-c-muted u-fs-sm">${t('amigos.no_hay_grupos_creados_aun')}</span>`;}
   else{gc.innerHTML=groups.map((g,gi)=>{
     const inGroup=!!nombreDelAmigoEnGrupo(f, g);
     return`<div class="modal-chip ${inGroup?'sel':''}" role="button" tabindex="0" aria-pressed="${inGroup}" data-gidx="${gi}" data-estaba="${inGroup?1:0}" onclick="toggleFriendGroupChip(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFriendGroupChip(this);}">`+
@@ -315,12 +315,12 @@ async function agregarAmigoAGrupo(g, nombre, { email = '', phone = '' } = {}) {
 })();
 
 async function actualizarDesdeServidor() {
-  if (!navigator.onLine) { toast('Sin conexión. Inténtalo cuando vuelvas a tener internet.', 'e'); return; }
+  if (!navigator.onLine) { toast(t('amigos.sin_conexion_intentalo_cuando_vuelva'), 'e'); return; }
   const pagina = document.querySelector('.page.active')?.id;
   const g = currentGroupIdx !== null ? groups[currentGroupIdx] : null;
   if (g && g.id && (pagina === 'page-detalle' || pagina === 'page-gasto')) {
     const ok = await recargarGrupoDelServidor(g);
-    if (ok === false) { toast('No se pudo actualizar. Revisa tu conexión.', 'e'); return; }
+    if (ok === false) { toast(t('amigos.no_se_pudo_actualizar_revisa_tu_cone'), 'e'); return; }
     refrescarActividad();
   } else {
     await refrescarGruposYAmigos();
@@ -347,10 +347,10 @@ function toggleFriendGroupChip(el) {
   if (el.classList.contains('sel') && el.dataset.estaba === '1') {
     const enGrupo = nombreDelAmigoEnGrupo(f, g) || f.name;
     if (g.expenses.some(e => (e.payer || e.payer_name) === enGrupo || (e.involved || []).includes(enGrupo))) {
-      toast(`${f.name} tiene gastos en «${g.name}»: no se puede quitar del grupo`, 'e'); return;
+      toast(t('amigos.tiene_gastos_en_no_se_puede_quitar_d', { name: f.name, v1: g.name }), 'e'); return;
     }
     if (g.memberIds && g.memberIds[enGrupo]) {
-      toast(`${f.name} está en «${g.name}» con su cuenta: no se puede quitar desde aquí`, 'e'); return;
+      toast(t('amigos.esta_en_con_su_cuenta_no_se_puede_qu', { name: f.name, v1: g.name }), 'e'); return;
     }
   }
   const sel = el.classList.toggle('sel');
@@ -368,17 +368,17 @@ async function aplicarGruposDelAmigo(f) {
     try {
       if (ahora) {
         const res = await agregarAmigoAGrupo(g, f.name, { email: f.email || '', phone: f.phone || '' });
-        if (res.ok) { hechos.push(`añadido a «${g.name}»`); el.dataset.estaba = '1'; }
-        else fallos.push(`«${g.name}»: ${res.error || 'no se pudo añadir'}`);
+        if (res.ok) { hechos.push(t('amigos.anadido_a', { name: g.name })); el.dataset.estaba = '1'; }
+        else fallos.push(`«${g.name}»: ${res.error || t('amigos.no_se_pudo_anadir')}`);
       } else {
         const r = await fetch(`${API_BASE}/api/v1/groups/${g.id}/members/${encodeURIComponent(f.name)}`, {
           method: 'DELETE', headers: { 'Authorization': `Bearer ${vakaData.getToken()}` }
         });
-        if (r.ok) { delete g.members[f.name]; hechos.push(`quitado de «${g.name}»`); el.dataset.estaba = '0'; }
-        else fallos.push(`«${g.name}»: solo quien creó el grupo puede quitar participantes`);
+        if (r.ok) { delete g.members[f.name]; hechos.push(t('amigos.quitado_de', { name: g.name })); el.dataset.estaba = '0'; }
+        else fallos.push(t('amigos.solo_quien_creo_el_grupo_puede_quita', { name: g.name }));
       }
     } catch (_) {
-      fallos.push(`«${g.name}»: sin conexión`);
+      fallos.push(t('amigos.sin_conexion', { name: g.name }));
     }
   }
   return { hechos, fallos };
@@ -411,15 +411,15 @@ async function saveEditFriend(){
   const lastName=document.getElementById('editFriendLastName').value.trim();
   const email=document.getElementById('editFriendEmail').value.trim();
   const phone=document.getElementById('editFriendPhone').value.trim();
-  if(!firstName){toast('El nombre no puede estar vacío','e');return;}
-  if(firstName.length>20){toast('El nombre no puede superar 20 caracteres','e');return;}
-  if(lastName.length>20){toast('El apellido no puede superar 20 caracteres','e');return;}
+  if(!firstName){toast(t('amigos.el_nombre_no_puede_estar_vacio'),'e');return;}
+  if(firstName.length>20){toast(t('comun.el_nombre_no_puede_superar_20_caract'),'e');return;}
+  if(lastName.length>20){toast(t('amigos.el_apellido_no_puede_superar_20_cara'),'e');return;}
   const newName=lastName?firstName+' '+lastName:firstName;
   const dupEdit = buscarAmigoDuplicado({ name: newName, email, phone }, idx);
-  if (dupEdit) { mostrarModalDuplicado({ titulo: 'Ya tienes este contacto', nombre: dupEdit.amigo.name, motivo: dupEdit.motivo, valor: _valorDup(dupEdit, { email, phone }) }); return; }
+  if (dupEdit) { mostrarModalDuplicado({ titulo: t('amigos.ya_tienes_este_contacto'), nombre: dupEdit.amigo.name, motivo: dupEdit.motivo, valor: _valorDup(dupEdit, { email, phone }) }); return; }
 
   // Mientras se guarda: «Guardando…», la ficha entera quieta y sin poder cerrarla
-  const soltarBoton = bloquearBoton(document.getElementById('btnGuardarAmigo'), 'Guardando…');
+  const soltarBoton = bloquearBoton(document.getElementById('btnGuardarAmigo'), t('comun.guardando'));
   if (!soltarBoton) return;
   const soltarFicha = bloquearZona(document.querySelector('#friendModal .modal-sheet'));
   guardandoAmigo = true;
@@ -434,7 +434,7 @@ async function saveEditFriend(){
     if (f.id) await vakaData.updateFriend(f.id, cambiosAmigo);
     guardado = true;
   } catch (err) {
-    toast(textoError(err, 'No se pudieron guardar los datos del amigo.'), 'e');
+    toast(textoError(err, t('amigos.no_se_pudieron_guardar_los_datos_del')), 'e');
   } finally {
     guardandoAmigo = false;
     soltarFicha();
@@ -453,8 +453,8 @@ async function saveEditFriend(){
   saveFriends();logActivity(`Amigo "${newName}" actualizado`);saveActivity();renderActivity();
   closeFriendModal();renderFriends();renderFriendPicker();updateStats();
   // Un solo aviso con todo lo que se hizo; si algo no se pudo, se dice
-  const resumen = ['Amigo actualizado', ...grupos.hechos].join(' · ');
-  if (grupos.fallos.length) toast(`${resumen}. No se pudo: ${grupos.fallos.join('; ')}`, 'e');
+  const resumen = [t('amigos.amigo_actualizado'), ...grupos.hechos].join(' · ');
+  if (grupos.fallos.length) toast(t('amigos.no_se_pudo', { resumen, v1: grupos.fallos.join('; ') }), 'e');
   else toast(resumen, 's');
 }
 
@@ -470,8 +470,8 @@ function openDeleteFriendModal(idx) {
 
   document.getElementById('del-amigo-avatar').textContent = f.name[0].toUpperCase();
   document.getElementById('del-amigo-name').textContent = f.name;
-  document.getElementById('del-amigo-contact').textContent = f.email || f.phone || f.contact || 'Sin contacto';
-  document.getElementById('del-amigo-groups').textContent = inGroups.length ? inGroups.join(', ') : 'Sin grupos vinculados';
+  document.getElementById('del-amigo-contact').textContent = f.email || f.phone || f.contact || t('amigos.sin_contacto');
+  document.getElementById('del-amigo-groups').textContent = inGroups.length ? inGroups.join(', ') : t('amigos.sin_grupos_vinculados');
 
   document.getElementById('modal-borrar-amigo').style.display = 'flex';
   document.body.style.overflow = 'hidden';
@@ -495,12 +495,12 @@ async function ejecutarBorradoAmigo() {
       headers: { 'Authorization': `Bearer ${vakaData.getToken()}` }
     });
     if (!res.ok && res.status !== 404) {
-      toast('No se pudo eliminar el amigo.', 'e');
+      toast(t('amigos.no_se_pudo_eliminar_el_amigo'), 'e');
       return;
     }
   } catch(err) {
     console.error('Error borrando amigo:', err);
-    toast('No se pudo eliminar el amigo.', 'e');
+    toast(t('amigos.no_se_pudo_eliminar_el_amigo'), 'e');
     return;
   }
 
@@ -543,14 +543,14 @@ function tocarFotoAmigo() {
 function rotularFotoAmigo() {
   const av = document.getElementById('friendModalAvatar');
   const conFoto = !!av.querySelector('img');
-  av.setAttribute('aria-label', conFoto ? 'Ver la foto en grande' : 'Ver la inicial en grande');
+  av.setAttribute('aria-label', conFoto ? t('amigos.ver_la_foto_en_grande') : t('amigos.ver_la_inicial_en_grande'));
   av.style.cursor = 'zoom-in';
   // «Quitar foto»: solo la que le pusiste tú (la de su cuenta solo la quita él)
   const quitar = document.getElementById('btnQuitarFotoAmigo');
   if (quitar) quitar.style.display = conFoto && !av.dataset.cuenta ? '' : 'none';
   const pista = document.getElementById('friendFotoPista');
-  if (pista) pista.textContent = av.dataset.cuenta ? 'Foto de su perfil · toca para ampliar'
-    : conFoto ? 'Toca para ampliar · el lápiz la cambia' : 'Añade una foto con el lápiz';
+  if (pista) pista.textContent = av.dataset.cuenta ? t('amigos.foto_de_su_perfil_toca_para_ampliar')
+    : conFoto ? t('amigos.toca_para_ampliar_el_lapiz_la_cambia') : t('amigos.anade_una_foto_con_el_lapiz');
 }
 
 // Quita la foto que le pusiste al amigo; se guarda al pulsar «Guardar»
@@ -560,5 +560,5 @@ function quitarFotoAmigo() {
   const av = document.getElementById('friendModalAvatar');
   av.textContent = String(f.name || '?')[0].toUpperCase();
   rotularFotoAmigo();
-  anunciar('Foto quitada. Pulsa Guardar para confirmarlo.');
+  anunciar(t('amigos.foto_quitada_pulsa_guardar_para_conf'));
 }

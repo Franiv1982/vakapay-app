@@ -21,23 +21,23 @@ function loadFromHash(){
     }
     // Clean URL
     window.history.replaceState({},'',window.location.pathname);
-    setTimeout(()=>{openGroup(idx);toast('¡Grupo cargado desde el link!','s');},400);
-  }catch(err){toast('Link inválido','e');}
+    setTimeout(()=>{openGroup(idx);toast(t('compartir.grupo_cargado_desde_el_link'),'s');},400);
+  }catch(err){toast(t('compartir.link_invalido'),'e');}
 }
 
 // ═══ COMPARTIR ═══════════════════════════════════════════════════════════
 // ═══ INVITAR CON ENLACE (Participantes) ══════════════════════════════
 let _enlaceInvitacion = null;
 function textoInvitacion(g, enlace) {
-  const quien = (profile.nombre || '').trim() || 'Alguien';
-  return `¡Hola! ${quien} te invita al grupo «${g.name}» en VakaPay. Únete aquí: ${enlace}`;
+  const quien = (profile.nombre || '').trim() || t('comun.alguien');
+  return t('compartir.hola_te_invita_al_grupo_en_vakapay_u', { quien, name: g.name, enlace });
 }
 async function abrirInvitar() {
   const g = groups[currentGroupIdx];
-  if (!g || !g.id) { toast('Abre un grupo primero', 'e'); return; }
-  document.getElementById('invitarTitulo').textContent = `Invitar a «${g.name}»`;
+  if (!g || !g.id) { toast(t('comun.abre_un_grupo_primero'), 'e'); return; }
+  document.getElementById('invitarTitulo').textContent = t('compartir.invitar_a', { name: g.name });
   const caja = document.getElementById('invitarEnlace');
-  caja.textContent = _enlaceInvitacion || 'Generando enlace…';
+  caja.textContent = _enlaceInvitacion || t('compartir.generando_enlace');
   document.getElementById('modal-invitar').style.display = 'flex';
   document.body.style.overflow = 'hidden';
   const esCreador = !!(profile.id && g.owner_id && profile.id === g.owner_id);
@@ -53,7 +53,7 @@ async function abrirInvitar() {
     _enlaceInvitacion = `${API_BASE}/login.html?invite=${data.token}`;
     caja.textContent = _enlaceInvitacion;
   } catch (_) {
-    caja.textContent = 'No se pudo generar el enlace. Revisa tu conexión.';
+    caja.textContent = t('compartir.no_se_pudo_generar_el_enlace_revisa');
   }
 }
 // Cambiar el enlace de invitación (solo quien creó el grupo)
@@ -77,9 +77,9 @@ async function renovarInvitacion() {
     _enlaceInvitacion = `${API_BASE}/login.html?invite=${data.token}`;
     caja.textContent = _enlaceInvitacion;
     cancelarRenovarInvitacion();
-    toast('Enlace cambiado. El anterior ya no funciona.', 's');
+    toast(t('compartir.enlace_cambiado_el_anterior_ya_no_fu'), 's');
   } catch (e) {
-    toast(textoError(e, 'No se pudo cambiar el enlace.'), 'e');
+    toast(textoError(e, t('compartir.no_se_pudo_cambiar_el_enlace')), 'e');
   }
 }
 function cerrarInvitar() {
@@ -87,15 +87,15 @@ function cerrarInvitar() {
   document.body.style.overflow = '';
 }
 function _invitacionLista() {
-  if (!_enlaceInvitacion) { toast('El enlace aún se está generando', 'i'); return null; }
+  if (!_enlaceInvitacion) { toast(t('compartir.el_enlace_aun_se_esta_generando'), 'i'); return null; }
   return textoInvitacion(groups[currentGroupIdx], _enlaceInvitacion);
 }
 async function compartirInvitacion() {
-  const t = _invitacionLista(); if (!t) return;
-  await compartirTexto(t, 'Invitar al grupo');
+  const txt = _invitacionLista(); if (!txt) return;
+  await compartirTexto(txt, t('compartir.invitar_al_grupo'));
 }
-function whatsappInvitacion() { const t = _invitacionLista(); if (t) abrirWhatsApp(t); }
-function copiarInvitacion() { if (_enlaceInvitacion) copiarTexto(_enlaceInvitacion); else toast('El enlace aún se está generando', 'i'); }
+function whatsappInvitacion() { const txt = _invitacionLista(); if (txt) abrirWhatsApp(txt); }
+function copiarInvitacion() { if (_enlaceInvitacion) copiarTexto(_enlaceInvitacion); else toast(t('compartir.el_enlace_aun_se_esta_generando'), 'i'); }
 
 // ═══ COMPARTIR (menú de compartir del móvil, WhatsApp o copiar) ══════
 async function compartirTexto(texto, titulo) {
@@ -134,31 +134,31 @@ function textoResumen() {
   const pp = resumenPorPersona(g);
   const imp = (n, cur) => formatoImporte(n, cur || g.currency || 'EUR');
   const gastos = g.expenses.filter(e => !e.es_pago);
-  let t = `💳 *VakaPay – ${g.name}* ${TYPE_ICONS[g.type] || ''}\n📅 ${fmtDate(g.start)} → ${fmtDate(g.end)}\n\n`;
-  t += `💰 Total: ${imp(pp.total)}  |  Por persona: ${imp(pp.porPersona)}`;
-  t += pp.participantes && pp.participantes !== pp.miembros ? ` (entre ${pp.participantes} participantes)\n` : `\n`;
-  if (gastos.length) { t += `\n📋 Gastos:\n`; gastos.forEach(e => { t += `  • ${e.desc}: ${imp(e.amount, e.currency)} (pagó ${e.payer})\n`; }); }
+  let txt = `💳 *VakaPay – ${g.name}* ${TYPE_ICONS[g.type] || ''}\n📅 ${fmtDate(g.start)} → ${fmtDate(g.end)}\n\n`;
+  txt += t('compartir.total_por_persona', { v1: imp(pp.total), v2: imp(pp.porPersona) });
+  txt += pp.participantes && pp.participantes !== pp.miembros ? ` ${t('compartir.entre_participantes', { participantes: pp.participantes })}\n` : `\n`;
+  if (gastos.length) { txt += `\n${t('compartir.gastos')}\n`; gastos.forEach(e => { txt += `  ${t('compartir.pago', { desc: e.desc, v1: imp(e.amount, e.currency), payer: e.payer })}\n`; }); }
   const deudas = deudasPendientes(g);
-  t += deudas.length
-    ? `\n💸 Pendiente de pagar:\n` + deudas.map(d => `  • ${d.from} → ${d.to}: ${imp(d.amount)}`).join('\n') + '\n'
-    : `\n✅ Todas las cuentas están saldadas\n`;
-  return t + '\n_Generado con VakaPay_';
+  txt += deudas.length
+    ? `\n${t('compartir.pendiente_de_pagar')}\n` + deudas.map(d => `  • ${d.from} → ${d.to}: ${imp(d.amount)}`).join('\n') + '\n'
+    : `\n${t('compartir.todas_las_cuentas_estan_saldadas')}\n`;
+  return txt + t('compartir.generado_con_vakapay');
 }
 async function compartirResumen() {
   const g = groups[currentGroupIdx];
   if (g) await recargarGrupoDelServidor(g);   // con los últimos pagos
-  await compartirTexto(textoResumen(), 'Resumen del grupo');
+  await compartirTexto(textoResumen(), t('compartir.resumen_del_grupo'));
 }
 
 function exportarPDF(){
   const g = groups[currentGroupIdx];
-  if(!g){ toast('Abre un grupo primero','e'); return; }
+  if(!g){ toast(t('comun.abre_un_grupo_primero'),'e'); return; }
   const jsPDFLib = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
-  if(!jsPDFLib){ toast('No se pudo preparar el PDF. Inténtalo de nuevo.','e'); return; }
+  if(!jsPDFLib){ toast(t('compartir.no_se_pudo_preparar_el_pdf_intentalo'),'e'); return; }
   const doc = new jsPDFLib({orientation:'portrait',unit:'mm',format:'a4'});
   const W = 210, pad = 16, lh = 7;
   let y = 20;
-  const catNames={food:'Comida',transport:'Transporte',hotel:'Alojamiento',activity:'Actividad',other:'Otro'};
+  const catNames={food:t('comun.comida'),transport:t('comun.transporte'),hotel:t('comun.alojamiento'),activity:t('comun.actividad'),other:t('comun.otro')};
   const sc = (r,g2,b) => doc.setTextColor(r,g2,b);
   const sf = (r,g2,b) => doc.setFillColor(r,g2,b);
   const sd = (r,g2,b) => doc.setDrawColor(r,g2,b);
@@ -169,9 +169,9 @@ function exportarPDF(){
   doc.setFontSize(20); sc(245,200,0);
   doc.text('VAKAPAY',pad,14);
   doc.setFontSize(10); sc(242,242,242);
-  doc.text('Extracto del grupo',pad,21);
+  doc.text(t('compartir.extracto_del_grupo'),pad,21);
   doc.setFontSize(8); sc(150,150,150);
-  doc.text(new Date().toLocaleDateString('es-ES',{day:'2-digit',month:'long',year:'numeric'}),W-pad,21,{align:'right'});
+  doc.text(new Date().toLocaleDateString(idioma.locale(),{day:'2-digit',month:'long',year:'numeric'}),W-pad,21,{align:'right'});
   y = 38;
 
   // — NOMBRE DEL GRUPO —
@@ -186,7 +186,7 @@ function exportarPDF(){
   // — PARTICIPANTES —
   doc.setFont('helvetica','bold');
   doc.setFontSize(9); sc(0,0,0);
-  doc.text('PARTICIPANTES', pad, y);
+  doc.text(t('compartir.participantes'), pad, y);
   y += 5;
   const mbs = Object.keys(g.members);
   const resPP = resumenPorPersona(g);
@@ -214,17 +214,17 @@ function exportarPDF(){
   y += 5;
   doc.setFont('helvetica','normal');
   doc.setFontSize(8); sc(0,0,0);
-  doc.text(`Total gastado: ${formatoImporte(totalGastos, g.currency||'EUR', { pdf: true })}`, pad+3, y); y+=lh;
+  doc.text(t('compartir.total_gastado', { v1: formatoImporte(totalGastos, g.currency||'EUR', { pdf: true }) }), pad+3, y); y+=lh;
   doc.text(resPP.participantes && resPP.participantes !== mbs.length
-    ? `Participantes: ${mbs.length} (${resPP.participantes} en los gastos)`
-    : `Participantes: ${mbs.length}`, pad+3, y); y+=lh;
-  doc.text(`Por persona: ${formatoImporte(porPersona, g.currency||'EUR', { pdf: true })}`, pad+3, y); y+=lh;
-  doc.text(`Gastos registrados: ${g.expenses.filter(e=>!e.es_pago).length}`, pad+3, y); y+=lh;
+    ? t('compartir.participantes_en_los_gastos', { v1: mbs.length, participantes: resPP.participantes })
+    : t('compartir.participantes_2', { v1: mbs.length }), pad+3, y); y+=lh;
+  doc.text(t('compartir.por_persona', { v1: formatoImporte(porPersona, g.currency||'EUR', { pdf: true }) }), pad+3, y); y+=lh;
+  doc.text(t('compartir.gastos_registrados', { v1: g.expenses.filter(e=>!e.es_pago).length }), pad+3, y); y+=lh;
   const gastosPdf = g.expenses.filter(e => !e.es_pago);
   if (gastosPdf.length) {
     const mayor = gastosPdf.reduce((m, e) => (Number(e.baseAmt) || 0) > (Number(m.baseAmt) || 0) ? e : m, gastosPdf[0]);
-    doc.text(`Gasto medio: ${formatoImporte((totalGastos / gastosPdf.length), g.currency||'EUR', { pdf: true })}`, pad+3, y); y+=lh;
-    doc.text(`Gasto mayor: ${formatoImporte((Number(mayor.baseAmt)||0), g.currency||'EUR', { pdf: true })} (${mayor.desc || 'Sin descripcion'})`, pad+3, y); y+=lh;
+    doc.text(t('compartir.gasto_medio', { v1: formatoImporte((totalGastos / gastosPdf.length), g.currency||'EUR', { pdf: true }) }), pad+3, y); y+=lh;
+    doc.text(t('compartir.gasto_mayor', { v1: formatoImporte((Number(mayor.baseAmt)||0), g.currency||'EUR', { pdf: true }), v2: mayor.desc || t('compartir.sin_descripcion') }), pad+3, y); y+=lh;
   }
   y += 3;
 
@@ -255,14 +255,14 @@ function exportarPDF(){
     y += 6;
   };
   if (gastosPdf.length) {
-    seccion('GASTOS POR CATEGORÍA');
+    seccion(t('compartir.gastos_por_categoria'));
     const porCat = {};
     gastosPdf.forEach(e => { porCat[e.cat || 'other'] = (porCat[e.cat || 'other'] || 0) + (Number(e.baseAmt) || 0); });
     Object.entries(porCat).sort((a, b) => b[1] - a[1])
       .forEach(([cat, imp]) => filaBarra(catNames[cat] || cat, imp, CAT_COLORS[cat]));
     y += 3;
 
-    seccion('PAGADO POR CADA PARTICIPANTE');
+    seccion(t('compartir.pagado_por_cada_participante'));
     const porPagador = {};
     gastosPdf.forEach(e => { const p = e.payer || '-'; porPagador[p] = (porPagador[p] || 0) + (Number(e.baseAmt) || 0); });
     Object.entries(porPagador).sort((a, b) => b[1] - a[1])
@@ -275,21 +275,21 @@ function exportarPDF(){
   y += 6;
   doc.setFont('helvetica','bold');
   doc.setFontSize(9); sc(0,0,0);
-  doc.text('LISTA DE GASTOS', pad, y);
+  doc.text(t('compartir.lista_de_gastos'), pad, y);
   y += 5;
   gastosPdf.forEach((e,i) => {
     if(y > 265){ doc.addPage(); y=20; }
     doc.setFont('helvetica','bold');
     doc.setFontSize(8); sc(20,60,160);
-    doc.text(`${i+1}. ${e.desc||'Sin descripcion'}`, pad+3, y);
+    doc.text(`${i+1}. ${e.desc||t('compartir.sin_descripcion')}`, pad+3, y);
     sc(0,0,0);
     doc.text(`${formatoImporte((Number(e.baseAmt)||0), g.currency||'EUR', { pdf: true })}`, W-pad, y, {align:'right'});
     y += 5;
     doc.setFont('helvetica','normal');
     doc.setFontSize(7); sc(80,80,80);
     const cat = catNames[e.cat]||e.cat||'';
-    const fecha = e.date ? new Date(e.date).toLocaleDateString('es-ES') : '';
-    doc.text(`Pagó: ${e.payer||'-'}  |  ${cat}  |  ${fecha}`, pad+6, y);
+    const fecha = e.date ? new Date(e.date).toLocaleDateString(idioma.locale()) : '';
+    doc.text(t('compartir.pago_2', { v1: e.payer||'-', cat, fecha }), pad+6, y);
     y += lh;
   });
   y += 3;
@@ -297,13 +297,13 @@ function exportarPDF(){
   // — PAGOS ENTRE PARTICIPANTES (deudas ya saldadas) —
   const pagosPdf = g.expenses.filter(e => e.es_pago);
   if (pagosPdf.length) {
-    seccion('PAGOS ENTRE PARTICIPANTES');
+    seccion(t('compartir.pagos_entre_participantes'));
     pagosPdf.forEach(e => {
       if (y > 265) { doc.addPage(); y = 20; }
       const destino = (e.involved && e.involved[0]) || (e.splits && e.splits[0] && e.splits[0].member_name) || '-';
-      const fecha = e.date ? new Date(e.date).toLocaleDateString('es-ES') : '';
+      const fecha = e.date ? new Date(e.date).toLocaleDateString(idioma.locale()) : '';
       doc.setFont('helvetica','normal'); doc.setFontSize(8); sc(0,0,0);
-      doc.text(`• ${e.payer || '-'}  pagó a  ${destino}   ${fecha}`, pad+3, y);
+      doc.text(t('compartir.pago_a', { v1: e.payer || '-', destino, fecha }), pad+3, y);
       sc(0,130,60);
       doc.text(`${formatoImporte((Number(e.baseAmt)||0), g.currency||'EUR', { pdf: true })}`, W-pad, y, {align:'right'});
       y += lh;
@@ -332,16 +332,16 @@ function exportarPDF(){
   if(!txsPDF.length){
     doc.setFont('helvetica','normal');
     doc.setFontSize(8); sc(80,80,80);
-    doc.text('Sin deudas pendientes', pad+3, y);
+    doc.text(t('compartir.sin_deudas_pendientes'), pad+3, y);
     y += lh;
   } else {
-    txsPDF.forEach(t => {
+    txsPDF.forEach(tr => {
       if(y > 265){ doc.addPage(); y=20; }
       doc.setFont('helvetica','normal');
       doc.setFontSize(8); sc(0,0,0);
-      doc.text(`• ${t.from}  paga a  ${t.to}`, pad+3, y);
+      doc.text(`• ${tr.from}  paga a  ${tr.to}`, pad+3, y);
       sc(20,60,160);
-      doc.text(`${formatoImporte(t.amount, g.currency||'EUR', { pdf: true })}`, W-pad, y, {align:'right'});
+      doc.text(`${formatoImporte(tr.amount, g.currency||'EUR', { pdf: true })}`, W-pad, y, {align:'right'});
       y += lh;
     });
   }
@@ -353,7 +353,7 @@ function exportarPDF(){
   sf(245,200,0); doc.rect(0,piePos,W,12,'F');
   doc.setFont('helvetica','bold');
   doc.setFontSize(7); sc(0,0,0);
-  doc.text('Generado por VakaPay · Divide gastos, no amistades', W/2, piePos+7, {align:'center'});
+  doc.text(t('compartir.generado_por_vakapay_divide_gastos_n'), W/2, piePos+7, {align:'center'});
 
   const fileName = `VakaPay_${g.name.replace(/\s+/g,'_')}.pdf`;
   savePdfCrossPlatform(doc, fileName);
@@ -394,10 +394,10 @@ async function savePdfCrossPlatform(doc, fileName) {
       await Share.share({
         title: fileName,
         url: uriResult.uri,
-        dialogTitle: 'Abrir o guardar extracto VakaPay',
+        dialogTitle: t('compartir.abrir_o_guardar_extracto_vakapay'),
       });
 
-      toast('PDF preparado para compartir/guardar', 's');
+      toast(t('compartir.pdf_preparado_para_compartir_guardar'), 's');
       return;
     } catch (err) {
       console.warn('Error al procesar el PDF de forma nativa:', err);
@@ -406,9 +406,9 @@ async function savePdfCrossPlatform(doc, fileName) {
 
   try {
     doc.save(fileName);
-    toast('PDF generado con éxito', 's');
+    toast(t('compartir.pdf_generado_con_exito'), 's');
   } catch (e) {
     doc.output('dataurlnewwindow');
-    toast('PDF generado con éxito', 's');
+    toast(t('compartir.pdf_generado_con_exito'), 's');
   }
 }

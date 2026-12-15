@@ -33,7 +33,7 @@ function pintarAvisosChat() {
   const badge = document.getElementById('chatBadge');
   if (badge) {
     const n = (g && chatNoLeidos[g.id]) || 0;
-    badge.textContent = n === 1 ? '1 nuevo' : `${n} nuevos`;
+    badge.textContent = n === 1 ? t('chat.1_nuevo') : t('chat.n_nuevos', { n });
     badge.style.display = n > 0 && !chatAbierto() ? 'inline-block' : 'none';
   }
   document.querySelectorAll('.group-card[data-gid]').forEach(card => {
@@ -47,7 +47,7 @@ setTimeout(actualizarNoLeidos, 2500);
 // ── Abrir / cerrar ───────────────────────────────────────────────────
 function abrirChat() {
   const g = groups[currentGroupIdx];
-  if (!g || !g.id) { toast('Abre un grupo primero', 'e'); return; }
+  if (!g || !g.id) { toast(t('comun.abre_un_grupo_primero'), 'e'); return; }
   _chatGrupoId = g.id; _chatFirma = ''; _chatMensajes = [];
   document.getElementById('chatTitulo').innerHTML = `${iconoTipo(g.type, 16)} ${escaparHtml(g.name)} · Chat`;
   document.getElementById('chatMiembros').textContent = Object.keys(g.members || {}).join(', ');
@@ -67,7 +67,7 @@ function abrirChat() {
 function cambiarChatDeGrupo() {
   cerrarMenuChat(); cerrarDialogoChat(); cancelarRespuestaChat();
   cerrarAdjuntosChat(); cerrarGifChat(); cerrarFotoPreviaChat(); cerrarVisorChat();
-  const t = document.getElementById('chatTexto'); if (t) { t.value = ''; t.style.height = 'auto'; }
+  const ta = document.getElementById('chatTexto'); if (ta) { ta.value = ''; ta.style.height = 'auto'; }
   abrirChat();
 }
 const esEscritorio = () => window.matchMedia('(min-width: 1100px)').matches;
@@ -103,7 +103,7 @@ async function cargarChat(forzar = false) {
     if (!r.ok) throw new Error();
     datos = await r.json();
   } catch (_) {
-    if (forzar) document.getElementById('chatLista').innerHTML = '<div class="chat-vacio">No se pudieron cargar los mensajes. Revisa tu conexión.</div>';
+    if (forzar) document.getElementById('chatLista').innerHTML = `<div class="chat-vacio">${t('chat.no_se_pudieron_cargar_los_mensajes_r')}</div>`;
     return;
   }
   const firma = JSON.stringify(datos.mensajes);
@@ -122,17 +122,17 @@ async function cargarChat(forzar = false) {
 function diaChat(fecha) {
   const d = new Date(fecha), hoy = new Date();
   const ayer = new Date(); ayer.setDate(hoy.getDate() - 1);
-  if (d.toDateString() === hoy.toDateString()) return 'Hoy';
-  if (d.toDateString() === ayer.toDateString()) return 'Ayer';
-  return d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'short' });
+  if (d.toDateString() === hoy.toDateString()) return t('comun.hoy');
+  if (d.toDateString() === ayer.toDateString()) return t('comun.ayer');
+  return d.toLocaleDateString(idioma.locale(), { weekday: 'long', day: 'numeric', month: 'short' });
 }
-const horaChat = f => new Date(f).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+const horaChat = f => new Date(f).toLocaleTimeString(idioma.locale(), { hour: '2-digit', minute: '2-digit' });
 
 function pintarChat(alFinal = false) {
   const lista = document.getElementById('chatLista');
   const cercaDelFinal = lista.scrollHeight - lista.scrollTop - lista.clientHeight < 80;
   if (!_chatMensajes.length) {
-    lista.innerHTML = '<div class="chat-vacio">Todavía no hay mensajes.<br>Escribe el primero.<br><br>Aquí aparecerán también los gastos y pagos del grupo.</div>';
+    lista.innerHTML = `<div class="chat-vacio">${t('chat.todavia_no_hay_mensajes_escribe_el_p')}</div>`;
     return;
   }
   let html = '', diaAnterior = '', autorAnterior = '';
@@ -153,11 +153,11 @@ function pintarChat(alFinal = false) {
     const mostrarAutor = !m.mio && m.autor !== autorAnterior;
     autorAnterior = m.autor;
     const adjunto = m.borrado ? '' : htmlAdjuntoChat(m);
-    const cuerpo = m.borrado ? 'Mensaje eliminado'
+    const cuerpo = m.borrado ? t('chat.mensaje_eliminado')
       : adjunto ? `${adjunto}${m.texto ? `<span class="pie">${escaparHtml(m.texto)}</span>` : ''}`
       : escaparHtml(m.texto);
     html += `<div class="msg ${m.mio ? 'yo' : ''} ${m.borrado ? 'borrado' : ''}" data-id="${m.id}">
-      ${mostrarAutor ? `<div class="autor">${htmlAvatar(m.autor, 'av-chat')}${escaparHtml(m.autor || 'Alguien')}</div>` : ''}
+      ${mostrarAutor ? `<div class="autor">${htmlAvatar(m.autor, 'av-chat')}${escaparHtml(m.autor || t('comun.alguien'))}</div>` : ''}
       <div class="burb${adjunto ? ' media' : ''}">${m.borrado ? '' : cita}${cuerpo}<span class="hora">${horaChat(m.created_at)}</span></div>
       ${bloqueReacc}
     </div>`;
@@ -178,12 +178,12 @@ async function enviarMensajeChat() {
   try {
     const r = await apiChat('', { method: 'POST', body: JSON.stringify({ texto, respuesta_a: _chatRespuestaA }) });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(d.error || 'No se pudo enviar');
+    if (!r.ok) throw new Error(d.error || t('chat.no_se_pudo_enviar'));
     caja.value = ''; caja.style.height = 'auto';
     cancelarRespuestaChat();
     await cargarChat(true);
   } catch (err) {
-    toast(textoError(err, 'No se pudo enviar el mensaje'), 'e');
+    toast(textoError(err, t('chat.no_se_pudo_enviar_el_mensaje')), 'e');
   } finally {
     btn.disabled = false;
   }
@@ -200,7 +200,7 @@ async function reaccionarChat(id, emoji) {
     const r = await apiChat(`/${id}/reaccion`, { method: 'PUT', body: JSON.stringify({ emoji }) });
     if (!r.ok) throw new Error();
     await cargarChat(true);
-  } catch (_) { toast('No se pudo guardar la reacción', 'e'); }
+  } catch (_) { toast(t('chat.no_se_pudo_guardar_la_reaccion'), 'e'); }
 }
 
 // ── Mantener pulsado: reacciones + menú ──────────────────────────────
@@ -243,10 +243,10 @@ function abrirMenuChat(el) {
   const tieneReacc = Object.keys(m.reacciones || {}).length > 0;
   menu.innerHTML =
     `<button onclick="responderMensajeChat(${id})">Responder</button>` +
-    (m.texto ? `<button onclick="copiarMensajeChat(${id})">Copiar</button>` : '') +
-    (m.imagen ? `<button onclick="cerrarMenuChat();verFotoChat(${id})">Ver / descargar foto</button>` : '') +
-    (tieneReacc ? `<button onclick="verReaccionesChat(${id})">Ver quién reaccionó</button>` : '') +
-    (m.mio && m.tipo === 'usuario' ? `<button class="rojo" onclick="confirmarBorrarChat(${id})">Borrar</button>` : '');
+    (m.texto ? `<button onclick="copiarMensajeChat(${id})">${t('comun.copiar')}</button>` : '') +
+    (m.imagen ? `<button onclick="cerrarMenuChat();verFotoChat(${id})">${t('chat.ver_descargar_foto')}</button>` : '') +
+    (tieneReacc ? `<button onclick="verReaccionesChat(${id})">${t('chat.ver_quien_reacciono')}</button>` : '') +
+    (m.mio && m.tipo === 'usuario' ? `<button class="rojo" onclick="confirmarBorrarChat(${id})">${t('chat.borrar')}</button>` : '');
   pagina.appendChild(picker); pagina.appendChild(menu);
 
   // Posición: emojis encima del mensaje y menú debajo (o al revés si no cabe)
@@ -275,8 +275,8 @@ function responderMensajeChat(id) {
   cerrarMenuChat();
   if (!m) return;
   _chatRespuestaA = id;
-  document.getElementById('chatRespAutor').textContent = m.tipo === 'sistema' ? 'VakaPay' : (m.mio ? 'Tú' : (m.autor || 'Alguien'));
-  document.getElementById('chatRespTexto').innerHTML = m.texto ? escaparHtml(m.texto) : (m.imagen ? icono('camara',13) + ' Foto' : m.gif ? 'GIF' : '');
+  document.getElementById('chatRespAutor').textContent = m.tipo === 'sistema' ? 'VakaPay' : (m.mio ? t('chat.tu') : (m.autor || t('comun.alguien')));
+  document.getElementById('chatRespTexto').innerHTML = m.texto ? escaparHtml(m.texto) : (m.imagen ? icono('camara',13) + t('chat.foto') : m.gif ? 'GIF' : '');
   document.getElementById('chatRespondiendo').style.display = 'flex';
   document.getElementById('chatTexto').focus();
 }
@@ -288,7 +288,7 @@ function cancelarRespuestaChat() {
 // Al tocar una cita, se va al mensaje original y se resalta un momento
 function irAMensajeChat(id) {
   const el = document.querySelector(`#chatLista [data-id="${id}"]`);
-  if (!el) { toast('Ese mensaje es antiguo y ya no se muestra', 'i'); return; }
+  if (!el) { toast(t('chat.ese_mensaje_es_antiguo_y_ya_no_se_mu'), 'i'); return; }
   el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   el.classList.add('resaltado');
   setTimeout(() => el.classList.remove('resaltado'), 1500);
@@ -316,15 +316,15 @@ function verReaccionesChat(id) {
     `<div class="u-d-flex u-gap-10 u-ai-flex-start u-t-left u-p-8-0 u-bb-1-solid-line">
        <span class="u-fs-lg">${emoji}</span><span class="u-c-text u-fs-base u-lh-1_5">${nombres.map(escaparHtml).join(', ')}</span></div>`).join('');
   abrirDialogoChat(`<div class="u-c-text u-fs-lg u-fw-700 u-mb-10">Reacciones</div>${filas}
-    <button onclick="cerrarDialogoChat()" class="btn btn-gold u-w-100p u-mt-16">Cerrar</button>`);
+    <button onclick="cerrarDialogoChat()" class="btn btn-gold u-w-100p u-mt-16">${t('chat.cerrar')}</button>`);
 }
 function confirmarBorrarChat(id) {
   cerrarMenuChat();
-  abrirDialogoChat(`<div class="u-c-text u-fs-lg u-fw-700 u-mb-8">¿Borrar mensaje?</div>
-    <p class="u-c-text u-fs-base u-op-_8 u-mb-20">Se mostrará como «Mensaje eliminado» para todo el grupo.</p>
+  abrirDialogoChat(`<div class="u-c-text u-fs-lg u-fw-700 u-mb-8">${t('chat.borrar_mensaje')}</div>
+    <p class="u-c-text u-fs-base u-op-_8 u-mb-20">${t('chat.se_mostrara_como_mensaje_eliminado_p')}</p>
     <div class="u-d-flex u-gap-12">
-      <button onclick="cerrarDialogoChat()" class="btn btn-outline u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg> No, volver</button>
-      <button onclick="borrarMensajeChat(${id})" class="btn btn-peligro u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> Sí, borrar</button>
+      <button onclick="cerrarDialogoChat()" class="btn btn-outline u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg> ${t('chat.no_volver')}</button>
+      <button onclick="borrarMensajeChat(${id})" class="btn btn-peligro u-f-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> ${t('chat.si_borrar')}</button>
     </div>`);
 }
 async function borrarMensajeChat(id) {
@@ -333,7 +333,7 @@ async function borrarMensajeChat(id) {
     const r = await apiChat(`/${id}`, { method: 'DELETE' });
     if (!r.ok) throw new Error();
     await cargarChat(true);
-  } catch (_) { toast('No se pudo borrar el mensaje', 'e'); }
+  } catch (_) { toast(t('chat.no_se_pudo_borrar_el_mensaje'), 'e'); }
 }
 
 // ═══ ADJUNTOS: FOTOS Y GIF ═══════════════════════════════════════════
@@ -423,10 +423,10 @@ function elegirAdjuntoChat(tipo) {
 function reducirFotoChat(file, max = 1280, calidad = 0.75) {
   return new Promise((resolve, reject) => {
     const lector = new FileReader();
-    lector.onerror = () => reject(new Error('No se pudo leer la foto'));
+    lector.onerror = () => reject(new Error(t('chat.no_se_pudo_leer_la_foto')));
     lector.onload = e => {
       const img = new Image();
-      img.onerror = () => reject(new Error('El archivo no es una imagen válida'));
+      img.onerror = () => reject(new Error(t('chat.el_archivo_no_es_una_imagen_valida')));
       img.onload = () => {
         const escala = Math.min(1, max / Math.max(img.width, img.height));
         const lienzo = document.createElement('canvas');
@@ -451,7 +451,7 @@ async function imagenElegidaChat(ev) {
     document.getElementById('chatFotoPreviaImg').src = foto;
     document.getElementById('chatFotoPie').value = document.getElementById('chatTexto').value.trim();
     document.getElementById('chatFotoPrevia').style.display = 'flex';
-  } catch (err) { toast(textoError(err, 'No se pudo abrir la foto'), 'e'); }
+  } catch (err) { toast(textoError(err, t('chat.no_se_pudo_abrir_la_foto')), 'e'); }
 }
 function cerrarFotoPreviaChat() {
   _chatFotoNueva = null;
@@ -460,7 +460,7 @@ function cerrarFotoPreviaChat() {
 async function enviarAdjuntoChat(cuerpo) {
   const r = await apiChat('', { method: 'POST', body: JSON.stringify({ ...cuerpo, respuesta_a: _chatRespuestaA }) });
   const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(d.error || 'No se pudo enviar');
+  if (!r.ok) throw new Error(d.error || t('chat.no_se_pudo_enviar'));
   cancelarRespuestaChat();
   return d;
 }
@@ -479,12 +479,12 @@ async function enviarFotoChat() {
     cerrarFotoPreviaChat();
     await cargarChat(true);
   } catch (err) {
-    toast(textoError(err, 'No se pudo enviar la foto'), 'e');
+    toast(textoError(err, t('chat.no_se_pudo_enviar_la_foto')), 'e');
   } finally { btn.disabled = false; }
 }
 async function verFotoChat(id) {
   const src = await pedirFotoChat(id);
-  if (!src) { toast('No se pudo cargar la foto', 'e'); return; }
+  if (!src) { toast(t('chat.no_se_pudo_cargar_la_foto'), 'e'); return; }
   _chatVisorId = id;
   document.getElementById('chatVisorImg').src = src;
   reiniciarZoom(document.getElementById('chatVisorImg'));
@@ -496,23 +496,23 @@ function cerrarVisorChat() {
 }
 function descargarFotoChat() {
   const src = _chatFotos[_chatVisorId];
-  if (src) guardarImagenDataUrl(src, `vakapay_foto_${_chatVisorId}.jpg`, 'Guardar o compartir foto');
+  if (src) guardarImagenDataUrl(src, `vakapay_foto_${_chatVisorId}.jpg`, t('chat.guardar_o_compartir_foto'));
 }
 
 // ── GIF (GIPHY) ──────────────────────────────────────────────────────
 // Categorías rápidas: [id, texto del botón, búsqueda en GIPHY]
 const GIF_CATEGORIAS = [
-  ['recientes', 'Recientes'], ['tendencias', 'Tendencias'],
-  ['hola', 'Hola', 'hello'], ['jaja', 'Jajaja', 'lol'], ['amor', 'Te quiero', 'love'],
-  ['cumple', 'Feliz cumpleaños', 'happy birthday'], ['gracias', 'Gracias', 'thank you'],
-  ['entusiasmo', 'Entusiasmo', 'excited'], ['si', 'Sí', 'yes'], ['no', 'No', 'no'],
-  ['perdon', 'Lo siento', 'sorry'], ['feliz', 'Feliz', 'happy'], ['triste', 'Triste', 'sad'],
-  ['pulgar', 'Pulgares arriba', 'thumbs up'], ['susto', 'Asustado', 'scared'], ['adios', 'Adiós', 'bye'],
-  ['confuso', 'Confundido', 'confused'], ['enojado', 'Enojado', 'angry'], ['hambre', 'Hambriento', 'hungry'],
-  ['beso', 'Beso', 'kiss'], ['aplausos', 'Aplausos', 'applause'], ['fiesta', 'Fiesta', 'party'],
-  ['salud', 'Salud', 'cheers'], ['bailar', 'Bailar', 'dance'], ['sorpresa', 'Sorpresa', 'surprised'],
-  ['cansado', 'Cansado', 'tired'], ['ojos', 'Ojos en blanco', 'eye roll'], ['ok', 'OK', 'ok'],
-  ['dinero', 'Dinero', 'money'], ['pagame', '¡Págame!', 'pay me'], ['vacaciones', 'Vacaciones', 'vacation'],
+  ['recientes', t('gif.recientes')], ['tendencias', t('gif.tendencias')],
+  ['hola', t('gif.hola'), 'hello'], ['jaja', t('gif.jaja'), 'lol'], ['amor', t('gif.amor'), 'love'],
+  ['cumple', t('gif.cumple'), 'happy birthday'], ['gracias', t('gif.gracias'), 'thank you'],
+  ['entusiasmo', t('gif.entusiasmo'), 'excited'], ['si', t('gif.si'), 'yes'], ['no', t('gif.no'), 'no'],
+  ['perdon', t('gif.perdon'), 'sorry'], ['feliz', t('gif.feliz'), 'happy'], ['triste', t('gif.triste'), 'sad'],
+  ['pulgar', t('gif.pulgar'), 'thumbs up'], ['susto', t('gif.susto'), 'scared'], ['adios', t('gif.adios'), 'bye'],
+  ['confuso', t('gif.confuso'), 'confused'], ['enojado', t('gif.enojado'), 'angry'], ['hambre', t('gif.hambre'), 'hungry'],
+  ['beso', t('gif.beso'), 'kiss'], ['aplausos', t('gif.aplausos'), 'applause'], ['fiesta', t('gif.fiesta'), 'party'],
+  ['salud', t('gif.salud'), 'cheers'], ['bailar', t('gif.bailar'), 'dance'], ['sorpresa', t('gif.sorpresa'), 'surprised'],
+  ['cansado', t('gif.cansado'), 'tired'], ['ojos', t('gif.ojos'), 'eye roll'], ['ok', t('gif.ok'), 'ok'],
+  ['dinero', t('gif.dinero'), 'money'], ['pagame', t('gif.pagame'), 'pay me'], ['vacaciones', t('gif.vacaciones'), 'vacation'],
 ];
 const GIF_RECIENTES_KEY = 'vp_gif_recientes';
 let _gifConfig = null;
@@ -548,7 +548,7 @@ async function abrirGifChat() {
   const cfg = await configGif();
   if (!cfg.disponible) {
     document.getElementById('chatGifRejilla').innerHTML = '';
-    avisoGif('Los GIF todavía no están activados en VakaPay. Vuelve a intentarlo más adelante.');
+    avisoGif(t('chat.los_gif_todavia_no_estan_activados_e'));
     return;
   }
   cargarGifs(true);
@@ -558,7 +558,7 @@ function cerrarGifChat() {
   _gifEstado.peticion++;
   const p = document.getElementById('chatGif'); if (p) p.style.display = 'none';
 }
-function avisoGif(t) { document.getElementById('chatGifAviso').textContent = t; }
+function avisoGif(msg) { document.getElementById('chatGifAviso').textContent = msg; }
 
 function pintarChipsGif() {
   const cont = document.getElementById('chatGifChips');
@@ -619,25 +619,25 @@ async function cargarGifs(desdeCero) {
   if (!st.q && st.cat === 'recientes') {
     const rec = gifsRecientes();
     rejilla.innerHTML = rec.map(celdaGif).join('');
-    avisoGif(rec.length ? '' : 'Aquí aparecerán los GIF que envíes.');
+    avisoGif(rec.length ? '' : t('chat.aqui_apareceran_los_gif_que_envies'));
     return;
   }
   const cat = GIF_CATEGORIAS.find(c => c[0] === st.cat);
   const q = st.q || (cat && cat[2]) || '';
   st.cargando = true;
-  avisoGif('Cargando GIF...');
+  avisoGif(t('chat.cargando_gif'));
   try {
-    const res = await pedirGifsGiphy(q, st.q ? 'es' : 'en', st.offset);
+    const res = await pedirGifsGiphy(q, st.q ? idioma.actual() : 'en', st.offset);
     if (peticion !== st.peticion) return;
     rejilla.insertAdjacentHTML('beforeend', res.lista.map(celdaGif).join(''));
     st.offset += res.lista.length;
     st.mas = res.mas;
-    avisoGif(!rejilla.children.length ? 'No se encontraron GIF. Prueba con otra palabra.' : '');
+    avisoGif(!rejilla.children.length ? t('chat.no_se_encontraron_gif_prueba_con_otr') : '');
   } catch (err) {
     if (peticion !== st.peticion) return;
     avisoGif(err.message === 'limite'
-      ? 'Se ha alcanzado el límite de búsquedas de GIF. Prueba de nuevo en un rato.'
-      : 'No se pudieron cargar los GIF. Revisa tu conexión.');
+      ? t('chat.se_ha_alcanzado_el_limite_de_busqued')
+      : t('chat.no_se_pudieron_cargar_los_gif_revisa'));
   } finally {
     if (peticion === st.peticion) st.cargando = false;
   }
@@ -654,5 +654,5 @@ async function enviarGifChat(btn) {
   try {
     await enviarAdjuntoChat({ gif: g.url });
     await cargarChat(true);
-  } catch (err) { toast(textoError(err, 'No se pudo enviar el GIF'), 'e'); }
+  } catch (err) { toast(textoError(err, t('chat.no_se_pudo_enviar_el_gif')), 'e'); }
 }

@@ -73,15 +73,15 @@ async function processOCRFile(file) {
     const data = await escanearTicket(b64, mediaType);
     const text = data.content?.map(c => c.text || '').join('') || '';
     let parsed;
-    try { parsed = JSON.parse(text.replace(/```json|```/g, '')); } catch(e) { throw new Error('No se pudo parsear la respuesta'); }
+    try { parsed = JSON.parse(text.replace(/```json|```/g, '')); } catch(e) { throw new Error(t('tickets.no_se_pudo_parsear_la_respuesta')); }
     // Del ticket solo se toma el importe total; el resto lo completa el usuario
     if (parsed.amount) document.getElementById('expAmount').value = parsed.amount;
     if (loading) loading.style.display = 'none';
     if (success) success.style.display = 'block';
-    toast(parsed.amount ? `Importe del ticket: ${parsed.amount} — revisa y confirma` : 'Ticket adjuntado', 's');
+    toast(parsed.amount ? t('tickets.importe_del_ticket_revisa_y_confirma', { amount: parsed.amount }) : 'Ticket adjuntado', 's');
   } catch(err) {
     if (loading) loading.style.display = 'none';
-    toast(textoError(err, 'No se pudo leer el ticket.'), 'e');
+    toast(textoError(err, t('tickets.no_se_pudo_leer_el_ticket')), 'e');
   }
 }
 
@@ -142,9 +142,9 @@ async function cargarTicket(idx) {
 
 // Muestra el comprobante a pantalla completa
 async function verTicket(idx) {
-  const t = await cargarTicket(idx);
-  if (!t) { toast('No se pudo cargar el comprobante', 'e'); return; }
-  document.getElementById('visorTicketImg').src = t;
+  const img = await cargarTicket(idx);
+  if (!img) { toast(t('comun.no_se_pudo_cargar_el_comprobante'), 'e'); return; }
+  document.getElementById('visorTicketImg').src = img;
   reiniciarZoom(document.getElementById('visorTicketImg'));
   document.getElementById('visorTicketModal').dataset.idx = idx;
   document.getElementById('visorTicketModal').style.display = 'flex';
@@ -165,12 +165,12 @@ async function escanearTicket(b64, mediaType) {
       body: JSON.stringify({ image: b64, media_type: mediaType })
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || 'No se pudo analizar el ticket');
+    if (!res.ok) throw new Error(data.error || t('tickets.no_se_pudo_analizar_el_ticket'));
     return data;
   }
   const texto = await leerTextoTicket(`data:${mediaType};base64,${b64}`);
   const datos = interpretarTicket(texto);
-  if (!datos.amount) throw new Error('No se encontró el importe. Prueba con una foto más nítida y recta.');
+  if (!datos.amount) throw new Error(t('tickets.no_se_encontro_el_importe_prueba_con'));
   return { content: [{ type: 'text', text: JSON.stringify(datos) }] };
 }
 
@@ -182,7 +182,7 @@ async function leerTextoTicket(imagen) {
       const sc = document.createElement('script');
       sc.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
       sc.onload = resolve;
-      sc.onerror = () => reject(new Error('No se pudo cargar el lector de tickets. Revisa tu conexión.'));
+      sc.onerror = () => reject(new Error(t('tickets.no_se_pudo_cargar_el_lector_de_ticke')));
       document.head.appendChild(sc);
     });
   }

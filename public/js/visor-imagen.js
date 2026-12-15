@@ -99,33 +99,33 @@ function cerrarVisorTicket() {
 async function downloadTicket(idx) {
   const g = groups[currentGroupIdx];
   const e = g.expenses[idx];
-  const t = await cargarTicket(idx);
-  if (!t) { toast('No se pudo cargar el comprobante', 'e'); return; }
+  const img = await cargarTicket(idx);
+  if (!img) { toast(t('comun.no_se_pudo_cargar_el_comprobante'), 'e'); return; }
   const nombre = `comprobante_${String(e.desc || 'gasto').replace(/[^\w\-]+/g, '_')}_${String(e.date || '').slice(0, 10)}.jpg`;
-  return guardarImagenDataUrl(t, nombre, 'Guardar o compartir comprobante');
+  return guardarImagenDataUrl(img, nombre, t('visor_imagen.guardar_o_compartir_comprobante'));
 }
 
 // Guarda una imagen (data:image/...) en el móvil o la descarga en el navegador
-async function guardarImagenDataUrl(t, nombre, titulo) {
+async function guardarImagenDataUrl(img, nombre, titulo) {
   // En la APK un <a download> no hace nada: se guarda en el móvil y se abre el menú
   // para compartir, desde donde se puede guardar en Archivos, Drive, WhatsApp...
   const isNative = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
   if (isNative && Capacitor.Plugins && Capacitor.Plugins.Filesystem && Capacitor.Plugins.Share) {
     try {
       const { Filesystem, Share } = Capacitor.Plugins;
-      await Filesystem.writeFile({ path: nombre, data: t.split(',')[1], directory: 'CACHE', recursive: true });
+      await Filesystem.writeFile({ path: nombre, data: img.split(',')[1], directory: 'CACHE', recursive: true });
       const { uri } = await Filesystem.getUri({ directory: 'CACHE', path: nombre });
       await Share.share({ title: nombre, url: uri, dialogTitle: titulo });
       return;
     } catch (err) {
       if (/cancel/i.test(err?.message || '')) return; // el usuario cerró el menú
       console.warn('No se pudo compartir la imagen:', err);
-      toast('No se pudo descargar la imagen', 'e');
+      toast(t('visor_imagen.no_se_pudo_descargar_la_imagen'), 'e');
       return;
     }
   }
   const a = document.createElement('a');
-  a.href = t;
+  a.href = img;
   a.download = nombre;
   document.body.appendChild(a);
   a.click();
@@ -137,14 +137,14 @@ async function guardarTicketServidor(idx, ticket) {
   const g = groups[currentGroupIdx];
   const e = g.expenses[idx];
   const expId = e.id || e._id;
-  if (!expId) throw new Error('El gasto aún no está sincronizado');
+  if (!expId) throw new Error(t('visor_imagen.el_gasto_aun_no_esta_sincronizado'));
   const res = await fetch(`${API_BASE}/api/v1/groups/${g.id}/expenses/${expId}/ticket`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${vakaData.getToken()}` },
     body: JSON.stringify({ ticket })
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || 'No se pudo guardar el comprobante');
+  if (!res.ok) throw new Error(data.error || t('visor_imagen.no_se_pudo_guardar_el_comprobante'));
   e.ticket = ticket;
   e.has_ticket = !!ticket;
 }
@@ -152,7 +152,7 @@ async function guardarTicketServidor(idx, ticket) {
 async function attachGastoTicket(ev, idx) {
   const file = ev.target.files[0];
   if (!file) return;
-  toast('Guardando comprobante...', 'i');
+  toast(t('visor_imagen.guardando_comprobante'), 'i');
   try {
     const ticket = 'data:image/jpeg;base64,' + await fileToBase64(file);
     await guardarTicketServidor(idx, ticket);
@@ -160,7 +160,7 @@ async function attachGastoTicket(ev, idx) {
     toast('Comprobante guardado', 's');
     if (typeof refrescarActividad === 'function') refrescarActividad();
   } catch (err) {
-    toast(textoError(err, 'No se pudo guardar el comprobante'), 'e');
+    toast(textoError(err, t('visor_imagen.no_se_pudo_guardar_el_comprobante')), 'e');
   }
 }
 
@@ -191,7 +191,7 @@ async function confirmarQuitarComprobante() {
     toast('Comprobante eliminado', 's');
     if (typeof refrescarActividad === 'function') refrescarActividad();
   } catch (err) {
-    toast(textoError(err, 'No se pudo eliminar el comprobante'), 'e');
+    toast(textoError(err, t('visor_imagen.no_se_pudo_eliminar_el_comprobante')), 'e');
   }
 }
 
@@ -238,7 +238,7 @@ async function processEditOCRFile(file) {
 
   const preview = document.getElementById('editOcrPreview');
   if (preview) { preview.src = ticket; preview.style.display = 'block'; }
-  document.getElementById('editOcrFileName').textContent = 'Comprobante nuevo';
+  document.getElementById('editOcrFileName').textContent = t('visor_imagen.comprobante_nuevo');
   document.getElementById('editOcrDot').style.display = 'block';
   document.getElementById('editOcrClearBtn').style.display = 'block';
   document.getElementById('editOcrBtn').classList.add('has-file');
@@ -251,20 +251,20 @@ async function processEditOCRFile(file) {
     const parsed = JSON.parse(text.replace(/```json|```/g, ''));
     if (parsed.amount) {
       document.getElementById('editAmount').value = parsed.amount;
-      toast(`Importe del ticket: ${parsed.amount} — revisa y guarda`, 's');
+      toast(t('visor_imagen.importe_del_ticket_revisa_y_guarda', { amount: parsed.amount }), 's');
     }
   } catch (_) {
-    toast('No se pudo leer el importe; el comprobante se guardará igualmente', 'i');
+    toast(t('visor_imagen.no_se_pudo_leer_el_importe_el_compro'), 'i');
   }
   if (loading) loading.style.display = 'none';
-  if (success) { success.innerHTML = icono('ok',12) + ' Se guarda al pulsar Guardar'; success.style.display = 'block'; }
+  if (success) { success.innerHTML = icono('ok',12) + t('visor_imagen.se_guarda_al_pulsar_guardar'); success.style.display = 'block'; }
 }
 
 function clearEditOCR() {
   document.getElementById('editOcrFile').value = '';
   document.getElementById('editOcrPreview').src = '';
   document.getElementById('editOcrPreview').style.display = 'none';
-  document.getElementById('editOcrFileName').textContent = 'Sin comprobante';
+  document.getElementById('editOcrFileName').textContent = t('comun.sin_comprobante');
   document.getElementById('editOcrLoading').style.display = 'none';
   document.getElementById('editOcrSuccess').style.display = 'none';
   document.getElementById('editOcrDot').style.display = 'none';

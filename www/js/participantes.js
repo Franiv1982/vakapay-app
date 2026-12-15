@@ -2,14 +2,14 @@
 // (antes dentro de index.html; el orden de carga está en index.html)
 
 async function addMember() {
-  if (currentGroupIdx === null) { toast('Abre un grupo primero', 'e'); return; }
+  if (currentGroupIdx === null) { toast(t('comun.abre_un_grupo_primero'), 'e'); return; }
   const inp = document.getElementById('memberName');
   const n = inp.value.trim();
-  if (!n) { toast('Escribe un nombre', 'e'); return; }
-  if (n.length > 20) { toast('El nombre no puede superar 20 caracteres', 'e'); return; }
+  if (!n) { toast(t('comun.escribe_un_nombre'), 'e'); return; }
+  if (n.length > 20) { toast(t('comun.el_nombre_no_puede_superar_20_caract'), 'e'); return; }
   const g = groups[currentGroupIdx];
   const yaEsta = Object.keys(g.members).find(m => _normNombre(m) === _normNombre(n));
-  if (yaEsta) { mostrarModalDuplicado({ titulo: 'Participante repetido', nombre: yaEsta, motivo: 'participante' }); return; }
+  if (yaEsta) { mostrarModalDuplicado({ titulo: t('participantes.participante_repetido'), nombre: yaEsta, motivo: 'participante' }); return; }
 
   // Si el nombre viene de la agenda, se guardan también su teléfono y email
   const contacto = (_contactoParticipante && _normNombre(_contactoParticipante.name) === _normNombre(n)) ? _contactoParticipante : null;
@@ -30,7 +30,7 @@ async function addMember() {
 
   // 3. Lista de amigos actualizada desde el servidor
   try { friends = await vakaData.getFriends() || friends; renderFriends(); renderFriendPicker(); updateStats(); } catch (_) {}
-  toast(eraAmigo ? `${n} añadido` : `${n} añadido al grupo y a tus amigos`, 's');
+  toast(eraAmigo ? t('participantes.anadido', { n }) : t('participantes.anadido_al_grupo_y_a_tus_amigos', { n }), 's');
   refrescarActividad();
 
   // 4. Refresco final
@@ -56,7 +56,7 @@ async function removeMember(n) {
 
   document.getElementById('del-miembro-avatar').textContent = n[0].toUpperCase();
   document.getElementById('del-miembro-name').textContent = n;
-  document.getElementById('del-miembro-titulo').textContent = pendiente ? 'Aún no se puede eliminar' : '¿Eliminar participante?';
+  document.getElementById('del-miembro-titulo').textContent = pendiente ? t('participantes.aun_no_se_puede_eliminar') : t('participantes.eliminar_participante');
   document.getElementById('del-miembro-si').style.display = pendiente ? 'none' : '';
   // Si no se puede eliminar, «Entendido» es la única acción (principal); si se puede, «No, volver» es la opción segura (borde)
   const volver = document.getElementById('del-miembro-volver');
@@ -65,29 +65,29 @@ async function removeMember(n) {
   if (pendiente) volver.textContent = 'Entendido'; else volver.innerHTML = volver.dataset.html;
   const info = document.getElementById('del-miembro-info');
   info.innerHTML = '';
-  const linea = (t, ic, color) => { const sp = document.createElement('span'); if (ic) { const i = document.createElement('span'); i.innerHTML = icono(ic, 14) + ' '; if (color) i.style.color = color; sp.appendChild(i); } sp.appendChild(document.createTextNode(t)); info.appendChild(sp); };
+  const linea = (tx, ic, color) => { const sp = document.createElement('span'); if (ic) { const i = document.createElement('span'); i.innerHTML = icono(ic, 14) + ' '; if (color) i.style.color = color; sp.appendChild(i); } sp.appendChild(document.createTextNode(tx)); info.appendChild(sp); };
 
   if (pendiente && Math.abs(saldo) <= 0.05) {
     // Saldo a cero, pero con un pago que quien cobra aún no ha confirmado
     const para = (pagoSinConfirmar.involved || [])[0] || '';
     document.getElementById('del-miembro-msg').textContent =
-      `El pago de ${n} de ${formatAmountBase(Number(pagoSinConfirmar.baseAmt) || 0)} a ${para} está pendiente de que ${para} lo confirme.`;
-    linea(`Podrás eliminarlo cuando ${para} lo confirme, o el ${fechaDiaMes(pagoSinConfirmar.pago_confirmar_antes)} si no responde.`, 'reloj', 'var(--gold)');
+      t('participantes.el_pago_de_de_a_esta_pendiente_de_qu', { n, v1: formatAmountBase(Number(pagoSinConfirmar.baseAmt) || 0), para });
+    linea(t('participantes.podras_eliminarlo_cuando_lo_confirme', { para, v1: fechaDiaMes(pagoSinConfirmar.pago_confirmar_antes) }), 'reloj', 'var(--gold)');
   } else if (pendiente) {
     // Con saldo pendiente se perdería la deuda: primero hay que saldarla
     const importe = formatAmountBase(Math.abs(saldo));
     document.getElementById('del-miembro-msg').textContent = saldo < 0
-      ? `${n} todavía debe ${importe}. Si lo eliminas, esa deuda desaparecería y las cuentas del grupo no cuadrarían.`
-      : `A ${n} todavía le deben ${importe}. Si lo eliminas, ese dinero desaparecería y las cuentas del grupo no cuadrarían.`;
-    linea(saldo < 0 ? `Debe ${importe}` : `Le deben ${importe}`, 'punto', saldo < 0 ? 'var(--danger)' : 'var(--success)');
-    linea('Primero registrad el pago en «Cuentas finales» (aunque se haya pagado fuera de la app). Con su saldo a cero ya podrás eliminarlo.', 'billete', 'var(--gold)');
+      ? t('participantes.todavia_debe_si_lo_eliminas_esa_deud', { n, importe })
+      : t('participantes.a_todavia_le_deben_si_lo_eliminas_es', { n, importe });
+    linea(saldo < 0 ? t('participantes.debe', { importe }) : t('participantes.le_deben', { importe }), 'punto', saldo < 0 ? 'var(--danger)' : 'var(--success)');
+    linea(t('participantes.primero_registrad_el_pago_en_cuentas'), 'billete', 'var(--gold)');
   } else {
-    document.getElementById('del-miembro-msg').textContent = 'Esta acción no se puede deshacer.';
+    document.getElementById('del-miembro-msg').textContent = t('participantes.esta_accion_no_se_puede_deshacer');
     if (count) {
-      linea(`${count} gasto${count !== 1 ? 's' : ''} con su nombre: se mantienen en la lista`, 'ticket', 'var(--gold)');
-      linea('Sus cuentas están saldadas: los saldos del resto no cambian', 'ok', 'var(--success)');
+      linea(t('participantes.gasto_con_su_nombre_se_mantienen_en', { count, v1: count !== 1 ? 's' : '' }), 'ticket', 'var(--gold)');
+      linea(t('participantes.sus_cuentas_estan_saldadas_los_saldo'), 'ok', 'var(--success)');
     } else {
-      linea('El participante será eliminado del grupo', 'alerta', 'var(--gold)');
+      linea(t('participantes.el_participante_sera_eliminado_del_g'), 'alerta', 'var(--gold)');
     }
   }
   document.getElementById('modal-borrar-miembro').style.display = 'flex';
@@ -112,29 +112,29 @@ async function ejecutarBorradoMiembro() {
     });
     if (!res.ok) {
       const d = await res.json().catch(() => ({}));
-      toast(d.error || 'No se pudo eliminar el participante.', 'e');
+      toast(d.error || t('participantes.no_se_pudo_eliminar_el_participante'), 'e');
       cerrarModalBorrarMiembro();
       return;
     }
-  } catch (err) { console.error('Error eliminando miembro:', err); toast('Sin conexión. Inténtalo de nuevo.', 'e'); return; }
+  } catch (err) { console.error('Error eliminando miembro:', err); toast(t('comun.sin_conexion_intentalo_de_nuevo'), 'e'); return; }
   cerrarModalBorrarMiembro();
   // Los gastos se quedan como estaban: se recarga el grupo tal y como lo tiene el servidor
   delete g.members[n];
   await recargarGrupoDelServidor(groups[currentGroupIdx]);
-  toast(`${n} eliminado del grupo`, 's');
+  toast(t('participantes.eliminado_del_grupo', { n }), 's');
   refrescarActividad();
 }
 function updateSelectAllBtn(){
   const chips=document.querySelectorAll('#involvedChips .chip');
   const allSel=[...chips].every(c=>c.classList.contains('sel'));
   const btn=document.getElementById('btnSelectAll');
-  if(btn) btn.innerHTML=allSel?icono('casilla',13)+' Ninguno':icono('casillaOk',13)+' Todos';
+  if(btn) btn.innerHTML=allSel?icono('casilla',13)+t('comun.ninguno'):icono('casillaOk',13)+t('comun.todos');
 }
 function toggleSelectAll(){
   const chips=document.querySelectorAll('#involvedChips .chip');
   const allSel=[...chips].every(c=>c.classList.contains('sel'));
   chips.forEach(c=>c.classList.toggle('sel',!allSel));
-  document.getElementById('btnSelectAll').innerHTML=allSel?icono('casillaOk',13)+' Todos':icono('casilla',13)+' Ninguno';
+  document.getElementById('btnSelectAll').innerHTML=allSel?icono('casillaOk',13)+t('comun.todos'):icono('casilla',13)+t('comun.ninguno');
 }
 function renderFriendPicker() {
   const el = document.getElementById('friendPickerChips');
@@ -154,7 +154,7 @@ function renderFriendPicker() {
   const allPossibleParticipants = [...friendNames, ...groupMembers];
 
   if (allPossibleParticipants.length === 0) {
-    el.innerHTML = '<span class="u-c-muted u-fs-sm">No hay contactos disponibles</span>';
+    el.innerHTML = `<span class="u-c-muted u-fs-sm">${t('participantes.no_hay_contactos_disponibles')}</span>`;
     return;
   }
 
@@ -175,7 +175,7 @@ async function toggleFriendInGroup(name, el) {
   if (Object.prototype.hasOwnProperty.call(g.members, name)) {
     // 1. Lógica para QUITAR
     if (g.expenses.some(e => e.payer === name || e.involved.includes(name))) {
-      toast('Tiene gastos, no se puede quitar', 'e');
+      toast(t('participantes.tiene_gastos_no_se_puede_quitar'), 'e');
       return;
     }
     
@@ -187,9 +187,9 @@ async function toggleFriendInGroup(name, el) {
       });
       if (!r.ok) { const d = await r.json().catch(() => ({})); throw Object.assign(new Error(d.error || ''), { status: r.status }); }
       delete g.members[name];
-      toast(`${name} quitado del grupo`, 's');
+      toast(t('participantes.quitado_del_grupo', { name }), 's');
     } catch (e) {
-      toast(textoError(e, 'No se pudo quitar del grupo.'), 'e');
+      toast(textoError(e, t('participantes.no_se_pudo_quitar_del_grupo')), 'e');
     }
   } else {
     // 2. Lógica para AÑADIR: primero el servidor; si no lo confirma, no se añade
@@ -204,11 +204,11 @@ async function toggleFriendInGroup(name, el) {
       });
       if (!r.ok) { const d = await r.json().catch(() => ({})); throw Object.assign(new Error(d.error || ''), { status: r.status }); }
       g.members[name] = 0;
-      toast(`${name} añadido`, 's');
+      toast(t('participantes.anadido_2', { name }), 's');
       refrescarActividad();
     } catch (e) {
       console.error("Error sincronizando miembro:", e);
-      toast(textoError(e, `No se pudo añadir a ${name}.`), 'e');
+      toast(textoError(e, t('participantes.no_se_pudo_anadir_a', { name })), 'e');
     }
   }
   renderAll();

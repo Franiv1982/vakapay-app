@@ -28,8 +28,8 @@
     const url = String((args[0] && args[0].url) || args[0] || '');
     if ((res.status === 403 || res.status === 401) && url.includes('/api/v1/') && !url.includes('/auth/login')) {
       res.clone().json().then(d => {
-        if (d && d.cuenta_bloqueada) salir('Cuenta desactivada', d.error);
-        else if (d && d.sesion_invalida && res.status === 401 && /ya no existe/.test(d.error || '')) salir('Cuenta eliminada', 'Esta cuenta ya no existe. Inicia sesión con otra cuenta o regístrate de nuevo.');
+        if (d && d.cuenta_bloqueada) salir(t('comun.cuenta_desactivada'), d.error);
+        else if (d && d.sesion_invalida && res.status === 401 && /ya no existe/.test(d.error || '')) salir(t('sesion.cuenta_eliminada'), t('sesion.esta_cuenta_ya_no_existe_inicia_sesi'));
       }).catch(() => {});
     }
     return res;

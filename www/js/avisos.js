@@ -34,8 +34,8 @@ function mostrarError(msg, titulo) {
   }
   // Red de seguridad: si llega un texto técnico (del navegador o del código), se cambia por uno comprensible
   if (!msg || /failed to fetch|networkerror|load failed|typeerror|referenceerror|undefined|null|unexpected token|json|\(\d{3}\)|^error\b/i.test(String(msg)))
-    msg = 'No se pudo completar la acción. Revisa tu conexión e inténtalo de nuevo.';
-  m.querySelector('#me-titulo').textContent = titulo || 'No se ha podido hacer';
+    msg = t('avisos.no_se_pudo_completar_la_accion_revis');
+  m.querySelector('#me-titulo').textContent = titulo || t('avisos.no_se_ha_podido_hacer');
   m.querySelector('#me-texto').textContent = msg;
   m.style.display = 'flex';
   setTimeout(() => m.querySelector('button').focus({ preventScroll: true }), 60);
@@ -43,19 +43,19 @@ function mostrarError(msg, titulo) {
 function cerrarError() { const m = document.getElementById('modal-error'); if (m) m.style.display = 'none'; }
 
 // Texto de error comprensible: sin conexión, servidor caído o el motivo que da el servidor
-function textoError(err, porDefecto = 'No se pudo completar la acción.') {
+function textoError(err, porDefecto = t('avisos.no_se_pudo_completar_la_accion')) {
   if (!/[.!?]$/.test(porDefecto)) porDefecto += '.';
   if (!err) return porDefecto;
-  if (!navigator.onLine) return 'No tienes conexión a internet. Cuando vuelvas a tenerla, inténtalo de nuevo.';
-  if (!err.status) return porDefecto + ' No hubo respuesta del servidor; revisa tu conexión e inténtalo de nuevo.';
-  if (err.status >= 500) return porDefecto + ' El servidor ha tenido un problema; inténtalo de nuevo en un momento.';
+  if (!navigator.onLine) return t('avisos.no_tienes_conexion_a_internet_cuando');
+  if (!err.status) return porDefecto + t('avisos.no_hubo_respuesta_del_servidor_revis');
+  if (err.status >= 500) return porDefecto + t('avisos.el_servidor_ha_tenido_un_problema_in');
   return err.message || porDefecto;
 }
 
 // Bloquea un botón mientras se guarda (el servidor puede tardar) para que un
 // segundo toque no repita la acción. Devuelve la función que lo desbloquea,
 // o null si ya estaba bloqueado.
-function bloquearBoton(btn, texto = 'Guardando…') {
+function bloquearBoton(btn, texto = t('comun.guardando')) {
   if (!btn) return () => {};
   if (btn.dataset.ocupado) return null;
   btn.dataset.ocupado = '1';
@@ -77,11 +77,11 @@ function bloquearZona(el) {
 
 // «Reintentar» cuando no se pudieron cargar los grupos
 async function reintentarCarga() {
-  const listo = bloquearBoton(document.getElementById('btnReintentarCarga'), 'Cargando…');
+  const listo = bloquearBoton(document.getElementById('btnReintentarCarga'), t('avisos.cargando'));
   if (!listo) return;
   groups = await vakaData.getGroups() || [];
   if (groups.length && typeof updateBalances === 'function') updateBalances();
   renderGroupsList();
-  if (vakaData.cargaFallida) toast('Sigue sin haber conexión. Inténtalo de nuevo en un momento.', 'i');
+  if (vakaData.cargaFallida) toast(t('avisos.sigue_sin_haber_conexion_intentalo_d'), 'i');
   else { refrescarActividad(); toast('Datos actualizados', 's'); }
 }

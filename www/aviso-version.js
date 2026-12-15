@@ -83,32 +83,32 @@
 
     let boton = null;
     if (tipo === 'version') {
-      h1.textContent = 'Hay una versión nueva';
-      p.textContent = 'Para seguir usando VakaPay, instala la última versión de la app. Tus grupos y gastos no se pierden.';
+      h1.textContent = t('aviso_version.hay_una_version_nueva');
+      p.textContent = t('aviso_version.para_seguir_usando_vakapay_instala_l');
       if (datos.url_descarga) {
         boton = document.createElement('a');
         boton.className = 'aviso-app-boton';
         boton.href = datos.url_descarga;
         // Sin target: en la APK, abrir un enlace de fuera lo manda al navegador del móvil
         boton.rel = 'noopener';
-        boton.textContent = 'Descargar';
+        boton.textContent = t('aviso_version.descargar');
         const nota = document.createElement('p');
         nota.className = 'aviso-app-nota';
-        nota.textContent = 'Cuando se descargue, ábrela e instálala encima de esta.';
+        nota.textContent = t('aviso_version.cuando_se_descargue_abrela_e_instala');
         interior.append(boton, nota);
       } else {
         const nota = document.createElement('p');
         nota.className = 'aviso-app-nota';
-        nota.textContent = 'Pide la versión nueva a quien te pasó la app.';
+        nota.textContent = t('aviso_version.pide_la_version_nueva_a_quien_te_pas');
         interior.append(nota);
       }
     } else {
-      h1.textContent = 'Estamos en mantenimiento';
+      h1.textContent = t('aviso_version.estamos_en_mantenimiento');
       p.textContent = datos.mantenimiento;
       boton = document.createElement('button');
       boton.type = 'button';
       boton.className = 'aviso-app-boton';
-      boton.textContent = 'Reintentar';
+      boton.textContent = t('comun.reintentar');
       boton.addEventListener('click', async () => {
         boton.disabled = true;
         boton.textContent = 'Comprobando…';
@@ -164,7 +164,7 @@
       if (!estado) {
         // Sin respuesta: si estaba el aviso de mantenimiento, se deja (no sabemos si acabó)
         const b = document.querySelector('#avisoApp[data-tipo="mantenimiento"] .aviso-app-boton');
-        if (b) { b.disabled = false; b.textContent = 'Reintentar'; }
+        if (b) { b.disabled = false; b.textContent = t('comun.reintentar'); }
         return;
       }
       if (estado.mantenimiento) { mostrarAviso('mantenimiento', estado); return; }
