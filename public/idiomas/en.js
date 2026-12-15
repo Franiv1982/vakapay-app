@@ -9,7 +9,6 @@ window.TEXTOS.en = {
   'idioma.auto_resumen': 'Automatic ({idioma})',
   'idioma.es': 'Español',
   'idioma.en': 'English',
-  'idioma.nota': 'Changes the app’s texts. Group, expense and friend names and chat messages stay as each person wrote them.',
   'idioma.guardado': 'Language saved',
   'idioma.error': 'Couldn’t save the language. Check your connection.',
 

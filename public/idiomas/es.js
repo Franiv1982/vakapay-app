@@ -17,7 +17,6 @@ window.TEXTOS.es = {
   'idioma.auto_resumen': 'Automático ({idioma})',
   'idioma.es': 'Español',
   'idioma.en': 'English',
-  'idioma.nota': 'Cambia los textos de la app. Los nombres de grupos, gastos y amigos y los mensajes del chat se quedan como los escribió cada persona.',
   'idioma.guardado': 'Idioma guardado',
   'idioma.error': 'No se pudo guardar el idioma. Revisa tu conexión.',
 
