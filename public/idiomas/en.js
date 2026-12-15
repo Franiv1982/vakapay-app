@@ -468,6 +468,7 @@ window.TEXTOS.en = {
   'amigos.anade_una_foto_con_el_lapiz': 'Add a photo with the pencil',
   'amigos.foto_quitada_pulsa_guardar_para_conf': 'Photo removed. Tap Save to confirm.',
   'amigos.se_guardo_como_amigo_pero_no_se_pudo': '{fullName} was saved as a friend, but couldn’t be added to "{name}": {v1}',
+  'amigos.grupo_ya_no_existe': 'This group no longer exists: someone else may have deleted it.',
   'amigos.ver_la_foto_de_en_grande': 'See {name}’s photo larger',
   'amigos.ver_la_inicial_de_en_grande': 'See {name}’s initial larger',
   'amigos.contacto_duplicado': 'Duplicate contact',

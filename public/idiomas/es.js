@@ -476,6 +476,7 @@ window.TEXTOS.es = {
   'amigos.anade_una_foto_con_el_lapiz': 'Añade una foto con el lápiz',
   'amigos.foto_quitada_pulsa_guardar_para_conf': 'Foto quitada. Pulsa Guardar para confirmarlo.',
   'amigos.se_guardo_como_amigo_pero_no_se_pudo': '{fullName} se guardó como amigo, pero no se pudo añadir a "{name}": {v1}',
+  'amigos.grupo_ya_no_existe': 'Este grupo ya no existe: puede que otra persona lo haya eliminado.',
   'amigos.ver_la_foto_de_en_grande': 'Ver la foto de {name} en grande',
   'amigos.ver_la_inicial_de_en_grande': 'Ver la inicial de {name} en grande',
   'amigos.contacto_duplicado': 'Contacto duplicado',

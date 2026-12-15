@@ -329,12 +329,36 @@ async function actualizarDesdeServidor() {
 }
 
 async function refrescarGruposYAmigos() {
+  // El grupo abierto se sigue por su id: si llega la lista con otro orden (o sin él), no se confunde
+  const abierto = typeof currentGroupIdx === 'number' && currentGroupIdx >= 0 && groups[currentGroupIdx] ? groups[currentGroupIdx].id : null;
   try { groups = await vakaData.getGroups() || groups; } catch (_) {}
   try { friends = await vakaData.getFriends() || friends; } catch (_) {}
-  renderGroupsList(); renderFriends(); renderFriendPicker(); updateStats();
+  if (abierto != null) {
+    const i = groups.findIndex(g => g.id === abierto);
+    if (i >= 0) currentGroupIdx = i;
+    else if (document.getElementById('page-detalle')?.classList.contains('active')) {
+      // Otra persona eliminó el grupo que estaba abierto (o te sacaron de él)
+      goBack();
+      toast(t('amigos.grupo_ya_no_existe'), 'i');
+    }
+  }
+  renderGroupsList(); renderFriends(); renderFriendPicker(); populateFriendGroupSelect(); updateStats();
   if (currentGroupIdx !== null && groups[currentGroupIdx]) renderAll();
   refrescarActividad();
 }
+
+// Lo que cambian los demás (un grupo eliminado, un amigo que entra en un grupo…) se trae
+// al volver a la app o a Amigos. No mientras hay una ventana abierta (se estaría editando
+// algo) y como mucho una vez cada 20 s.
+let _ultimoRefresco = 0;
+function refrescarSiProcede() {
+  if (typeof cargandoInicial !== 'undefined' && cargandoInicial) return;
+  if (document.querySelector('.modal-overlay.open') || Date.now() - _ultimoRefresco < 20000) return;
+  if (!navigator.onLine || !vakaData.getToken()) return;
+  _ultimoRefresco = Date.now();
+  refrescarGruposYAmigos();
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refrescarSiProcede(); });
 
 // Ficha del amigo → «Grupos vinculados»: marcar o desmarcar grupos.
 // No se guarda nada al tocar: los cambios se aplican al pulsar «Guardar».
