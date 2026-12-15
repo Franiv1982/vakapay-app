@@ -110,25 +110,41 @@ let _limpieza = null;
 function _grupoFiltrado() {
   return currentGroupIdx !== null && currentGroupIdx >= 0 && groups[currentGroupIdx] ? groups[currentGroupIdx].name : null;
 }
+const _nAvisos = x => (x === 1 ? t('actividad.un_aviso') : t('actividad.n_avisos', { n: x }));
+// Grupos que se pueden limpiar: los tuyos y los que salen en tu actividad (aunque ya no estés)
+function _gruposParaLimpiar() {
+  const nombres = new Set(groups.map(g => g.name));
+  activity.forEach(a => { if (a.groupName) nombres.add(a.groupName); });
+  return [...nombres].sort((a, b) => a.localeCompare(b));
+}
 async function abrirLimpiarActividad() {
-  const grupo = _grupoFiltrado();
-  const opGrupo = document.querySelector('[data-limpiar="grupo"]');
-  opGrupo.hidden = !grupo;
-  document.getElementById('limpiarGrupoNombre').textContent = grupo ? t('actividad.limpiar_solo_grupo', { grupo }) : '';
+  const lista = _gruposParaLimpiar();
+  const sel = document.getElementById('limpiarGrupo');
+  sel.innerHTML = '';
+  lista.forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = n; sel.appendChild(o); });
+  const elegido = _grupoFiltrado();
+  if (elegido && lista.includes(elegido)) sel.value = elegido;
+  document.querySelector('[data-limpiar="grupo"]').hidden = !lista.length;
   ['Antiguos', 'Grupo', 'Todo'].forEach(k => { document.getElementById('limpiarCuantos' + k).textContent = '…'; });
-  elegirLimpieza('antiguos');
+  // Desde un grupo, lo natural es limpiar ese grupo; desde la vista general, lo antiguo
+  elegirLimpieza(elegido && lista.includes(elegido) ? 'grupo' : 'antiguos');
   document.getElementById('modalLimpiarActividad').classList.add('open');
   document.body.style.overflow = 'hidden';
   setTimeout(() => document.querySelector('#modalLimpiarActividad .opciones-tema .activa')?.focus({ preventScroll: true }), 50);
   try {
-    const c = await vakaData.cuantosActividad(grupo);
-    const n = x => (x === 1 ? t('actividad.un_aviso') : t('actividad.n_avisos', { n: x }));
-    document.getElementById('limpiarCuantosAntiguos').textContent = n(c.antiguos);
-    document.getElementById('limpiarCuantosGrupo').textContent = n(c.del_grupo);
-    document.getElementById('limpiarCuantosTodo').textContent = n(c.total);
+    const c = await vakaData.cuantosActividad(sel.value || null);
+    document.getElementById('limpiarCuantosAntiguos').textContent = _nAvisos(c.antiguos);
+    document.getElementById('limpiarCuantosGrupo').textContent = sel.value ? _nAvisos(c.del_grupo) : '';
+    document.getElementById('limpiarCuantosTodo').textContent = _nAvisos(c.total);
   } catch (_) {
     ['Antiguos', 'Grupo', 'Todo'].forEach(k => { document.getElementById('limpiarCuantos' + k).textContent = ''; });
   }
+}
+async function contarLimpiezaGrupo() {
+  const g = document.getElementById('limpiarGrupo').value;
+  const el = document.getElementById('limpiarCuantosGrupo');
+  el.textContent = '…';
+  try { el.textContent = _nAvisos((await vakaData.cuantosActividad(g)).del_grupo); } catch (_) { el.textContent = ''; }
 }
 function elegirLimpieza(op) {
   _limpieza = op;
@@ -137,6 +153,8 @@ function elegirLimpieza(op) {
     b.classList.toggle('activa', si);
     b.setAttribute('aria-checked', si ? 'true' : 'false');
   });
+  // La lista de grupos solo se ve con «Solo de un grupo»
+  document.getElementById('limpiarGrupoCampo').hidden = op !== 'grupo';
 }
 function cerrarLimpiarActividad() {
   document.getElementById('modalLimpiarActividad').classList.remove('open');
@@ -145,8 +163,9 @@ function cerrarLimpiarActividad() {
 }
 async function confirmarLimpieza() {
   const btn = document.getElementById('btnConfirmarLimpieza');
-  const grupo = _grupoFiltrado();
-  const opciones = _limpieza === 'antiguos' ? { dias: 30 } : _limpieza === 'grupo' && grupo ? { grupo } : {};
+  const grupo = document.getElementById('limpiarGrupo').value;
+  if (_limpieza === 'grupo' && !grupo) return;
+  const opciones = _limpieza === 'antiguos' ? { dias: 30 } : _limpieza === 'grupo' ? { grupo } : {};
   const fin = bloquearBoton(btn, t('actividad.limpiando'));
   if (!fin) return;
   try {

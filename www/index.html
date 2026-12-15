@@ -493,7 +493,7 @@
 <main>
   <div class="fila-limpiar">
     <!-- Limpiar la actividad: solo la propia, no los grupos ni el chat -->
-    <button type="button" class="btn btn-outline btn-limpiar" id="btnLimpiarActividad" onclick="abrirLimpiarActividad()" aria-haspopup="dialog"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> <span data-i18n="app.limpiar_actividad_boton">Limpiar</span></button>
+    <button type="button" class="btn btn-outline btn-limpiar" id="btnLimpiarActividad" onclick="abrirLimpiarActividad()" aria-haspopup="dialog" title="Limpiar actividad" data-i18n-title="app.limpiar_actividad"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> <span data-i18n="app.limpiar_actividad_boton">Limpiar</span></button>
   </div>
   <div id="activityList"><div class="no-items"><div class="ni"><svg class="u-c-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div data-i18n="app.sin_actividad_reciente">Sin actividad reciente</div></div></div>
 </main>
@@ -1021,7 +1021,9 @@
     <p class="u-fs-sm u-c-muted u-mb-10 u-lh-1_4" data-i18n="app.limpiar_actividad_nota">Solo se borra de tu actividad. Los grupos, los gastos y el chat no cambian, y los demás siguen viendo la suya.</p>
     <div class="opciones-tema" role="radiogroup" aria-labelledby="limpiarActividadTitulo">
       <button type="button" role="radio" data-limpiar="antiguos" onclick="elegirLimpieza('antiguos')"><span><span data-i18n="app.limpiar_antiguos">Lo de más de 30 días</span><small id="limpiarCuantosAntiguos"></small></span></button>
-      <button type="button" role="radio" data-limpiar="grupo" onclick="elegirLimpieza('grupo')"><span><span id="limpiarGrupoNombre"></span><small id="limpiarCuantosGrupo"></small></span></button>
+      <button type="button" role="radio" data-limpiar="grupo" onclick="elegirLimpieza('grupo')"><span><span data-i18n="app.limpiar_de_un_grupo">Solo de un grupo</span><small id="limpiarCuantosGrupo"></small></span></button>
+      <!-- Qué grupo (si se entra desde un grupo, viene elegido) -->
+      <div class="field limpiar-grupo" id="limpiarGrupoCampo" hidden><select id="limpiarGrupo" aria-label="Grupo" data-i18n-aria-label="app.grupo_a_limpiar" onchange="elegirLimpieza('grupo'); contarLimpiezaGrupo()"></select></div>
       <button type="button" role="radio" data-limpiar="todo" onclick="elegirLimpieza('todo')"><span><span data-i18n="app.limpiar_todo">Toda la actividad</span><small id="limpiarCuantosTodo"></small></span></button>
     </div>
     <div class="u-d-flex u-gap-10 u-mt-16">

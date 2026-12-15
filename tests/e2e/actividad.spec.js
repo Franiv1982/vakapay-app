@@ -18,11 +18,12 @@ test('limpiar actividad: lo de un grupo y luego todo; los demás conservan la su
   await page.click('#btnLimpiarActividad');
   const v = page.locator('#modalLimpiarActividad');
   await expect(v).toHaveClass(/open/);
-  await expect(v.locator('[data-limpiar="antiguos"]')).toHaveAttribute('aria-checked', 'true');   // la opción por defecto
+  // Desde un grupo viene elegido «Solo de un grupo» con ese grupo
+  await expect(v.locator('[data-limpiar="grupo"]')).toHaveAttribute('aria-checked', 'true');
+  await expect(v.locator('#limpiarGrupo')).toBeVisible();
+  await expect(v.locator('#limpiarGrupo')).toHaveValue('Viaje');
   await expect(v.locator('#limpiarCuantosAntiguos')).toHaveText('0 avisos');
-  await expect(v.locator('[data-limpiar="grupo"]')).toContainText('Solo del grupo «Viaje»');
   await expect(v.locator('#limpiarCuantosGrupo')).not.toHaveText('…');
-  await v.locator('[data-limpiar="grupo"]').click();
   await page.click('#btnConfirmarLimpieza');
   await expect(page.locator('#toast')).toContainText(/Se borraron \d+ avisos/);
   const tras = (await api(request, 'GET', '/activity', null, ana.token)).datos;
@@ -34,7 +35,11 @@ test('limpiar actividad: lo de un grupo y luego todo; los demás conservan la su
   await page.evaluate(() => { currentGroupIdx = -1; });
   await page.click('[data-page="page-actividad"]');
   await page.click('#btnLimpiarActividad');
-  await expect(v.locator('[data-limpiar="grupo"]')).toBeHidden();
+  // Vista general: de entrada «más de 30 días»; también se puede elegir cualquier grupo
+  await expect(v.locator('[data-limpiar="antiguos"]')).toHaveAttribute('aria-checked', 'true');
+  await expect(v.locator('#limpiarGrupoCampo')).toBeHidden();
+  await v.locator('[data-limpiar="grupo"]').click();
+  await expect(v.locator('#limpiarGrupo option')).toHaveText(['Piso', 'Viaje']);
   await v.locator('[data-limpiar="todo"]').click();
   await page.click('#btnConfirmarLimpieza');
   await expect(page.locator('#activityList')).toContainText('Sin actividad reciente');
