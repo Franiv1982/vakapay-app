@@ -120,3 +120,19 @@ test('APK: registra el móvil, Cuenta muestra las preferencias y tocar un aviso 
   await expect(page.locator('#page-chat, .page.active').first()).toBeVisible();
   await expect.poll(() => page.evaluate(() => typeof chatAbierto === 'function' && chatAbierto())).toBe(true);
 });
+
+test('idioma: los avisos van en el idioma de la cuenta (o el último con el que usó la app)', async ({ request }) => {
+  const { ana, luis, g, idLuis } = await grupoDeDos(request);
+  // Luis tiene «Automático» y usa la app en inglés: el servidor lo recuerda
+  await request.fetch(`${API()}/api/v1/users/me`, { headers: { Authorization: `Bearer ${luis.token}`, 'X-Idioma': 'en' } });
+  await api(request, 'POST', `/groups/${g.id}/expenses`, gasto(g, 'Ana', { amount: 1234.5, amount_base: 1234.5 }), ana.token);
+  await expect.poll(async () => (await avisosDe(request, idLuis)).length).toBe(1);
+  const [aviso] = await avisosDe(request, idLuis);
+  expect(aviso.notification.title).toBe('New expense in “Piso compartido”');
+  expect(aviso.notification.body).toBe('Ana added “Cena”: €1,234.50 (paid by Ana).');
+  // Si elige español en Cuenta, manda lo elegido
+  await api(request, 'PATCH', '/users/me', { idioma: 'es' }, luis.token);
+  await api(request, 'POST', `/groups/${g.id}/chat`, { texto: 'Hola' }, ana.token);
+  await expect.poll(async () => (await avisosDe(request, idLuis)).length).toBe(2);
+  expect((await avisosDe(request, idLuis))[1].notification.body).toBe('Ana: Hola');
+});

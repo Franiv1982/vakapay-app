@@ -13,6 +13,10 @@
 // Los avisos se envían sin hacer esperar a quien hizo la acción.
 // ================================================================
 const db = require('../db/database');
+const { texto, pieza } = require('./eventos');
+
+// Texto de un aviso en un idioma: una frase ya escrita o [evento, datos] (utils/eventos.js)
+const enIdioma = (t, idioma) => (Array.isArray(t) ? texto(t[0], t[1], idioma) : typeof t === 'function' ? t(idioma) : t);
 
 const TIPOS = ['pagos', 'rechazos', 'gastos', 'chat'];
 const CANAL = { pagos: 'avisos', rechazos: 'avisos', gastos: 'avisos', chat: 'chat' };   // canales de Android
@@ -49,9 +53,19 @@ async function enviar(userIds, tipo, { titulo, cuerpo, datos = {}, etiqueta = nu
   const ids = [...new Set(userIds.filter(Boolean).map(Number))];
   if (!ids.length) return;
   const r = await db.query(`
-    SELECT d.token, d.user_id FROM dispositivos d JOIN users u ON u.id = d.user_id
+    SELECT d.token, d.user_id, COALESCE(u.idioma, u.idioma_app, 'es') AS idioma
+    FROM dispositivos d JOIN users u ON u.id = d.user_id
     WHERE d.user_id = ANY($1::int[]) AND COALESCE((u.avisos ->> $2)::boolean, true)`, [ids, tipo]);
   if (!r.rows.length) return;
+  // Cada uno en el idioma de su cuenta (el elegido o, si no, el último que usó la app)
+  const porIdioma = {};
+  for (const x of r.rows) (porIdioma[x.idioma] ||= []).push(x);
+  for (const [idioma, filas] of Object.entries(porIdioma)) {
+    await enviarA(filas, tipo, { titulo: enIdioma(titulo, idioma), cuerpo: enIdioma(cuerpo, idioma), datos, etiqueta });
+  }
+}
+
+async function enviarA(filas, tipo, { titulo, cuerpo, datos, etiqueta }) {
 
   const data = { tipo };
   for (const [k, v] of Object.entries(datos)) if (v != null) data[k] = String(v);
@@ -69,10 +83,10 @@ async function enviar(userIds, tipo, { titulo, cuerpo, datos = {}, etiqueta = nu
     },
   };
 
-  if (PRUEBAS) { for (const x of r.rows) enviadosEnPruebas.push({ user_id: x.user_id, ...mensaje }); return; }
+  if (PRUEBAS) { for (const x of filas) enviadosEnPruebas.push({ user_id: x.user_id, ...mensaje }); return; }
   const m = mensajeria();
   if (!m) return;
-  const tokens = r.rows.map(x => x.token);
+  const tokens = filas.map(x => x.token);
   const res = await m.sendEachForMulticast({ tokens, ...mensaje });
   // Móviles que ya no existen (app desinstalada, sesión cerrada…): se olvidan
   const caducados = [];
@@ -103,11 +117,11 @@ async function usuarioDeMiembro(groupId, nombre) {
 }
 async function nombreEnGrupo(groupId, userId) {
   const r = await db.query('SELECT display_name FROM group_members WHERE group_id = $1 AND user_id = $2', [groupId, userId]);
-  return r.rows[0] ? r.rows[0].display_name : 'Alguien';
+  return r.rows[0] ? r.rows[0].display_name : null;   // «Alguien» en el idioma de cada uno
 }
 async function nombreGrupo(groupId) {
   const r = await db.query('SELECT name FROM groups WHERE id = $1', [groupId]);
-  return r.rows[0] ? r.rows[0].name : 'tu grupo';
+  return r.rows[0] ? r.rows[0].name : '';
 }
 
-module.exports = { TIPOS, enviar, enSegundoPlano, usuariosDelGrupo, usuarioDeMiembro, nombreEnGrupo, nombreGrupo, enviadosEnPruebas, PRUEBAS };
+module.exports = { pieza, TIPOS, enviar, enSegundoPlano, usuariosDelGrupo, usuarioDeMiembro, nombreEnGrupo, nombreGrupo, enviadosEnPruebas, PRUEBAS };

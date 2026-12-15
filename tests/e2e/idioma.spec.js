@@ -113,3 +113,17 @@ test('actividad y avisos del chat: se guardan como evento y cada uno los lee en 
   await page.click('[data-page="page-actividad"]');
   await expect(page.locator('#activityList')).toContainText('You added Bea to the group "Viaje"');
 });
+
+test('mensajes del servidor en el idioma de la app', async ({ request }) => {
+  const ana = await crearUsuario(request, 'Ana');
+  const API = process.env.VP_API_PRUEBAS || 'http://localhost:3999';
+  const pedir = async (ruta, idioma, cuerpo) => (await request.fetch(`${API}/api/v1${ruta}`, {
+    method: cuerpo ? 'POST' : 'GET', ...(cuerpo ? { data: cuerpo } : {}),
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${ana.token}`, ...(idioma ? { 'X-Idioma': idioma } : {}) } })).json();
+  expect((await pedir('/groups/999999/chat', 'en')).error).toBe('Group not found');
+  expect((await pedir('/groups/999999/chat')).error).toBe('Grupo no encontrado');
+  expect((await pedir('/groups', 'en', { name: '' })).error).toBe('Enter the group name and pick the start and end dates');
+  const login = await (await request.fetch(`${API}/api/v1/auth/login`, { method: 'POST', data: { email: ana.email, password: 'mal' },
+    headers: { 'Content-Type': 'application/json', 'X-Idioma': 'en' } })).json();
+  expect(login.error).not.toMatch(/[áéíóú]|contraseña|correo/);
+});

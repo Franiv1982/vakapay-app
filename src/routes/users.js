@@ -56,9 +56,18 @@ router.get('/me', requireAuth, async (req, res, next) => {
       FROM users WHERE id = $1
     `, [req.user.id]);
     if (!result.rows[0]) return res.status(404).json({ error: 'Usuario no encontrado' });
+    await recordarIdiomaApp(req);
     res.json(result.rows[0]);
   } catch (err) { next(err); }
 });
+
+// Idioma con el que se usa la app (cabecera X-Idioma): los avisos push y los correos
+// van en este idioma cuando en Cuenta está «Automático». Las APK antiguas no la envían.
+async function recordarIdiomaApp(req) {
+  const i = String(req.get('X-Idioma') || '').slice(0, 2).toLowerCase();
+  if (!['es', 'en'].includes(i)) return;
+  await db.query('UPDATE users SET idioma_app = $1 WHERE id = $2 AND idioma_app IS DISTINCT FROM $1', [i, req.user.id]);
+}
 
 // ── PATCH /users/me ──────────────────────────────────────────────
 router.patch('/me', requireAuth, async (req, res, next) => {
@@ -119,6 +128,7 @@ router.patch('/me', requireAuth, async (req, res, next) => {
       }
     }
     if (bio      !== undefined) { fields.push(`bio = $${i++}`);      values.push(bio); }
+    await recordarIdiomaApp(req);
     if (!fields.length) {   // nada cambia (p. ej. el reenvío del perfil al arrancar): se devuelve tal cual
       const actual = await db.query('SELECT id, nombre, apellido, email, tel, bio, avatar_url, pago_bizum, pago_iban, created_at, updated_at FROM users WHERE id = $1', [req.user.id]);
       return res.json(actual.rows[0]);
