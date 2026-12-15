@@ -157,7 +157,7 @@ async function attachGastoTicket(ev, idx) {
     const ticket = 'data:image/jpeg;base64,' + await fileToBase64(file);
     await guardarTicketServidor(idx, ticket);
     openGasto(idx); // refrescar la pantalla
-    toast('Comprobante guardado', 's');
+    toast(t('comun.comprobante_guardado'), 's');
     if (typeof refrescarActividad === 'function') refrescarActividad();
   } catch (err) {
     toast(textoError(err, t('visor_imagen.no_se_pudo_guardar_el_comprobante')), 'e');
@@ -188,7 +188,7 @@ async function confirmarQuitarComprobante() {
   try {
     await guardarTicketServidor(idx, null);
     openGasto(idx);
-    toast('Comprobante eliminado', 's');
+    toast(t('visor_imagen.comprobante_eliminado'), 's');
     if (typeof refrescarActividad === 'function') refrescarActividad();
   } catch (err) {
     toast(textoError(err, t('visor_imagen.no_se_pudo_eliminar_el_comprobante')), 'e');

@@ -17,7 +17,7 @@
           <svg class="u-c-danger" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
         <div class="u-c-text u-fs-lg u-fw-800 u-mb-10"></div>
         <p class="u-c-text u-op-_8 u-fs-base u-lh-1_45 u-mb-22"></p>
-        <button class="btn btn-gold u-w-100p"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Entendido</button></div>`;
+        <button class="btn btn-gold u-w-100p"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> ${t('comun.entendido')}</button></div>`;
     caja.querySelector('div > div:nth-child(2)').textContent = titulo;
     caja.querySelector('p').textContent = texto;
     caja.querySelector('button').onclick = () => { location.replace('login.html'); };

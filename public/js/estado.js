@@ -37,7 +37,7 @@ let cargandoInicial = true;
 function claveNGrupos() {
   try {
     const tok = vakaData.getToken(); if (!tok) return null;
-    const sub = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub;
+    const sub = JSON.parse(atob(tok.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub;
     return sub ? 'vp_n_grupos_' + sub : null;
   } catch (_) { return null; }
 }

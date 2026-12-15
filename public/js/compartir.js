@@ -210,7 +210,7 @@ function exportarPDF(){
   y += 6;
   doc.setFont('helvetica','bold');
   doc.setFontSize(9); sc(0,0,0);
-  doc.text('RESUMEN', pad, y);
+  doc.text(t('compartir.resumen'), pad, y);
   y += 5;
   doc.setFont('helvetica','normal');
   doc.setFontSize(8); sc(0,0,0);
@@ -243,7 +243,7 @@ function exportarPDF(){
     sf(r, g2, b); doc.rect(barX, y - 3, Math.max(0.5, barW * pct), 3.2, 'F');
     doc.text(`${formatoImporte(importe, g.currency||'EUR', { pdf: true })}`, W - pad - 18, y, {align:'right'});
     doc.setFont('helvetica','bold');
-    doc.text(`${(pct * 100).toFixed(1).replace('.', ',')} %`, W - pad, y, {align:'right'});
+    doc.text(idioma.actual() === 'en' ? `${(pct * 100).toFixed(1)}%` : `${(pct * 100).toFixed(1).replace('.', ',')} %`, W - pad, y, {align:'right'});
     y += lh;
   };
   const seccion = titulo => {
@@ -317,7 +317,7 @@ function exportarPDF(){
   y += 6;
   doc.setFont('helvetica','bold');
   doc.setFontSize(9); sc(0,0,0);
-  doc.text('QUIEN PAGA A QUIEN', pad, y);
+  doc.text(t('compartir.quien_paga_a_quien'), pad, y);
   y += 5;
   const d = Object.entries(g.members).filter(([,v])=>v<-0.05).map(([k,v])=>[k,+(v)]);
   const c = Object.entries(g.members).filter(([,v])=>v>0.05).map(([k,v])=>[k,+(v)]);
@@ -339,7 +339,7 @@ function exportarPDF(){
       if(y > 265){ doc.addPage(); y=20; }
       doc.setFont('helvetica','normal');
       doc.setFontSize(8); sc(0,0,0);
-      doc.text(`• ${tr.from}  paga a  ${tr.to}`, pad+3, y);
+      doc.text(t('compartir.paga_a', { from: tr.from, to: tr.to }), pad+3, y);
       sc(20,60,160);
       doc.text(`${formatoImporte(tr.amount, g.currency||'EUR', { pdf: true })}`, W-pad, y, {align:'right'});
       y += lh;

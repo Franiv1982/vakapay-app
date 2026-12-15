@@ -59,7 +59,7 @@ function renderActivity() {
 
   el.innerHTML = Object.entries(byDate).map(([fecha, items], idx) => {
     const id = 'actDay_' + idx;
-    const isHoy = fecha === 'Hoy';
+    const isHoy = fecha === t('comun.hoy');
     return `
     <div class="u-ai-center u-jc-space-between u-cur-pointer u-m-14-0-6-0" style="display:flex" onclick="toggleActDay('${id}')" data-controla="${id}">
       <div class="u-fs-xs u-c-gold-text u-tt-uppercase u-ls-_8 u-fw-700">${fecha} <span class="u-c-muted u-fw-400">(${items.length})</span></div>

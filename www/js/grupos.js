@@ -14,7 +14,7 @@ async function createGroup(){
   if (!ini || !fin) { toast(t('grupos.elige_la_fecha_de_inicio_y_la_de_fin'), 'e'); return; }
   if (fin < ini) { toast(t('grupos.la_fecha_de_fin_no_puede_ser_anterio'), 'e'); return; }
 
-  const listo = bloquearBoton(document.getElementById('btnCrearGrupo'), 'Creando…');
+  const listo = bloquearBoton(document.getElementById('btnCrearGrupo'), t('grupos.creando'));
   if (!listo) return;   // ya se está creando: un segundo toque no crea otro grupo
   try {
     const datosNuevo = { 
@@ -229,7 +229,7 @@ function openGasto(idx, origen) {
     <div class="u-d-grid u-cols-1fr-1fr u-gap-10 u-mb-16">
       <div class="card u-p-12 u-t-center">
         <div class="u-fs-xl u-fw-800 u-c-gold-text">${formatoImporte(Number(e.amount), (e.currency || base))}</div>
-        <div class="u-fs-2xs u-c-muted u-tt-uppercase u-ls-_5">Monto</div>
+        <div class="u-fs-2xs u-c-muted u-tt-uppercase u-ls-_5">${t('grupos.monto')}</div>
         ${e.currency !== base ? `<div class="u-fs-xs u-c-muted">≈ ${formatoImporte(Number(e.baseAmt), base)}</div>` : ''}
       </div>
       <div class="card u-p-12 u-t-center">
@@ -261,22 +261,22 @@ ${e.es_pago ? `
     </div>
 
 `}    <div class="card u-p-12 u-mb-16">
-      <div class="u-fs-xs u-c-text u-tt-uppercase u-ls-_5 u-mb-8"><svg class="u-c-text u-va-middle u-mr-4" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Comprobante</div>
+      <div class="u-fs-xs u-c-text u-tt-uppercase u-ls-_5 u-mb-8"><svg class="u-c-text u-va-middle u-mr-4" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>${t('grupos.comprobante')}</div>
       <div class="u-d-flex u-gap-8 u-ai-center u-bg-dark3 u-b-1-solid-border u-r-md u-p-8-12">
         ${puede ? `<button class="u-shrink-0 u-bg-xbdf8a u-b-xc194b u-r-sm u-p-6-12 u-cur-pointer u-fs-base u-c-gold-text u-fw-700" type="button" onclick="document.getElementById('gastoTicketFile').click()"
          >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> ${tieneTicket ? 'Cambiar' : 'Adjuntar'}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> ${tieneTicket ? t('comun.cambiar') : t('comun.adjuntar')}
         </button>
         <input type="file" id="gastoTicketFile" accept="image/*" style="display:none" onchange="attachGastoTicket(event,${idx})">` : ''}
         <div class="u-f-1 u-ov-hidden">
           <div class="u-c-muted u-fs-xs u-ws-nowrap u-ov-hidden u-tov-ellipsis">
             ${tieneTicket ? t('grupos.comprobante_adjunto_toca_la_imagen_p') : t('comun.sin_comprobante')}
           </div>
-          ${tieneTicket ? `<div class="u-fs-2xs u-c-success">${icono('ok',12)} Guardado</div>` : ''}
+          ${tieneTicket ? `<div class="u-fs-2xs u-c-success">${icono('ok',12)} ${t('comun.guardado')}</div>` : ''}
         </div>
         ${tieneTicket ? `
-          <img class="u-w-40 u-h-40 u-fit-cover u-r-sm u-b-1-solid-border u-shrink-0 u-cur-pointer u-bg-dark4" id="gastoTicketThumb" alt="Ver ticket" src="${e.ticket || ''}" onclick="verTicket(${idx})" title="Ver comprobante">
-          ${puede ? `<button class="u-bg-none u-c-muted u-cur-pointer u-fs-sm u-shrink-0 u-p-2-4 u-b-1-solid-border u-r-sm" onclick="removeGastoTicket(${idx})" title="Quitar comprobante" aria-label="Quitar comprobante">${icono('cerrar',12)}</button>` : ''}
+          <img class="u-w-40 u-h-40 u-fit-cover u-r-sm u-b-1-solid-border u-shrink-0 u-cur-pointer u-bg-dark4" id="gastoTicketThumb" alt="${t('comun.ver_comprobante')}" src="${e.ticket || ''}" onclick="verTicket(${idx})" title="${t('comun.ver_comprobante')}">
+          ${puede ? `<button class="u-bg-none u-c-muted u-cur-pointer u-fs-sm u-shrink-0 u-p-2-4 u-b-1-solid-border u-r-sm" onclick="removeGastoTicket(${idx})" title="${t('grupos.quitar_comprobante')}" aria-label="${t('grupos.quitar_comprobante')}">${icono('cerrar',12)}</button>` : ''}
         ` : ''}
       </div>
     </div>
@@ -421,7 +421,7 @@ async function openDeleteGroupModal(idx) {
       document.getElementById('del-grupo-texto').textContent = texto;
       const conCuentas = Math.abs(saldo) > 0.05;
       volver.className = conCuentas ? 'btn btn-outline' : 'btn btn-gold';
-      volver.innerHTML = conCuentas ? 'Entendido' : icono('check', 15) + ' Entendido';
+      volver.innerHTML = conCuentas ? t('comun.entendido') : icono('check', 15) + ' ' + t('comun.entendido');
       ok.className = 'btn btn-gold'; ok.style.display = conCuentas ? '' : 'none';
       ok.innerHTML = icono('billete', 15) + t('grupos.ver_cuentas');
       ok.onclick = () => { cerrarModalBorrar(); irASeccion('sec5', toggleCuentasSection, 'cuentasSectionWrap'); };

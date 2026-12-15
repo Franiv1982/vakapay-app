@@ -258,7 +258,7 @@ function renderMembers() {
               ${htmlAvatar(m)}
               ${m}
               ${editBtn}
-              <span class="chip-x" aria-label="Quitar a ${m}" onclick="event.stopPropagation();removeMember('${m}')">${icono('cerrar',11)}</span>
+              <span class="chip-x" aria-label="${t('resumen_grupo.quitar_a', { m })}" onclick="event.stopPropagation();removeMember('${m}')">${icono('cerrar',11)}</span>
             </div>`;
   }).join('');
   

@@ -55,7 +55,7 @@ function renderPagosRealizados() {
       </div>
       <div class="u-fw-800 u-c-success u-fs-base u-ws-nowrap">${formatAmountBase(Number(e.baseAmt) || 0, base)}</div>
       ${e.has_ticket || e.ticket
-        ? `<button class="u-ai-center u-jc-center u-w-32 u-h-32 u-shrink-0 u-r-sm u-b-x6caa3 u-bg-none u-c-gold-text u-cur-pointer" type="button" title="Ver comprobante" onclick="event.stopPropagation();verTicket(${i})" style="display:flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></button>`
+        ? `<button class="u-ai-center u-jc-center u-w-32 u-h-32 u-shrink-0 u-r-sm u-b-x6caa3 u-bg-none u-c-gold-text u-cur-pointer" type="button" title="${t('comun.ver_comprobante')}" onclick="event.stopPropagation();verTicket(${i})" style="display:flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></button>`
         : ''}
       <svg class="u-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
     </div>`;
@@ -117,6 +117,8 @@ function confirmarPagoPendiente(i) {
   if (e) enviarConfirmacionPago(e);
 }
 let _pagoPendiente = null;
+// Importe escrito a mano: «12,50» en español; «12.50» (o «1,234.50») en inglés
+const _textoAImporte = s => (idioma.actual() === 'en' ? String(s).replace(/,/g, '') : String(s).replace(',', '.'));
 function abrirPagoPendiente(i, modo) {
   const e = groups[currentGroupIdx].expenses[i];
   if (!e) return;
@@ -143,7 +145,7 @@ function abrirPagoPendiente(i, modo) {
 function actualizarPagoPendiente() {
   if (!_pagoPendiente) return;
   const total = Number(_pagoPendiente.e.baseAmt) || 0;
-  const v = Math.round(parseFloat(String(document.getElementById('pp-importe').value).replace(',', '.')) * 100) / 100;
+  const v = Math.round(parseFloat(_textoAImporte(document.getElementById('pp-importe').value)) * 100) / 100;
   const res = document.getElementById('pp-resumen');
   const btn = document.getElementById('pp-aceptar');
   const ok = Number.isFinite(v) && v > 0 && v <= total;
@@ -167,7 +169,7 @@ async function aceptarPagoPendiente() {
   const { e, modo } = _pagoPendiente;
   const g = groups[currentGroupIdx];
   if (modo === 'otro') {
-    const v = Math.round(parseFloat(String(document.getElementById('pp-importe').value).replace(',', '.')) * 100) / 100;
+    const v = Math.round(parseFloat(_textoAImporte(document.getElementById('pp-importe').value)) * 100) / 100;
     if (!(v > 0)) return;
     cerrarPagoPendiente();
     await enviarConfirmacionPago(e, v);
@@ -244,7 +246,7 @@ function selectPayMethod(el, method) {
   const base = document.getElementById('baseCurrency')?.value || 'EUR';
   const importe = totalPago(_payData).toFixed(2);
   const g = groups[currentGroupIdx];
-  const concepto = `VakaPay · ${g ? g.name : 'deuda'}`;
+  const concepto = `VakaPay · ${g ? g.name : t('pagos.deuda')}`;
   const to = _payData.to;
   const fila = (etiqueta, valor, copiar) => `
     <div class="u-d-flex u-ai-center u-jc-space-between u-gap-8 u-p-6-0 u-bb-1-solid-tint-1">
@@ -263,13 +265,13 @@ function selectPayMethod(el, method) {
     const desdeAmigos = !(_cobro && _cobro.bizum) && !!telBizum;
     html = telBizum
       ? `<div class="u-mb-6">${t('pagos.envia_un_bizum_a_desde_la_app_de_tu', { to })}</div>
-         ${fila(desdeAmigos ? t('pagos.telefono_de_tus_amigos') : t('pagos.telefono'), telBizum, telBizum.replace(/\s+/g, ''))}${fila(t('pagos.importe'), formatAmountBase(Number(importe), base), importe.replace('.', ','))}${fila('Concepto', concepto, concepto)}
+         ${fila(desdeAmigos ? t('pagos.telefono_de_tus_amigos') : t('pagos.telefono'), telBizum, telBizum.replace(/\s+/g, ''))}${fila(t('pagos.importe'), formatAmountBase(Number(importe), base), (idioma.actual() === 'en' ? importe : importe.replace('.', ',')))}${fila(t('pagos.concepto'), concepto, concepto)}
          ${desdeAmigos ? `<div class="u-mt-8 u-c-gold-text u-fs-sm">${t('pagos.no_ha_configurado_bizum_en_su_perfil', { to })}</div>` : ''}`
       : `${t('pagos.aun_no_ha_anadido_su_telefono_para_b', { to })}`;
   } else if (method === 'transferencia') {
     html = (_cobro && _cobro.iban)
       ? `<div class="u-mb-6">${t('pagos.haz_una_transferencia_a_desde_la_app', { to })}</div>
-         ${fila('Titular', _cobro.titular || to, _cobro.titular || to)}${fila('IBAN', formatearIban(_cobro.iban), _cobro.iban)}${fila(t('pagos.importe'), formatAmountBase(Number(importe), base), importe.replace('.', ','))}${fila('Concepto', concepto, concepto)}`
+         ${fila(t('pagos.titular'), _cobro.titular || to, _cobro.titular || to)}${fila('IBAN', formatearIban(_cobro.iban), _cobro.iban)}${fila(t('pagos.importe'), formatAmountBase(Number(importe), base), (idioma.actual() === 'en' ? importe : importe.replace('.', ',')))}${fila(t('pagos.concepto'), concepto, concepto)}`
       : `${t('pagos.aun_no_ha_anadido_su_iban_puedes_ped', { to })}`;
   } else if (method === 'efectivo') {
     html = `${t('pagos.entrega_en_efectivo_a_y_despues_puls', { v1: formatAmountBase(Number(importe), base), to })}`;
@@ -347,7 +349,7 @@ async function registrarPago({ from, to, amount }, archivoComprobante, extras = 
     if (typeof refrescarActividad === 'function') refrescarActividad();
     if (rechazados.length) {
       mostrarModalInfo(hechos.length ? t('pagos.algunos_pagos_no_se_registraron') : t('pagos.pago_no_registrado'),
-        (hechos.length ? `Registrados: ${hechos.map(p => p.from).join(', ')}.\n\n` : '') + rechazados.join('\n'));
+        (hechos.length ? t('pagos.registrados', { nombres: hechos.map(p => p.from).join(', ') }) + '\n\n' : '') + rechazados.join('\n'));
     } else {
       toast(t('pagos.saldo_a', { from, v1: formatAmountBase(pagos.reduce((s, p) => s + Number(p.amount), 0), getBase()), to, v2: pagos.map(p => p.from).join(', ') }), 's');
     }

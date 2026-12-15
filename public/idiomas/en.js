@@ -115,6 +115,7 @@ window.TEXTOS.en = {
   'login_js.el_numero_no_es_valido_revisalo': 'That number isn’t valid. Check it.',
   'login_js.el_numero_no_parece_valido': 'That number doesn’t look valid.',
   'login_js.el_numero_no_es_valido_para': 'That number isn’t valid for {pais}. Check it.',
+  'login_js.faltan_datos': 'Missing details',
 
   // ── google-login.js
   'google_login.no_se_pudo_entrar_con_google': 'Couldn’t log in with Google',
@@ -376,6 +377,7 @@ window.TEXTOS.en = {
   'app.https_vakapay_app_vercel_app_login_htm': 'https://vakapay-app.vercel.app/login.html?invite=…',
   'app.unirse': 'Join',
   'app.ir_al_grupo': 'Go to group',
+  'app.importe_0_00': '0.00',
 
   // ── Shared
   'comun.alguien': 'Someone',
@@ -412,6 +414,12 @@ window.TEXTOS.en = {
   'comun.error_del_servidor': 'Server error',
   'comun.reintentar': 'Try again',
   'comun.no_se_pudo_conectar_con_el_servidor': 'Couldn’t reach the server. Check your internet connection and try again.',
+  'comun.entendido': 'Got it',
+  'comun.adjuntar': 'Attach',
+  'comun.cambiar': 'Change',
+  'comun.comprobante_guardado': 'Receipt saved',
+  'comun.guardado': 'Saved',
+  'comun.ver_comprobante': 'See receipt',
 
   // ── actividad.js
   'actividad.grupo': 'Group: ',
@@ -463,6 +471,9 @@ window.TEXTOS.en = {
   'amigos.se_guardo_como_amigo_pero_no_se_pudo': '{fullName} was saved as a friend, but couldn’t be added to "{name}": {v1}',
   'amigos.ver_la_foto_de_en_grande': 'See {name}’s photo larger',
   'amigos.ver_la_inicial_de_en_grande': 'See {name}’s initial larger',
+  'amigos.contacto_duplicado': 'Duplicate contact',
+  'amigos.actualizado': 'Updated',
+  'amigos.eliminado': '{name} deleted',
 
   // ── atras.js
   'atras.ya_puedes_cerrar_esta_pestana_tu_ses': 'You can close this tab now. You’re still logged in.',
@@ -484,6 +495,7 @@ window.TEXTOS.en = {
   'avisos.el_servidor_ha_tenido_un_problema_in': ' The server had a problem; try again in a moment.',
   'avisos.cargando': 'Loading…',
   'avisos.sigue_sin_haber_conexion_intentalo_d': 'Still offline. Try again in a moment.',
+  'avisos.datos_actualizados': 'Data updated',
 
   // ── chat.js
   'chat.1_nuevo': '1 new',
@@ -519,6 +531,7 @@ window.TEXTOS.en = {
   'chat.no_se_pudieron_cargar_los_gif_revisa': 'Couldn’t load GIFs. Check your connection.',
   'chat.no_se_pudo_enviar_el_gif': 'Couldn’t send the GIF',
   'chat.n_nuevos': '{n} new',
+  'chat.foto_alt': 'Photo',
 
   // ── compartir.js
   'compartir.grupo_cargado_desde_el_link': 'Group loaded from the link!',
@@ -561,6 +574,9 @@ window.TEXTOS.en = {
   'compartir.pdf_preparado_para_compartir_guardar': 'PDF ready to share/save',
   'compartir.pdf_generado_con_exito': 'PDF created',
   'compartir.gasto_mayor': 'Biggest expense: {v1} ({v2})',
+  'compartir.quien_paga_a_quien': 'WHO PAYS WHOM',
+  'compartir.paga_a': '• {from}  pays  {to}',
+  'compartir.resumen': 'SUMMARY',
 
   // ── cuenta.js
   'cuenta.automatico': 'Automatic',
@@ -610,6 +626,10 @@ window.TEXTOS.en = {
   'cuenta.tienes_dinero_pendiente_en_cuando_es': 'You have money outstanding in {v1}. Once it’s settled, you can {accion}.',
   'cuenta.n_grupos': '{n} groups',
   'cuenta.debe_confirmar_tu_pago_de': '{para} needs to confirm your payment of {importe}',
+  'cuenta.transferencia': 'Bank transfer',
+  'cuenta.perfil_guardado': 'Profile saved',
+  'cuenta.datos_borrados': 'Data deleted',
+  'cuenta.ver_cuentas_de': '{name}: see balances',
 
   // ── datos.js
   'datos.error_de_red_o_servidor': 'Network or server error',
@@ -653,6 +673,7 @@ window.TEXTOS.en = {
   'gastos.pendiente_de_cobro': 'Waiting for payment',
   'gastos.confirmar_cobro': 'Confirm received',
   'gastos.debe_pagar_a': '<em>{from}</em> owes <em>{to}</em>',
+  'gastos.cuentas_actualizadas': 'Balances updated',
 
   // ── Chat: GIF categories
   'gif.recientes': 'Recent',
@@ -739,6 +760,10 @@ window.TEXTOS.en = {
   'grupos.total': 'total {v1}',
   'grupos.participantes': 'Members',
   'grupos.categoria': 'Category',
+  'grupos.creando': 'Creating…',
+  'grupos.monto': 'Amount',
+  'grupos.comprobante': 'Receipt',
+  'grupos.quitar_comprobante': 'Remove receipt',
 
   // ── invitaciones.js
   'invitaciones.enlace_no_valido': 'Invalid link',
@@ -830,6 +855,10 @@ window.TEXTOS.en = {
   'pagos.estas_seguro_de_que_quieres_cerrar_t': '{nombreFinal}, are you sure you want to log out now?',
   'pagos.envia_un_bizum_a_desde_la_app_de_tu': 'Send a Bizum to <strong>{to}</strong> from your banking app:',
   'pagos.haz_una_transferencia_a_desde_la_app': 'Make a transfer to <strong>{to}</strong> from your banking app:',
+  'pagos.registrados': 'Logged: {nombres}.',
+  'pagos.concepto': 'Reference',
+  'pagos.titular': 'Account holder',
+  'pagos.deuda': 'debt',
 
   // ── participantes.js
   'participantes.participante_repetido': 'Duplicate member',
@@ -884,6 +913,7 @@ window.TEXTOS.en = {
   'resumen_grupo.a_n_personas': 'to {n} people',
   'resumen_grupo.entre_n_personas': 'from {n} people',
   'resumen_grupo.cambiar_el_nombre_de': 'Rename {m}',
+  'resumen_grupo.quitar_a': 'Remove {m}',
 
   // ── sesion.js
   'sesion.cuenta_eliminada': 'Account deleted',
@@ -896,6 +926,7 @@ window.TEXTOS.en = {
   'tickets.no_se_pudo_analizar_el_ticket': 'Couldn’t scan the receipt',
   'tickets.no_se_encontro_el_importe_prueba_con': 'Couldn’t find the amount. Try a sharper, straighter photo.',
   'tickets.no_se_pudo_cargar_el_lector_de_ticke': 'Couldn’t load the receipt scanner. Check your connection.',
+  'tickets.ticket_adjuntado': 'Receipt attached',
 
   // ── visor-imagen.js
   'visor_imagen.guardar_o_compartir_comprobante': 'Save or share receipt',
@@ -908,4 +939,5 @@ window.TEXTOS.en = {
   'visor_imagen.importe_del_ticket_revisa_y_guarda': 'Receipt amount: {amount} — check and save',
   'visor_imagen.no_se_pudo_leer_el_importe_el_compro': 'Couldn’t read the amount; the receipt will be saved anyway',
   'visor_imagen.se_guarda_al_pulsar_guardar': ' Saved when you tap Save',
+  'visor_imagen.comprobante_eliminado': 'Receipt deleted',
 };

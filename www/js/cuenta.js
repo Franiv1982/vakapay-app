@@ -144,7 +144,7 @@ function updateReadMode() {
   if (!p) return;
   const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || '—'; };
   set('resumenMisDatos', [p.nombre || p.name, p.tel].filter(Boolean).join(' · ') || t('cuenta.nombre_email_y_telefono'));
-  const cobros = [p.pago_bizum ? 'Bizum' : '', p.pago_iban ? 'Transferencia' : ''].filter(Boolean);
+  const cobros = [p.pago_bizum ? 'Bizum' : '', p.pago_iban ? t('cuenta.transferencia') : ''].filter(Boolean);
   set('readCobro', cobros.length ? cobros.join(' · ') : t('cuenta.sin_configurar'));
 }
 
@@ -182,7 +182,7 @@ async function saveProfile() {
     updateReadMode();
     await logActivity('Perfil actualizado');
     renderActivity();
-    toast('Perfil guardado', 's');
+    toast(t('cuenta.perfil_guardado'), 's');
     // Si cambió el nombre, en los grupos ya aparece con el nuevo: se recargan
     if (typeof refrescarGruposYAmigos === 'function') refrescarGruposYAmigos();
   } catch (error) {
@@ -300,7 +300,7 @@ function clearAll(){
   groups=[];friends=[];activity=[];profile={};
   ['vp_groups','vp_friends','vp_activity','vp_profile'].forEach(k=>localStorage.removeItem(k));
   renderGroupsList();renderFriends();renderActivity();loadProfile();updateStats();
-  toast('Datos borrados','s');
+  toast(t('cuenta.datos_borrados'),'s');
 }
 
 function cerrarModalBorrarDatos() {
@@ -360,7 +360,7 @@ function mostrarModalPendientes(pendientes, tipo) {
           : t('cuenta.debe_confirmar_tu_pago', { para: escaparHtml(c.para) })}`
         + (c.hasta ? ` ${t('cuenta.hasta_el', { fecha: fechaDiaMes(c.hasta) })}` : '') + `</span>`;
     } else estado = `<span class="pd-estado ${p.balance < 0 ? 'rojo' : 'verde'}">${p.balance < 0 ? t('comun.debes') : t('comun.te_deben')} ${formatAmountBase(Math.abs(p.balance))}</span>`;
-    return `<button type="button" class="pd-fila" onclick="irACuentasDeGrupo(${Number(p.id)})" aria-label="${escaparHtml(p.name)}: ver cuentas">
+    return `<button type="button" class="pd-fila" onclick="irACuentasDeGrupo(${Number(p.id)})" aria-label="${t('cuenta.ver_cuentas_de', { name: escaparHtml(p.name) })}">
       <span class="pd-texto"><span class="pd-nombre">${escaparHtml(p.name)}</span>${estado}</span><span class="pd-flecha" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
     </button>`;
   }).join('');
@@ -392,7 +392,7 @@ async function ejecutarBorradoDatos() {
   try {
     const r = await vakaData.deleteAllData();
     clearAll();
-    toast('Datos borrados' + resumenBorrado(r), 's');
+    toast(t('cuenta.datos_borrados') + resumenBorrado(r), 's');
   } catch (err) {
     if (err.status === 409 && err.datos?.pendientes) { mostrarModalPendientes(err.datos.pendientes, 'datos'); return; }
     toast(t('cuenta.no_se_pudieron_borrar_los_datos_no_s'), 'e');

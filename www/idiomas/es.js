@@ -123,6 +123,7 @@ window.TEXTOS.es = {
   'login_js.el_numero_no_es_valido_revisalo': 'El número no es válido. Revísalo.',
   'login_js.el_numero_no_parece_valido': 'El número no parece válido.',
   'login_js.el_numero_no_es_valido_para': 'El número no es válido para {pais}. Revísalo.',
+  'login_js.faltan_datos': 'Faltan datos',
 
   // ── google-login.js
   'google_login.no_se_pudo_entrar_con_google': 'No se pudo entrar con Google',
@@ -384,6 +385,7 @@ window.TEXTOS.es = {
   'app.https_vakapay_app_vercel_app_login_htm': 'https://vakapay-app.vercel.app/login.html?invite=…',
   'app.unirse': 'Unirse',
   'app.ir_al_grupo': 'Ir al grupo',
+  'app.importe_0_00': '0,00',
 
   // ── Comunes
   'comun.alguien': 'Alguien',
@@ -420,6 +422,12 @@ window.TEXTOS.es = {
   'comun.error_del_servidor': 'Error del servidor',
   'comun.reintentar': 'Reintentar',
   'comun.no_se_pudo_conectar_con_el_servidor': 'No se pudo conectar con el servidor. Revisa tu conexión a internet e inténtalo de nuevo.',
+  'comun.entendido': 'Entendido',
+  'comun.adjuntar': 'Adjuntar',
+  'comun.cambiar': 'Cambiar',
+  'comun.comprobante_guardado': 'Comprobante guardado',
+  'comun.guardado': 'Guardado',
+  'comun.ver_comprobante': 'Ver comprobante',
 
   // ── actividad.js
   'actividad.grupo': 'Grupo: ',
@@ -471,6 +479,9 @@ window.TEXTOS.es = {
   'amigos.se_guardo_como_amigo_pero_no_se_pudo': '{fullName} se guardó como amigo, pero no se pudo añadir a "{name}": {v1}',
   'amigos.ver_la_foto_de_en_grande': 'Ver la foto de {name} en grande',
   'amigos.ver_la_inicial_de_en_grande': 'Ver la inicial de {name} en grande',
+  'amigos.contacto_duplicado': 'Contacto duplicado',
+  'amigos.actualizado': 'Actualizado',
+  'amigos.eliminado': '{name} eliminado',
 
   // ── atras.js
   'atras.ya_puedes_cerrar_esta_pestana_tu_ses': 'Ya puedes cerrar esta pestaña. Tu sesión sigue abierta.',
@@ -492,6 +503,7 @@ window.TEXTOS.es = {
   'avisos.el_servidor_ha_tenido_un_problema_in': ' El servidor ha tenido un problema; inténtalo de nuevo en un momento.',
   'avisos.cargando': 'Cargando…',
   'avisos.sigue_sin_haber_conexion_intentalo_d': 'Sigue sin haber conexión. Inténtalo de nuevo en un momento.',
+  'avisos.datos_actualizados': 'Datos actualizados',
 
   // ── chat.js
   'chat.1_nuevo': '1 nuevo',
@@ -527,6 +539,7 @@ window.TEXTOS.es = {
   'chat.no_se_pudieron_cargar_los_gif_revisa': 'No se pudieron cargar los GIF. Revisa tu conexión.',
   'chat.no_se_pudo_enviar_el_gif': 'No se pudo enviar el GIF',
   'chat.n_nuevos': '{n} nuevos',
+  'chat.foto_alt': 'Foto',
 
   // ── compartir.js
   'compartir.grupo_cargado_desde_el_link': '¡Grupo cargado desde el link!',
@@ -569,6 +582,9 @@ window.TEXTOS.es = {
   'compartir.pdf_preparado_para_compartir_guardar': 'PDF preparado para compartir/guardar',
   'compartir.pdf_generado_con_exito': 'PDF generado con éxito',
   'compartir.gasto_mayor': 'Gasto mayor: {v1} ({v2})',
+  'compartir.quien_paga_a_quien': 'QUIEN PAGA A QUIEN',
+  'compartir.paga_a': '• {from}  paga a  {to}',
+  'compartir.resumen': 'RESUMEN',
 
   // ── cuenta.js
   'cuenta.automatico': 'Automático',
@@ -618,6 +634,10 @@ window.TEXTOS.es = {
   'cuenta.tienes_dinero_pendiente_en_cuando_es': 'Tienes dinero pendiente en {v1}. Cuando esté saldado, podrás {accion}.',
   'cuenta.n_grupos': '{n} grupos',
   'cuenta.debe_confirmar_tu_pago_de': '{para} debe confirmar tu pago de {importe}',
+  'cuenta.transferencia': 'Transferencia',
+  'cuenta.perfil_guardado': 'Perfil guardado',
+  'cuenta.datos_borrados': 'Datos borrados',
+  'cuenta.ver_cuentas_de': '{name}: ver cuentas',
 
   // ── datos.js
   'datos.error_de_red_o_servidor': 'Error de red o servidor',
@@ -661,6 +681,7 @@ window.TEXTOS.es = {
   'gastos.pendiente_de_cobro': 'Pendiente de cobro',
   'gastos.confirmar_cobro': 'Confirmar cobro',
   'gastos.debe_pagar_a': '<em>{from}</em> debe pagar a <em>{to}</em>',
+  'gastos.cuentas_actualizadas': 'Cuentas actualizadas',
 
   // ── Chat: categorías de GIF
   'gif.recientes': 'Recientes',
@@ -747,6 +768,10 @@ window.TEXTOS.es = {
   'grupos.total': 'total {v1}',
   'grupos.participantes': 'Participantes',
   'grupos.categoria': 'Categoría',
+  'grupos.creando': 'Creando…',
+  'grupos.monto': 'Monto',
+  'grupos.comprobante': 'Comprobante',
+  'grupos.quitar_comprobante': 'Quitar comprobante',
 
   // ── invitaciones.js
   'invitaciones.enlace_no_valido': 'Enlace no válido',
@@ -838,6 +863,10 @@ window.TEXTOS.es = {
   'pagos.estas_seguro_de_que_quieres_cerrar_t': '{nombreFinal}, ¿estás seguro de que quieres cerrar tu sesión ahora?',
   'pagos.envia_un_bizum_a_desde_la_app_de_tu': 'Envía un Bizum a <strong>{to}</strong> desde la app de tu banco:',
   'pagos.haz_una_transferencia_a_desde_la_app': 'Haz una transferencia a <strong>{to}</strong> desde la app de tu banco:',
+  'pagos.registrados': 'Registrados: {nombres}.',
+  'pagos.concepto': 'Concepto',
+  'pagos.titular': 'Titular',
+  'pagos.deuda': 'deuda',
 
   // ── participantes.js
   'participantes.participante_repetido': 'Participante repetido',
@@ -892,6 +921,7 @@ window.TEXTOS.es = {
   'resumen_grupo.a_n_personas': 'a {n} personas',
   'resumen_grupo.entre_n_personas': 'entre {n} personas',
   'resumen_grupo.cambiar_el_nombre_de': 'Cambiar el nombre de {m}',
+  'resumen_grupo.quitar_a': 'Quitar a {m}',
 
   // ── sesion.js
   'sesion.cuenta_eliminada': 'Cuenta eliminada',
@@ -904,6 +934,7 @@ window.TEXTOS.es = {
   'tickets.no_se_pudo_analizar_el_ticket': 'No se pudo analizar el ticket',
   'tickets.no_se_encontro_el_importe_prueba_con': 'No se encontró el importe. Prueba con una foto más nítida y recta.',
   'tickets.no_se_pudo_cargar_el_lector_de_ticke': 'No se pudo cargar el lector de tickets. Revisa tu conexión.',
+  'tickets.ticket_adjuntado': 'Ticket adjuntado',
 
   // ── visor-imagen.js
   'visor_imagen.guardar_o_compartir_comprobante': 'Guardar o compartir comprobante',
@@ -916,4 +947,5 @@ window.TEXTOS.es = {
   'visor_imagen.importe_del_ticket_revisa_y_guarda': 'Importe del ticket: {amount} — revisa y guarda',
   'visor_imagen.no_se_pudo_leer_el_importe_el_compro': 'No se pudo leer el importe; el comprobante se guardará igualmente',
   'visor_imagen.se_guarda_al_pulsar_guardar': ' Se guarda al pulsar Guardar',
+  'visor_imagen.comprobante_eliminado': 'Comprobante eliminado',
 };

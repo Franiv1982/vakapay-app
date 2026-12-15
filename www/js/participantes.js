@@ -62,7 +62,7 @@ async function removeMember(n) {
   const volver = document.getElementById('del-miembro-volver');
   if (!volver.dataset.html) volver.dataset.html = volver.innerHTML;
   volver.className = pendiente ? 'btn btn-gold' : 'btn btn-outline';
-  if (pendiente) volver.textContent = 'Entendido'; else volver.innerHTML = volver.dataset.html;
+  if (pendiente) volver.textContent = t('comun.entendido'); else volver.innerHTML = volver.dataset.html;
   const info = document.getElementById('del-miembro-info');
   info.innerHTML = '';
   const linea = (tx, ic, color) => { const sp = document.createElement('span'); if (ic) { const i = document.createElement('span'); i.innerHTML = icono(ic, 14) + ' '; if (color) i.style.color = color; sp.appendChild(i); } sp.appendChild(document.createTextNode(tx)); info.appendChild(sp); };

@@ -232,14 +232,14 @@ function openEditModal(idx) {
     cargarTicket(idx).then(img => { if (img) document.getElementById('editOcrPreview').src = img; });
   }
   if (e.ticket || e.has_ticket) {
-	document.getElementById('editOcrBtn').innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Adjuntar <span class="u-pos-absolute u-top-3 u-right-3 u-w-7 u-h-7 u-bg-success u-r-50p u-b-1_5-solid-dark" id="editOcrDot" style="display:none"></span>';
+	document.getElementById('editOcrBtn').innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> ' + t('comun.adjuntar') + ' <span class="u-pos-absolute u-top-3 u-right-3 u-w-7 u-h-7 u-bg-success u-r-50p u-b-1_5-solid-dark" id="editOcrDot" style="display:none"></span>';
     document.getElementById('editOcrPreview').src = e.ticket || '';
     document.getElementById('editOcrPreview').style.display = 'block';
-    document.getElementById('editOcrFileName').textContent = 'Comprobante guardado';
+    document.getElementById('editOcrFileName').textContent = t('comun.comprobante_guardado');
     document.getElementById('editOcrDot').style.display = 'block';
     document.getElementById('editOcrClearBtn').style.display = 'block';
-    document.getElementById('editOcrBtn').innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Cambiar <span class="u-pos-absolute u-top-3 u-right-3 u-w-7 u-h-7 u-bg-success u-r-50p u-b-1_5-solid-dark" id="editOcrDot" style="display:none"></span>';
-    document.getElementById('editOcrSuccess').innerHTML = icono('ok',12) + ' Guardado';
+    document.getElementById('editOcrBtn').innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> ' + t('comun.cambiar') + ' <span class="u-pos-absolute u-top-3 u-right-3 u-w-7 u-h-7 u-bg-success u-r-50p u-b-1_5-solid-dark" id="editOcrDot" style="display:none"></span>';
+    document.getElementById('editOcrSuccess').innerHTML = icono('ok',12) + ' ' + t('comun.guardado');
     document.getElementById('editOcrSuccess').style.display = 'block';
   }
   // 7. Actualizar estado visual y abrir modal
@@ -443,7 +443,7 @@ function calcularDeudas(aviso = true){
           })()}
         </div>
       </div>`).join(''); 
-  if (aviso) toast('Cuentas actualizadas','s');
+  if (aviso) toast(t('gastos.cuentas_actualizadas'),'s');
 }
 
 // ─── MODAL BORRAR GASTO ──────────────────────────────────────────

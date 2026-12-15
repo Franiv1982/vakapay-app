@@ -29,7 +29,7 @@ function mostrarError(msg, titulo) {
       <div class="me-ico">${icono('alerta', 26)}</div>
       <div class="me-titulo" id="me-titulo"></div>
       <p class="me-texto" id="me-texto"></p>
-      <button type="button" class="btn btn-gold u-w-100p" onclick="cerrarError()">Entendido</button></div>`;
+      <button type="button" class="btn btn-gold u-w-100p" onclick="cerrarError()">${t('comun.entendido')}</button></div>`;
     document.body.appendChild(m);
   }
   // Red de seguridad: si llega un texto técnico (del navegador o del código), se cambia por uno comprensible
@@ -83,5 +83,5 @@ async function reintentarCarga() {
   if (groups.length && typeof updateBalances === 'function') updateBalances();
   renderGroupsList();
   if (vakaData.cargaFallida) toast(t('avisos.sigue_sin_haber_conexion_intentalo_d'), 'i');
-  else { refrescarActividad(); toast('Datos actualizados', 's'); }
+  else { refrescarActividad(); toast(t('avisos.datos_actualizados'), 's'); }
 }

@@ -95,7 +95,7 @@ function mostrarResultadoInvitacion({ icono, titulo, texto, grupoId = null }) {
   document.getElementById('inv-res-titulo').textContent = titulo;
   document.getElementById('inv-res-texto').textContent = texto;
   document.getElementById('inv-res-ir').style.display = grupoId ? 'block' : 'none';
-  document.getElementById('inv-res-cerrar').textContent = grupoId ? t('invitaciones.ahora_no') : 'Entendido';
+  document.getElementById('inv-res-cerrar').textContent = grupoId ? t('invitaciones.ahora_no') : t('comun.entendido');
   document.getElementById('inv-res-cerrar').style.cssText = grupoId
     ? 'width:100%;padding:12px;border-radius:12px;font-weight:bold;cursor:pointer;border:1px solid var(--line-strong);color:var(--text);background:none;margin-top:10px;'
     : 'width:100%;padding:14px;border-radius:12px;font-weight:bold;cursor:pointer;border:none;color:#000;background:#F5C800;';

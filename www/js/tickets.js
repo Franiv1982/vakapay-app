@@ -78,7 +78,7 @@ async function processOCRFile(file) {
     if (parsed.amount) document.getElementById('expAmount').value = parsed.amount;
     if (loading) loading.style.display = 'none';
     if (success) success.style.display = 'block';
-    toast(parsed.amount ? t('tickets.importe_del_ticket_revisa_y_confirma', { amount: parsed.amount }) : 'Ticket adjuntado', 's');
+    toast(parsed.amount ? t('tickets.importe_del_ticket_revisa_y_confirma', { amount: parsed.amount }) : t('tickets.ticket_adjuntado'), 's');
   } catch(err) {
     if (loading) loading.style.display = 'none';
     toast(textoError(err, t('tickets.no_se_pudo_leer_el_ticket')), 'e');

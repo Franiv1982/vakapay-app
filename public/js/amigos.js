@@ -29,7 +29,7 @@ function buscarAmigoDuplicado({ name, email, phone }, excluirIdx = null) {
 }
 
 // Modal de la app que avisa de que el contacto o participante ya existe
-function mostrarModalDuplicado({ titulo = 'Contacto duplicado', nombre, motivo, valor }) {
+function mostrarModalDuplicado({ titulo = t('amigos.contacto_duplicado'), nombre, motivo, valor }) {
   document.getElementById('dup-titulo').textContent = titulo;
   document.getElementById('dup-nombre').textContent = nombre || '';
   const det = motivo === 'email' ? t('amigos.coincide_el_email', { v1: valor ? ': ' + valor : '' })
@@ -166,10 +166,10 @@ function renderFriends(){
         ${inGroups.length?`<div class="u-mt-4 u-d-flex u-wrap-wrap u-gap-4">${inGroups.map(g=>`<span class="u-bg-xbdf8a u-b-x1b470 u-r-lg u-p-1-8 u-fs-2xs u-c-gold-text u-fw-700">${g}</span>`).join('')}</div>`:''}
       </div>
       <div class="u-d-flex u-gap-6">
-        <button class="btn btn-outline btn-sm" onclick="openFriendModal(${i})" title="Editar">
+        <button class="btn btn-outline btn-sm" onclick="openFriendModal(${i})" title="${t('grupos.editar')}">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
         </button>
-        <button class="btn btn-outline btn-sm u-c-danger u-bc-danger" onclick="confirmDeleteFriend(${i})" title="Eliminar">
+        <button class="btn btn-outline btn-sm u-c-danger u-bc-danger" onclick="confirmDeleteFriend(${i})" title="${t('grupos.eliminar')}">
           <svg class="u-c-danger" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
         </button>
       </div>
@@ -325,7 +325,7 @@ async function actualizarDesdeServidor() {
   } else {
     await refrescarGruposYAmigos();
   }
-  toast('Actualizado', 's');
+  toast(t('amigos.actualizado'), 's');
 }
 
 async function refrescarGruposYAmigos() {
@@ -511,7 +511,7 @@ async function ejecutarBorradoAmigo() {
   updateStats();
   cerrarModalBorrarAmigo();
   closeFriendModal();
-  toast(`${name} eliminado`, 's');
+  toast(t('amigos.eliminado', { name }), 's');
   refrescarActividad();
 }
 

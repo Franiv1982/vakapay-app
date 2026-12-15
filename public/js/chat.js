@@ -350,7 +350,7 @@ let _chatFotoNueva = null, _chatVisorId = null;
 function htmlAdjuntoChat(m) {
   if (m.imagen) {
     const src = _chatFotos[m.id];
-    return `<img class="chat-foto${src ? '' : ' cargando'}" data-foto="${m.id}" src="${src || PIXEL_VACIO}" alt="Foto" draggable="false" onclick="if(_chatMenuMsg===null)verFotoChat(${m.id})" onload="adjuntoCargadoChat()">`;
+    return `<img class="chat-foto${src ? '' : ' cargando'}" data-foto="${m.id}" src="${src || PIXEL_VACIO}" alt="${t('chat.foto_alt')}" draggable="false" onclick="if(_chatMenuMsg===null)verFotoChat(${m.id})" onload="adjuntoCargadoChat()">`;
   }
   if (m.gif) return `<img class="chat-gif" src="${escaparHtml(m.gif)}" alt="GIF" draggable="false" onload="adjuntoCargadoChat()">`;
   return '';

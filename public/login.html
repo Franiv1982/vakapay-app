@@ -579,7 +579,7 @@ async function enviarCodigoRecuperacion() {
                           sinCorreo ? { texto: t('login_js.tengo_un_codigo'), fn: () => irAEscribirCodigo(email) } : null);
     } finally {
         btn.disabled = false; 
-        btn.textContent = 'Continuar';
+        btn.textContent = t('login.continuar');
     }
 }
 
@@ -707,7 +707,7 @@ async function guardarNuevaPassword() {
         mostrarAvisoLogin(t('comun.no_se_pudo_guardar'), error.message || t('login_js.no_se_pudo_actualizar_la_contrasena'), 'error');
     } finally {
         btn.disabled = false;
-        btn.textContent = 'Continuar';
+        btn.textContent = t('login.continuar');
     }
 }
 
@@ -1195,7 +1195,7 @@ async function iniciarSesion() {
         // Mensaje según el motivo: bloqueo por intentos, últimos intentos o datos incorrectos
         const texto = document.getElementById('login-error-texto');
         const titulo = document.getElementById('login-error-titulo');
-        titulo.textContent = 'Acceso denegado';
+        titulo.textContent = t('login.acceso_denegado');
         if (error.status === 403 && error.data && error.data.cuenta_bloqueada) {
             mostrarAvisoLogin(t('comun.cuenta_desactivada'), error.message, 'error');
             return;
@@ -1208,7 +1208,7 @@ async function iniciarSesion() {
             titulo.textContent = t('login_js.problema_del_servidor');
             texto.textContent = t('login_js.el_servidor_ha_tenido_un_problema_tu');
         } else if (error.status === 400) {
-            titulo.textContent = 'Faltan datos';
+            titulo.textContent = t('login_js.faltan_datos');
             texto.textContent = error.message || t('login_js.escribe_tu_correo_electronico_y_tu_c');
         } else if (error.status === 429) {
             texto.textContent = error.message;
