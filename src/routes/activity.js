@@ -4,6 +4,18 @@ const db      = require('../db/database');
 const { requireAuth } = require('../middleware/auth');
 const { texto, idiomaDe } = require('../utils/eventos');
 
+// La actividad se borra sola a los 6 meses (lo dice la Política de privacidad).
+// Se hace aquí, al pedir la actividad, como mucho una vez cada 12 h por servidor:
+// así no hace falta una tarea programada aparte.
+const DIAS_ACTIVIDAD = 180;
+let ultimaLimpieza = 0;
+function limpiarActividadAntigua() {
+  if (Date.now() - ultimaLimpieza < 12 * 3600 * 1000) return;
+  ultimaLimpieza = Date.now();
+  db.query('DELETE FROM activity_log WHERE created_at < NOW() - make_interval(days => $1)', [DIAS_ACTIVIDAD])
+    .catch(err => { ultimaLimpieza = 0; console.error('Limpieza de actividad antigua:', err.message); });
+}
+
 // Avisos que escribe la propia app (el resto los crea el servidor)
 const EVENTOS_APP = ['perfil.actualizado', 'amigo.actualizado', 'grupo.salir'];
 // Cada aviso en el idioma de quien lo lee (los antiguos, sin evento, tal cual se guardaron)
@@ -25,6 +37,7 @@ router.get('/', requireAuth, async (req, res, next) => {
     `, [req.user.id]);
     const idioma = idiomaDe(req);
     res.json(result.rows.map(f => enIdioma(f, idioma)));
+    limpiarActividadAntigua();
   } catch (err) { next(err); }
 });
 router.post('/', requireAuth, async (req, res, next) => {
@@ -89,3 +102,4 @@ router.delete('/', requireAuth, async (req, res, next) => {
 });
 
 module.exports = router;
+module.exports.DIAS_ACTIVIDAD = DIAS_ACTIVIDAD;

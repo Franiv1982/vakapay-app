@@ -37,13 +37,13 @@ test('en inglés (móvil en inglés o elegido en Cuenta) se muestra la versión 
   await expect(page.locator('.legal-idioma[lang="es"]')).toBeHidden();
   await expect(page.locator('#volver')).toHaveText('‹ Back');
   await expect(page.locator('.legal-idioma[lang="en"] [data-legal="pais"]')).toHaveText('Spain');
-  await expect(page.locator('.legal-idioma[lang="en"] [data-legal="actualizado"]')).toHaveText('17 November 2026');
+  await expect(page.locator('.legal-idioma[lang="en"] [data-legal="actualizado"]')).toHaveText('15 December 2026');
   await expect(page).toHaveTitle('Privacy Policy · VakaPay');
 
   // Con español elegido en la app, aunque el móvil esté en inglés
   await page.evaluate(() => localStorage.setItem('vp_idioma', 'es'));
   await page.goto(`${WEB}/terminos.html`);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Términos y condiciones');
-  await expect(page.locator('.legal-idioma[lang="es"] [data-legal="actualizado"]')).toHaveText('17 de noviembre de 2026');
+  await expect(page.locator('.legal-idioma[lang="es"] [data-legal="actualizado"]')).toHaveText('15 de diciembre de 2026');
   await expect(page.locator('#volver')).toHaveText('‹ Volver');
 });

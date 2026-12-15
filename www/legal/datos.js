@@ -13,5 +13,5 @@ window.DATOS_LEGALES = {
   email: 'franiv1110@gmail.com',
   pais: 'España',
   pais_en: 'Spain',
-  actualizado: '2026-11-17',
+  actualizado: '2026-12-15',
 };
