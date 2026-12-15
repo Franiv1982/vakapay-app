@@ -62,15 +62,26 @@ test('Cuenta → Idioma: elegir se guarda en la cuenta y cambia la app', async (
   await expect(page.locator('#resumenIdioma')).toHaveText('Español');
   await expect.poll(async () => (await api(request, 'GET', '/users/me', null, ana.token)).datos.idioma).toBe('es');
 
-  // Inglés: se guarda y la app se vuelve a cargar en inglés
+  // Inglés: la app se traduce al momento, sin recargar, y la ventana sigue abierta
+  await page.evaluate(() => { window.sinRecargar = true; });
   await ventana.locator('[data-idioma-opcion="en"]').click();
+  await expect(page.locator('#toast')).toContainText('Language saved');
   await expect(page.locator('.nav-btn[data-page="page-cuenta"]')).toContainText('ACCOUNT');
+  await expect(ventana).toHaveClass(/open/);
+  await expect(ventana.locator('.modal-title')).toContainText('Language');
+  await expect(page.locator('#resumenIdioma')).toHaveText('English');
+  await expect(page.locator('#resumenTema')).toHaveText('Automatic');
+  await expect(page.locator('#groupsList')).toContainText('You don’t have any groups yet');
+  // Los nombres de los idiomas no se dejan traducir al navegador
+  await expect(ventana.locator('[data-idioma-opcion="en"] [translate="no"]')).toHaveText('English');
   await expect.poll(async () => (await api(request, 'GET', '/users/me', null, ana.token)).datos.idioma).toBe('en');
 
-  await page.click('[data-page="page-cuenta"]');
-  await page.click('#btnIdioma');
-  await page.locator('#modalIdioma [data-idioma-opcion="auto"]').click();
+  // Y de vuelta a español (automático), también sin recargar
+  await ventana.locator('[data-idioma-opcion="auto"]').click();
   await expect(page.locator('.nav-btn[data-page="page-cuenta"]')).toContainText('CUENTA');
+  await expect(ventana.locator('.modal-title')).toContainText('Idioma');
+  await expect(page.locator('#resumenIdioma')).toHaveText('Automático (Español)');
+  expect(await page.evaluate(() => window.sinRecargar)).toBe(true);
   await expect.poll(async () => (await api(request, 'GET', '/users/me', null, ana.token)).datos.idioma).toBe(null);
   expect((await api(request, 'PATCH', '/users/me', { idioma: 'fr' }, ana.token)).status).toBe(400);
 });

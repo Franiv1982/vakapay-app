@@ -38,12 +38,12 @@
   }
 
   // Traduce los elementos marcados con data-i18n (y data-i18n-placeholder,
-  // -aria-label, -title, -alt). Solo cambia los que siguen con el texto original
-  // en español: si la app ya pintó otra cosa (un nombre, un importe…), no se toca.
-  // Así se puede llamar en cualquier momento sin pisar nada.
-  function traducirPagina(raiz) {
-    if (actual === 'es') return;   // el HTML ya está en español
-    const r = raiz || document, es = (window.TEXTOS && TEXTOS.es) || {};
+  // -aria-label, -title, -alt) del idioma «desde» (el HTML viene en español) al
+  // actual. Solo cambia los que siguen con el texto de «desde»: si la app ya pintó
+  // otra cosa (un nombre, un importe…), no se toca. Así no se pisa nada.
+  function traducirPagina(raiz, desde = 'es') {
+    if (actual === desde) return;
+    const r = raiz || document, es = (window.TEXTOS && TEXTOS[desde]) || {};
     const igual = (a, b) => String(a || '').replace(/\s+/g, ' ').trim() === String(b || '').replace(/\s+/g, ' ').trim();
     r.querySelectorAll('[data-i18n]').forEach(el => {
       const k = el.dataset.i18n;
@@ -54,19 +54,24 @@
       r.querySelectorAll(`[data-i18n-${a}]`).forEach(el => {
         const k = el.dataset[dato];
         if (igual(el.getAttribute(a), es[k])) el.setAttribute(a, t(k));
+        // accesible.js copia el placeholder o el title al aria-label: también se cambia
+        if (a !== 'aria-label' && igual(el.getAttribute('aria-label'), es[k])) el.setAttribute('aria-label', t(k));
       });
     }
   }
 
   // Elegir idioma ('es', 'en' o null = automático). Devuelve true si cambió el
-  // idioma que se ve (entonces hay que volver a pintar: lo más simple, recargar).
+  // idioma que se ve: entonces se traduce lo que hay en pantalla y se avisa con el
+  // evento «idioma-cambiado» para que la app vuelva a pintar lo que pinta el JS.
   function poner(v) {
     try { if (v) localStorage.setItem(CLAVE, v); else localStorage.removeItem(CLAVE); } catch (_) { /* sin almacenamiento */ }
     const antes = actual;
     actual = calcular();
     document.documentElement.lang = actual;
-    traducirPagina();
-    return antes !== actual;
+    if (antes === actual) return false;
+    traducirPagina(document, antes);
+    document.dispatchEvent(new CustomEvent('idioma-cambiado'));
+    return true;
   }
 
   window.t = t;
