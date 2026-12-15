@@ -100,7 +100,10 @@ function pintarNotaAvisos() {
   else if (_permisoAvisos === 'denied') nota.textContent = t('notificaciones.las_notificaciones_de_vakapay_estan');
   else nota.textContent = t('notificaciones.elige_que_avisos_quieres_recibir_en');
 }
+let _prefsAvisos = null;
+function repintarAvisos() { pintarNotaAvisos(); if (_prefsAvisos) pintarAvisos(_prefsAvisos); }
 function pintarAvisos(prefs) {
+  _prefsAvisos = prefs;
   for (const tipo of TIPOS_AVISO) {
     const c = document.querySelector(`input[data-aviso="${tipo}"]`);
     if (c) c.checked = prefs[tipo] !== false;

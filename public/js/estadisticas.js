@@ -107,7 +107,7 @@ function renderDonut(catMap, total, base) {
       const sel = _statSel.cat, esta = sel === cat;
       svgContent += `<circle data-cat="${cat}" onclick="elegirStatCat('${cat}')" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${esta ? strokeW + 6 : strokeW}" stroke-dasharray="${dashLen} ${circumference-dashLen}" stroke-dashoffset="${-offset}" stroke-linecap="butt" style="transform:rotate(-90deg);transform-origin:${cx}px ${cy}px;opacity:${sel && !esta ? .25 : 1}"/>`;
       offset += dashLen;
-      const catLabel = CAT_NOMBRES[cat] || cat;
+      const catLabel = catNombre(cat) || cat;
       const n = _statGastos.filter(e => e.cat === cat).length;
       legendContent += `<button type="button" class="legend-item stat-sel" onclick="elegirStatCat('${cat}')" aria-expanded="${esta}" aria-label="${catLabel}, ${formatoImporte(amt, base)}, ${(pct*100).toFixed(0)}%, ${nGastosTexto(n)}"><div class="legend-dot" style="background:${color}"></div><span>${icon} ${catLabel}</span><span class="u-ml-auto u-fw-700 u-fs-sm">${formatoImporte(amt, base)}</span><span class="legend-pct u-ml-0 u-minw-34 u-t-right">${(pct*100).toFixed(0)}%</span><span class="stat-chev">${icono('abajo', 16)}</span></button>`;
       if (esta) legendContent += detalleStat(_statGastos.filter(e => e.cat === cat), base, 'cat', catLabel);
@@ -122,7 +122,7 @@ function renderDonut(catMap, total, base) {
   const centro = document.getElementById('donutCenter'), rotulo = centro.nextElementSibling;
   if (_statSel.cat && catMap[_statSel.cat] != null) {
     centro.textContent = formatoImporte(catMap[_statSel.cat], base);
-    if (rotulo) rotulo.textContent = CAT_NOMBRES[_statSel.cat] || _statSel.cat;
+    if (rotulo) rotulo.textContent = catNombre(_statSel.cat) || _statSel.cat;
   } else if (rotulo) rotulo.textContent = t('estadisticas.total');
   ajustarCentroDona();
 }
@@ -130,7 +130,7 @@ function renderDonut(catMap, total, base) {
 // ── Estadísticas: desglose al tocar una categoría o un pagador ──
 let _statSel = { grupo: null, cat: null, payer: null };
 let _statGastos = [];
-const CAT_NOMBRES = { food: t('comun.comida'), transport: t('comun.transporte'), hotel: t('comun.alojamiento'), activity: t('comun.actividad'), other: t('comun.otro') };
+const catNombre = c => ({ food: t('comun.comida'), transport: t('comun.transporte'), hotel: t('comun.alojamiento'), activity: t('comun.actividad'), other: t('comun.otro') })[c];
 function elegirStatCat(cat) { _statSel.cat = _statSel.cat === cat ? null : cat; renderStats(); }
 function elegirStatPagador(i) {
   const nombre = (_statPagadores[i] || [])[0];
@@ -144,7 +144,7 @@ function detalleStat(lista, base, tipo, titulo) {
     const nombre = escaparHtml(e.desc || e.description || t('comun.sin_descripcion'));
     const meta = tipo === 'cat'
       ? `${escaparHtml(e.payer || e.payer_name || '')} · ${fmtDate(e.date || e.expense_date)}`
-      : `${CAT_NOMBRES[e.cat] || t('comun.otro')} · ${fmtDate(e.date || e.expense_date)}`;
+      : `${catNombre(e.cat) || t('comun.otro')} · ${fmtDate(e.date || e.expense_date)}`;
     return `<button type="button" class="stat-gasto" onclick="openGasto(${e.idx},'stats')">
       <span class="exp-ico ${CAT_CSS[e.cat] || 'c-other'}">${iconoCat(e.cat, 15)}</span>
       <span class="stat-gasto-info"><span class="stat-gasto-nombre u-d-block">${nombre}</span><span class="stat-gasto-meta u-d-block">${meta}</span></span>
