@@ -3,7 +3,7 @@ const express = require('express');
 const db      = require('../db/database');
 const { requireAuth }  = require('../middleware/auth');
 const { logGroupActivity } = require('../utils/activity');
-const { DIAS_CONFIRMAR, porConfirmar, fechaCorta } = require('../utils/pagos');
+const { DIAS_CONFIRMAR, porConfirmar } = require('../utils/pagos');
 const push = require('../utils/push');
 
 const router = express.Router({ mergeParams: true });
@@ -64,8 +64,7 @@ function fechaTexto(v) {
   const [y, m, d] = iso.slice(0, 10).split('-');
   return d && m && y ? `${d}/${m}/${y}` : iso;
 }
-const { formatoImporte, formatoNumero } = require('../utils/importe');
-const importe = (a, c) => formatoImporte(a, c || 'EUR');
+const { formatoNumero } = require('../utils/importe');
 
 // Describe qué cambió entre la versión anterior y la nueva de un gasto
 // Qué cambió al editar un gasto (para la actividad: cada uno lo lee en su idioma)
@@ -279,15 +278,15 @@ router.post('/', requireAuth, async (req, res, next) => {
       const grupo = await push.nombreGrupo(groupId);
       if (es_pago && pendiente) {
         await push.enviar([cobraUsuario], 'pagos', {
-          titulo: 'Confirma un pago',
-          cuerpo: `${payer_name} te pagó ${importe(amount, currency)} en «${grupo}». Confírmalo antes del ${fechaCorta(expense.pago_confirmar_antes)}.`,
+          titulo: ['push.pago.titulo', {}],
+          cuerpo: ['push.pago.cuerpo', { pagador: payer_name, importe: imp, grupo, hasta: { t: 'dia_mes', v: expense.pago_confirmar_antes } }],
           datos: { grupo_id: groupId, destino: 'pagos' },
         });
       } else if (!es_pago) {
         const quien = await push.nombreEnGrupo(groupId, autorId);
         await push.enviar(await push.usuariosDelGrupo(groupId, autorId), 'gastos', {
-          titulo: `Nuevo gasto en «${grupo}»`,
-          cuerpo: `${quien} añadió «${description}»: ${importe(amount, currency)} (pagó ${payer_name}).`,
+          titulo: ['push.gasto.titulo', { grupo }],
+          cuerpo: ['push.gasto.cuerpo', { quien, desc: description, importe: imp, pagador: payer_name }],
           datos: { grupo_id: groupId, destino: 'grupo' },
         });
       }
@@ -470,8 +469,8 @@ router.post('/:expId/confirmar', requireAuth, async (req, res, next) => {
         if (!destino || Number(destino) === Number(req.user.id)) return;
         const grupo = await push.nombreGrupo(groupId);
         await push.enviar([destino], 'rechazos', {
-          titulo: 'Pago confirmado con otro importe',
-          cuerpo: `${yo.display_name} confirmó ${importe(nuevoAmount, gasto.currency)} de tu pago de ${importe(gasto.amount, gasto.currency)} en «${grupo}». Quedan ${importe(Number(gasto.amount) - nuevoAmount, gasto.currency)} por pagar.`,
+          titulo: ['push.parcial.titulo', {}],
+          cuerpo: ['push.parcial.cuerpo', { quien: yo.display_name, recibido: enMoneda(nuevoAmount), importe: enMoneda(gasto.amount), grupo, resto: enMoneda(Number(gasto.amount) - nuevoAmount) }],
           datos: { grupo_id: groupId, destino: 'grupo' },
         });
       });
@@ -519,8 +518,8 @@ router.delete('/:expId', requireAuth, async (req, res, next) => {
         if (!destino || Number(destino) === Number(yoId)) return;
         const grupo = await push.nombreGrupo(groupId);
         await push.enviar([destino], 'rechazos', {
-          titulo: 'Pago rechazado',
-          cuerpo: `${quien} rechazó tu pago de ${importe(borrado.amount, borrado.currency)} en «${grupo}». La deuda vuelve a «Cuentas finales».`,
+          titulo: ['push.rechazo.titulo', {}],
+          cuerpo: ['push.rechazo.cuerpo', { quien, importe: impBorrado, grupo }],
           datos: { grupo_id: groupId, destino: 'grupo' },
         });
       });

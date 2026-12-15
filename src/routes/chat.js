@@ -133,7 +133,7 @@ router.post('/', requireAuth, async (req, res, next) => {
       const grupo = await push.nombreGrupo(groupId);
       await push.enviar(await push.usuariosDelGrupo(groupId, autorId), 'chat', {
         titulo: grupo,
-        cuerpo: `${autor}: ${texto || (imagen ? '📷 Foto' : 'GIF')}`,
+        cuerpo: idioma => (texto ? `${autor}: ${texto}` : `${autor}: ${imagen ? pieza('chat.foto', idioma) : 'GIF'}`),
         datos: { grupo_id: groupId, destino: 'chat' },
         etiqueta: `chat-${groupId}`,
       });

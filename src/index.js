@@ -43,6 +43,8 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 // Nombres, descripciones, etc. sin caracteres que puedan colar código en la app
 app.use(require('./utils/texto').textosSeguros);
+// Mensajes de las respuestas en el idioma que pide la app (cabecera X-Idioma)
+app.use(require('./utils/mensajes').traducirRespuestas);
 
 // Cabeceras de seguridad: el navegador no adivina tipos de archivo, la web no se
 // puede meter dentro de otra página (clickjacking) y no se envía la URL a terceros
