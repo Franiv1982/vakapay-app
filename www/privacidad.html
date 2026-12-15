@@ -13,10 +13,11 @@
 <body>
 <main class="legal">
   <nav class="legal-barra" aria-label="Navegación">
-    <a href="login.html" class="legal-volver" id="volver">‹ Volver</a>
+    <a href="login.html" class="legal-volver" id="volver">‹ <span data-legal-texto="volver">Volver</span></a>
     <span class="legal-marca" aria-hidden="true">VakaPay</span>
   </nav>
 
+  <div class="legal-idioma" lang="es">
   <h1>Política de privacidad</h1>
   <p class="fecha">Última actualización: <span data-legal="actualizado"></span></p>
 
@@ -113,6 +114,107 @@
   <p>Si cambia algo importante, lo avisaremos en la app. La fecha de arriba indica la última actualización.</p>
 
   <p class="legal-pie">Ver también los <a href="terminos.html">Términos y condiciones</a>.</p>
+  </div>
+
+  <div class="legal-idioma" lang="en" hidden>
+  <h1>Privacy Policy</h1>
+  <p class="fecha">Last updated: <span data-legal="actualizado"></span></p>
+  <p class="nota-traduccion">This is a translation of the Spanish version. If they differ, the Spanish version applies.</p>
+
+  <div class="resumen">
+    <p><strong>In a nutshell:</strong> VakaPay keeps what it needs so you can split expenses with other people.</p>
+    <p>Your expenses, photo and messages are seen by the people in your groups. We don’t sell your data or use it for advertising.</p>
+    <p>You can delete your data or your account whenever you like from the app, in <strong>Account</strong>.</p>
+  </div>
+
+  <h2>1. Who’s responsible</h2>
+  <p>The person responsible for your data is <strong><span data-legal="responsable"></span></strong>, in <span data-legal="pais"></span>.</p>
+  <p>For anything about your data, write to <a data-legal="email" href="#"></a>.</p>
+
+  <h2>2. What data we keep</h2>
+  <ul>
+    <li><strong>Your account:</strong> name, email, phone and password. Your password is stored encrypted and nobody can read it.</li>
+    <li><strong>If you log in with Google:</strong> Google confirms your name, your email and an ID for your Google account. We don’t get your Google password or anything else from your account.</li>
+    <li><strong>Your profile photo</strong>, if you choose to upload one.</li>
+    <li><strong>Your payment details</strong> (Bizum phone or IBAN), if you choose to add them.</li>
+    <li><strong>Groups, expenses and payments:</strong> members’ names, descriptions, amounts, dates, categories and photos of receipts you attach.</li>
+    <li><strong>Chat messages</strong> in your groups, including photos and GIFs.</li>
+    <li><strong>Your friends:</strong> the details you enter about other people (name, email, phone, photo). If you add them, you need their permission.</li>
+    <li><strong>Phone contacts:</strong> only if you choose “Contacts” to add someone. Your address book is read on your phone and only the contacts you pick are saved.</li>
+    <li><strong>Notifications (Android app):</strong> if you allow them, an ID for your phone so we can send you alerts, and which alerts you have turned on.</li>
+    <li><strong>Technical security data:</strong> your IP address and failed login attempts, to block suspicious access.</li>
+    <li><strong>On your device:</strong> a copy of your data so the app loads quickly, and your preferences (for example, light or dark theme).</li>
+  </ul>
+
+  <h2>3. What we use it for</h2>
+  <ul>
+    <li><strong>To make the app work:</strong> working out who owes whom, showing your groups, expenses, payments and chat, and sending you service emails (welcome, password reset). The legal basis is providing the service you ask for when you sign up.</li>
+    <li><strong>To protect your account and the app:</strong> login attempt limits and abuse detection. The legal basis is our legitimate interest in keeping the app secure.</li>
+  </ul>
+  <p>We don’t use your data for advertising. We don’t sell it or build commercial profiles with it.</p>
+
+  <h2>4. Who sees your data</h2>
+  <ul>
+    <li><strong>People in your groups</strong> see:
+      <ul>
+        <li>your name in the group and your profile photo;</li>
+        <li>the group’s expenses and payments and their receipts;</li>
+        <li>chat messages.</li>
+      </ul>
+    </li>
+    <li><strong>Your payment details</strong> (Bizum or IBAN) are seen by whoever needs to pay you in a group, so they can do it.</li>
+    <li><strong>Your profile photo</strong> is also seen by people who have you as a friend with the same email or phone. You can remove it whenever you like in <strong>Account</strong>.</li>
+    <li>Nobody else: strangers can’t see your data.</li>
+  </ul>
+
+  <h2>5. Services we use</h2>
+  <p>To make VakaPay work, some providers process data on our behalf and only to provide their service to us:</p>
+  <table>
+    <thead><tr><th scope="col">Provider</th><th scope="col">What for</th></tr></thead>
+    <tbody>
+      <tr><td>Supabase</td><td>Database where the app’s information is stored.</td></tr>
+      <tr><td>Vercel</td><td>The app’s server and website.</td></tr>
+      <tr><td>Resend</td><td>Sending emails (welcome, password reset codes).</td></tr>
+      <tr><td>GIPHY</td><td>GIF search in the chat: gets the text you search for.</td></tr>
+      <tr><td>Anthropic</td><td>Automatic receipt reading: gets the photo of the receipt you want to scan, to pull out the amount, date and description.</td></tr>
+      <tr><td>Google Fonts</td><td>The website’s fonts.</td></tr>
+      <tr><td>Firebase Cloud Messaging (Google)</td><td>Sending notifications to the Android app: gets your phone’s ID and the alert text.</td></tr>
+      <tr><td>Google (sign-in)</td><td>Only if you choose “Continue with Google”: confirms who you are and sends us your name and email.</td></tr>
+    </tbody>
+  </table>
+  <p>Some of these providers may process data outside the European Economic Area, for example in the United States. When they do, it’s with the safeguards the law requires: the European Commission’s standard contractual clauses or the EU–US Data Privacy Framework.</p>
+
+  <h2>6. How long we keep it</h2>
+  <p>As long as you have your account. You can delete it at any time from <strong>Account</strong>:</p>
+  <ul>
+    <li><strong>Delete my data</strong> or <strong>Delete my account</strong>: your profile, friends, activity and the groups where you’re the only member are deleted.</li>
+    <li>In groups you share with other people, the expenses you logged stay with your name. That way everyone else’s balances still add up.</li>
+    <li>If you have an outstanding debt in a shared group, you’ll need to settle it before leaving.</li>
+  </ul>
+  <p>Technical security data (login attempts) is only kept as long as it’s needed for its purpose.</p>
+
+  <h2>7. Your rights</h2>
+  <p>At any time you can ask to:</p>
+  <ul>
+    <li>access your data;</li>
+    <li>correct or delete it;</li>
+    <li>object to or restrict how it’s processed;</li>
+    <li>get it in a format you can take to another service.</li>
+  </ul>
+  <p>You can do a lot of this yourself in the app. For anything else, write to <a data-legal="email" href="#"></a>.</p>
+  <p>If you think we haven’t handled your data properly, you can complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>).</p>
+
+  <h2>8. Security</h2>
+  <p>Connections are encrypted (HTTPS) and passwords are stored encrypted. Only the people in a group can see its data. Logging in is blocked after several failed attempts.</p>
+
+  <h2>9. Minimum age</h2>
+  <p>VakaPay is for people aged 14 and over. If you’re younger, you shouldn’t sign up.</p>
+
+  <h2>10. Changes to this policy</h2>
+  <p>If anything important changes, we’ll let you know in the app. The date at the top shows the last update.</p>
+
+  <p class="legal-pie">See also the <a href="terminos.html">Terms and Conditions</a>.</p>
+  </div>
 </main>
 </body>
 </html>
