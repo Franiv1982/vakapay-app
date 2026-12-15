@@ -939,4 +939,9 @@ window.TEXTOS.en = {
   'visor_imagen.no_se_pudo_leer_el_importe_el_compro': 'Couldn’t read the amount; the receipt will be saved anyway',
   'visor_imagen.se_guarda_al_pulsar_guardar': ' Saved when you tap Save',
   'visor_imagen.comprobante_eliminado': 'Receipt deleted',
+
+  // ── Avisos de actividad que crea la app (los del servidor: src/utils/eventos.js)
+  'evento.perfil.actualizado': 'Profile updated',
+  'evento.amigo.actualizado': 'Friend "{nombre}" updated',
+  'evento.grupo.salir': 'You left the group "{grupo}"',
 };

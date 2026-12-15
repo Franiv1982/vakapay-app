@@ -947,4 +947,9 @@ window.TEXTOS.es = {
   'visor_imagen.no_se_pudo_leer_el_importe_el_compro': 'No se pudo leer el importe; el comprobante se guardará igualmente',
   'visor_imagen.se_guarda_al_pulsar_guardar': ' Se guarda al pulsar Guardar',
   'visor_imagen.comprobante_eliminado': 'Comprobante eliminado',
+
+  // ── Avisos de actividad que crea la app (los del servidor: src/utils/eventos.js)
+  'evento.perfil.actualizado': 'Perfil actualizado',
+  'evento.amigo.actualizado': 'Amigo "{nombre}" actualizado',
+  'evento.grupo.salir': 'Saliste del grupo "{grupo}"',
 };

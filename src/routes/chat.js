@@ -7,6 +7,7 @@ const express = require('express');
 const db      = require('../db/database');
 const { requireAuth } = require('../middleware/auth');
 const push = require('../utils/push');
+const { textoChat, idiomaDe, pieza } = require('../utils/eventos');
 
 const router = express.Router({ mergeParams: true });
 
@@ -24,8 +25,8 @@ function gifValido(u) {
   } catch (_) { return false; }
 }
 // Texto que se ve en una cita o en la barra de "respondiendo"
-const resumenMensaje = (texto, tieneImagen, gif) =>
-  String(texto || '').slice(0, 140) || (tieneImagen ? '📷 Foto' : gif ? 'GIF' : '');
+const resumenMensaje = (texto, tieneImagen, gif, idioma = 'es') =>
+  String(texto || '').slice(0, 140) || (tieneImagen ? pieza('chat.foto', idioma) : gif ? 'GIF' : '');
 
 // Devuelve el nombre del usuario dentro del grupo, o null si no es participante
 async function miembro(groupId, userId) {
@@ -39,10 +40,11 @@ router.get('/', requireAuth, async (req, res, next) => {
     if (!await miembro(req.params.id, req.user.id)) return res.status(404).json({ error: 'Grupo no encontrado' });
     const m = await db.query(`
       SELECT t.*, o.autor AS r_autor, o.texto AS r_texto, o.tipo AS r_tipo, o.borrado AS r_borrado,
+             o.evento AS r_evento, o.datos AS r_datos,
              (o.imagen IS NOT NULL) AS r_imagen, o.gif AS r_gif
       FROM (
         SELECT id, user_id, autor, texto, tipo, borrado, created_at, respuesta_a,
-               (imagen IS NOT NULL) AS tiene_imagen, gif
+               (imagen IS NOT NULL) AS tiene_imagen, gif, evento, datos
         FROM mensajes WHERE group_id = $1 ORDER BY id DESC LIMIT $2
       ) t
       LEFT JOIN mensajes o ON o.id = t.respuesta_a
@@ -59,6 +61,7 @@ router.get('/', requireAuth, async (req, res, next) => {
       WHERE r.mensaje_id = ANY($1::int[])
       ORDER BY r.created_at
     `, [ids])).rows : [];
+    const idioma = idiomaDe(req);
     const lect = await db.query('SELECT ultimo_leido FROM chat_lecturas WHERE group_id = $1 AND user_id = $2', [req.params.id, req.user.id]);
 
     const porMensaje = {};
@@ -72,7 +75,7 @@ router.get('/', requireAuth, async (req, res, next) => {
       mensajes: m.rows.map(x => ({
         id: x.id,
         autor: x.autor,
-        texto: x.borrado ? '' : x.texto,
+        texto: x.borrado ? '' : (x.evento ? textoChat(x.evento, x.datos, idioma) || x.texto : x.texto),
         tipo: x.tipo,
         borrado: x.borrado,
         // La foto no va en el listado (se pide aparte y la app la guarda en memoria)
@@ -84,8 +87,8 @@ router.get('/', requireAuth, async (req, res, next) => {
         // Mensaje al que responde (cita corta)
         respuesta: (!x.borrado && x.respuesta_a) ? {
           id: x.respuesta_a,
-          autor: x.r_tipo === 'sistema' ? 'VakaPay' : (x.r_autor || 'Alguien'),
-          texto: x.r_borrado ? 'Mensaje eliminado' : resumenMensaje(x.r_texto, x.r_imagen, x.r_gif),
+          autor: x.r_tipo === 'sistema' ? 'VakaPay' : (x.r_autor || pieza('alguien', idioma)),
+          texto: x.r_borrado ? pieza('chat.eliminado', idioma) : resumenMensaje(x.r_evento ? textoChat(x.r_evento, x.r_datos, idioma) || x.r_texto : x.r_texto, x.r_imagen, x.r_gif, idioma),
           imagen: !x.r_borrado && x.r_imagen,
           borrado: !!x.r_borrado,
         } : null,

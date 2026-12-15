@@ -12,6 +12,8 @@
 // ================================================================
 const db = require('../db/database');
 const { pagosSinConfirmar } = require('./pagos');
+const { texto } = require('./eventos');
+const { mensajeSistema } = require('./activity');
 
 // Tus grupos, tu saldo en cada uno y si hay más personas con cuenta
 async function analizarGrupos(userId, cliente = db) {
@@ -74,16 +76,14 @@ async function borrarDatosUsuario(userId, { eliminarCuenta = false } = {}) {
         continue;
       }
       // Compartido y con saldo 0: avisar al resto y salir del grupo
-      const msg = eliminarCuenta
-        ? `${nombre} eliminó su cuenta y salió del grupo "${g.name}" (sin saldos pendientes)`
-        : `${nombre} salió del grupo "${g.name}" (sin saldos pendientes)`;
+      const evento = eliminarCuenta ? 'grupo.salio_cuenta' : 'grupo.salio';
+      const datos = { nombre, grupo: g.name };
       await cliente.query(`
-        INSERT INTO activity_log (user_id, type, message, group_name)
-        SELECT user_id, 'member', $1, $2 FROM group_members
+        INSERT INTO activity_log (user_id, type, message, group_name, evento, datos)
+        SELECT user_id, 'member', $1, $2, $5, $6 FROM group_members
         WHERE group_id = $3 AND user_id IS NOT NULL AND user_id <> $4
-      `, [msg, g.name, g.id, userId]);
-      await cliente.query("INSERT INTO mensajes (group_id, texto, tipo) VALUES ($1, $2, 'sistema')",
-        [g.id, eliminarCuenta ? `👋 ${nombre} eliminó su cuenta y salió del grupo` : `👋 ${nombre} salió del grupo`]);
+      `, [texto(evento, datos, 'es'), g.name, g.id, userId, evento, JSON.stringify(datos)]);
+      await mensajeSistema(g.id, 'chat.' + evento, { nombre }, cliente);
       await cliente.query('DELETE FROM group_members WHERE group_id = $1 AND user_id = $2', [g.id, userId]);
       // Si eras el creador, el grupo pasa al siguiente participante con cuenta
       await cliente.query(`

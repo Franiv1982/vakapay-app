@@ -74,6 +74,24 @@
     return true;
   }
 
+  // Las llamadas al servidor de VakaPay llevan el idioma (cabecera X-Idioma): así la
+  // actividad, el chat y los mensajes del servidor llegan en el idioma de la app
+  if (window.fetch && !window.fetch._conIdioma) {
+    const fetchOriginal = window.fetch.bind(window);
+    window.fetch = function (recurso, opciones) {
+      try {
+        const url = typeof recurso === 'string' ? recurso : (recurso && recurso.url) || '';
+        if (/\/api\/v1\//.test(url)) {
+          const h = new Headers((opciones && opciones.headers) || (recurso && recurso.headers) || undefined);
+          if (!h.has('X-Idioma')) h.set('X-Idioma', actual);
+          opciones = { ...(opciones || {}), headers: h };
+        }
+      } catch (_) { /* si algo falla, la llamada sale igual que siempre */ }
+      return fetchOriginal(recurso, opciones);
+    };
+    window.fetch._conIdioma = true;
+  }
+
   window.t = t;
   window.idioma = {
     actual: () => actual, locale: () => (actual === 'en' ? 'en-GB' : 'es-ES'), elegido, delDispositivo, poner, traducirPagina,

@@ -58,8 +58,6 @@ function repartir(total, nombres) {
 }
 
 // ── Textos para el historial de actividad ─────────────────────────
-const CAT_NAMES = { food: 'Comida', transport: 'Transporte', hotel: 'Alojamiento', activity: 'Actividad', other: 'Otro' };
-const catName = c => CAT_NAMES[c] || c || 'Otro';
 function fechaTexto(v) {
   if (!v) return '';
   const iso = v instanceof Date ? v.toISOString() : String(v);
@@ -70,20 +68,22 @@ const { formatoImporte, formatoNumero } = require('../utils/importe');
 const importe = (a, c) => formatoImporte(a, c || 'EUR');
 
 // Describe qué cambió entre la versión anterior y la nueva de un gasto
+// Qué cambió al editar un gasto (para la actividad: cada uno lo lee en su idioma)
 function describirCambios(antes, despues) {
   const cambios = [];
-  if (antes.description !== despues.description) cambios.push(`descripción "${antes.description}" → "${despues.description}"`);
+  const c = (campo, a, b) => cambios.push({ campo, antes: a, despues: b });
+  if (antes.description !== despues.description) c('descripcion', antes.description, despues.description);
   if (Number(antes.amount) !== Number(despues.amount) || antes.currency !== despues.currency)
-    cambios.push(`monto ${importe(antes.amount, antes.currency)} → ${importe(despues.amount, despues.currency)}`);
-  if (antes.category !== despues.category) cambios.push(`categoría ${catName(antes.category)} → ${catName(despues.category)}`);
-  if (antes.payer_name !== despues.payer_name) cambios.push(`pagó ${antes.payer_name} → ${despues.payer_name}`);
+    c('monto', { t: 'importe', n: Number(antes.amount), moneda: antes.currency }, { t: 'importe', n: Number(despues.amount), moneda: despues.currency });
+  if (antes.category !== despues.category) c('categoria', { t: 'cat', v: antes.category || 'other' }, { t: 'cat', v: despues.category || 'other' });
+  if (antes.payer_name !== despues.payer_name) c('pagador', antes.payer_name, despues.payer_name);
   if (fechaTexto(antes.expense_date) !== fechaTexto(despues.expense_date))
-    cambios.push(`fecha ${fechaTexto(antes.expense_date)} → ${fechaTexto(despues.expense_date)}`);
-  const a = [...(antes.involved || [])].sort().join(', ');
-  const b = [...(despues.involved || [])].sort().join(', ');
-  if (a !== b) cambios.push(`participantes ${a} → ${b}`);
+    c('fecha', { t: 'fecha', v: isoFecha(antes.expense_date) }, { t: 'fecha', v: isoFecha(despues.expense_date) });
+  const a = [...(antes.involved || [])].sort(), b = [...(despues.involved || [])].sort();
+  if (a.join(', ') !== b.join(', ')) c('participantes', { t: 'lista', v: a }, { t: 'lista', v: b });
   return cambios;
 }
+const isoFecha = v => (v instanceof Date ? v.toISOString() : String(v || '')).slice(0, 10);
 
 async function ownsGroup(groupId, userId) {
   const r = await db.query('SELECT id FROM groups WHERE id = $1 AND owner_id = $2', [groupId, userId]);
@@ -262,10 +262,15 @@ router.post('/', requireAuth, async (req, res, next) => {
     const splits = await db.query('SELECT * FROM expense_splits WHERE expense_id = $1', [expense.id]);
     expense.splits = splits.rows;
 
-    await logGroupActivity(req.params.id, req.user.id, es_pago ? 'payment' : 'expense', (quien, grupo) => es_pago
-      ? `${quien} registró un pago: ${pagadoPor ? `${pagadoPor} pagó por ${payer_name}` : `${payer_name} pagó`} ${importe(amount, currency)} a ${involved[0]} en "${grupo}"${ticket ? ' (con comprobante)' : ''}`
-        + (pendiente ? `. ${involved[0]}, confírmalo en «Pagos realizados» antes del ${fechaCorta(expense.pago_confirmar_antes)}` : '')
-      : `${quien} registró "${description}" · ${importe(amount, currency)} (pagó ${payer_name}) en "${grupo}"`);
+    const imp = { t: 'importe', n: Number(amount), moneda: currency };
+    if (es_pago) {
+      await logGroupActivity(req.params.id, req.user.id, 'payment', pagadoPor ? 'pago.registrado_por' : 'pago.registrado', {
+        pagador: payer_name, pagadoPor: pagadoPor || undefined, importe: imp, cobra: involved[0], comprobante: !!ticket,
+        hasta: pendiente ? { t: 'dia_mes', v: expense.pago_confirmar_antes } : undefined,
+      });
+    } else {
+      await logGroupActivity(req.params.id, req.user.id, 'expense', 'gasto.registrado', { desc: description, importe: imp, pagador: payer_name });
+    }
     res.status(201).json(expense);
 
     // Avisos push: a quien tiene que confirmar el pago, o al resto del grupo si es un gasto
@@ -385,11 +390,10 @@ router.put('/:expId', requireAuth, async (req, res, next) => {
 
     const cambios = describirCambios(antes, { description, amount, currency, category, payer_name, expense_date, involved });
     if (cambiaTicket && (req.body.ticket || null) !== (antes.ticket || null)) {
-      cambios.push(!req.body.ticket ? 'comprobante eliminado' : (antes.ticket ? 'comprobante cambiado' : 'comprobante adjuntado'));
+      cambios.push({ campo: !req.body.ticket ? 'comprobante_eliminado' : (antes.ticket ? 'comprobante_cambiado' : 'comprobante_adjuntado') });
     }
     if (cambios.length) {
-      await logGroupActivity(req.params.id, req.user.id, 'expense', (quien, grupo) =>
-        `${quien} editó "${antes.description}" en "${grupo}": ${cambios.join('; ')}`);
+      await logGroupActivity(req.params.id, req.user.id, 'expense', 'gasto.editado', { desc: antes.description, cambios: { t: 'cambios', v: cambios } });
     }
     res.json(expense);
   } catch (err) { next(err); }
@@ -414,9 +418,8 @@ router.put('/:expId/ticket', requireAuth, async (req, res, next) => {
     if (!await puedeGestionarPago(req.params.id, req.user.id, gasto)) return res.status(403).json({ error: NO_PUEDE_PAGO });
 
     await db.query('UPDATE expenses SET ticket = $1 WHERE id = $2', [ticket, gasto.id]);
-    const accion = !ticket ? 'eliminó el comprobante de' : (gasto.ticket ? 'cambió el comprobante de' : 'adjuntó un comprobante a');
-    await logGroupActivity(req.params.id, req.user.id, 'expense', (quien, grupo) =>
-      `${quien} ${accion} "${gasto.description}" en "${grupo}"`);
+    const evento = !ticket ? 'comprobante.eliminado' : (gasto.ticket ? 'comprobante.cambiado' : 'comprobante.adjuntado');
+    await logGroupActivity(req.params.id, req.user.id, 'expense', evento, { desc: gasto.description });
     res.json({ ok: true, has_ticket: !!ticket });
   } catch (err) { next(err); }
 });
@@ -452,9 +455,11 @@ router.post('/:expId/confirmar', requireAuth, async (req, res, next) => {
       await db.query('UPDATE expense_splits SET share = $1 WHERE expense_id = $2', [recibido, gasto.id]);
       await recalcBalances(req.params.id);
     }
-    await logGroupActivity(req.params.id, req.user.id, 'payment', (quien, grupo) => parcial
-      ? `${quien} confirmó que recibió ${importe(nuevoAmount, gasto.currency)} de ${gasto.payer_name} (registró ${importe(gasto.amount, gasto.currency)}) en "${grupo}". ${gasto.payer_name} sigue debiendo ${importe(Number(gasto.amount) - nuevoAmount, gasto.currency)}`
-      : `${quien} confirmó el pago de ${gasto.payer_name} (${importe(gasto.amount, gasto.currency)}) en "${grupo}"`);
+    const enMoneda = n => ({ t: 'importe', n: Number(n), moneda: gasto.currency });
+    await logGroupActivity(req.params.id, req.user.id, 'payment', parcial ? 'pago.confirmado_parcial' : 'pago.confirmado', {
+      pagador: gasto.payer_name, importe: enMoneda(gasto.amount),
+      ...(parcial ? { recibido: enMoneda(nuevoAmount), resto: enMoneda(Number(gasto.amount) - nuevoAmount) } : {}),
+    });
     res.json({ ok: true, importe: recibido, parcial });
 
     // Aviso push a quien pagó (o a quien lo registró, si quien pagó no tiene cuenta)
@@ -487,10 +492,6 @@ router.delete('/:expId', requireAuth, async (req, res, next) => {
     const expRes = await db.query('SELECT * FROM expenses WHERE id = $1 AND group_id = $2', [req.params.expId, req.params.id]);
     const borrado = expRes.rows[0];
     const rechazo = borrado && porConfirmar(borrado);
-    const textoBorrado = borrado && borrado.es_pago
-      ? (quien, grupo) => `${quien} ${rechazo ? 'rechazó' : 'anuló'} el pago de ${borrado.payer_name} (${importe(borrado.amount, borrado.currency)}) en "${grupo}"`
-          + (rechazo ? `. La deuda vuelve a «Cuentas finales»` : '')
-      : (quien, grupo) => `${quien} eliminó "${borrado.description}" · ${importe(borrado.amount, borrado.currency)} en "${grupo}"`;
     if (!borrado) return res.status(404).json({ error: 'Este gasto ya no existe: puede que ya se haya eliminado.' });
     if (!await puedeGestionarPago(req.params.id, req.user.id, borrado)) return res.status(403).json({ error: NO_PUEDE_PAGO });
 
@@ -500,7 +501,12 @@ router.delete('/:expId', requireAuth, async (req, res, next) => {
       : null;
     await db.query('DELETE FROM expenses WHERE id = $1', [req.params.expId]);
     await recalcBalances(req.params.id);
-    await logGroupActivity(req.params.id, req.user.id, borrado.es_pago ? 'payment' : 'expense', textoBorrado);
+    const impBorrado = { t: 'importe', n: Number(borrado.amount), moneda: borrado.currency };
+    if (borrado.es_pago) {
+      await logGroupActivity(req.params.id, req.user.id, 'payment', rechazo ? 'pago.rechazado' : 'pago.anulado', { pagador: borrado.payer_name, importe: impBorrado });
+    } else {
+      await logGroupActivity(req.params.id, req.user.id, 'expense', 'gasto.eliminado', { desc: borrado.description, importe: impBorrado });
+    }
     res.status(204).end();
 
     // Aviso push si quien cobra rechaza un pago pendiente: a quien pagó (o a quien lo registró)
