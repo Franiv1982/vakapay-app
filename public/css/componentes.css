@@ -97,7 +97,10 @@
 @keyframes slideUp{from{transform:translateY(60px);opacity:0}to{transform:translateY(0);opacity:1}}
 .modal-handle{width:40px;height:4px;background:var(--tint-3);border-radius:4px;margin:0 auto 18px}
 .modal-title{font-family:var(--font-display);font-size:1.35rem;letter-spacing:2px;color:var(--gold-text);margin-bottom:16px}
-.modal-close{float:right;background:var(--dark3);border:1px solid var(--border);border-radius:var(--r-sm);color:var(--muted);padding:4px 10px;font-size:var(--fs-base);cursor:pointer;font-family:var(--font);font-weight:700;transition:color .2s}
+.modal-close{float:right;background:var(--dark3);border:1px solid var(--border);border-radius:50%;color:var(--muted);width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:color .2s}
+.modal-close .icono{width:16px;height:16px}
+/* Solo la ✕: la palabra «Cerrar» queda para los lectores de pantalla (y se traduce) */
+.modal-close span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @media (hover:hover){.modal-close:hover{color:var(--text)}}
 /* Involved chips inside modal */
 .modal-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
@@ -169,3 +172,13 @@ input[readonly]{opacity:.65;cursor:not-allowed}
 /* Idioma: opción aún no disponible («Muy pronto») */
 .opciones-tema button:disabled{opacity:.55;cursor:not-allowed}
 .opciones-tema small.idioma-pronto{color:var(--gold-text);font-weight:700}
+
+/* Botón «Limpiar» de la pantalla Actividad (pequeño, junto al título) */
+.btn-limpiar{width:40px;height:40px;flex:0 0 auto;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.btn-limpiar svg{width:18px;height:18px}
+.btn-limpiar span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.opciones-tema button[hidden]{display:none}
+.fila-limpiar{display:flex;justify-content:flex-end;margin:0 0 8px}
+.fila-limpiar[hidden]{display:none}
+.limpiar-grupo{margin:0}
+.limpiar-grupo[hidden]{display:none}

@@ -117,6 +117,7 @@ const EXACTOS = {
     'Reacción no válida': 'Invalid reaction',
     'ultimo no válido': 'Invalid last-read message',
     'Escribe un mensaje': 'Write a message',
+    'Opción de limpieza no válida': 'Invalid clean-up option',
     // Tickets
     'El escaneo de tickets no está configurado en el servidor': 'Receipt scanning isn’t set up on the server',
     'No se recibió ninguna imagen': 'No image received',

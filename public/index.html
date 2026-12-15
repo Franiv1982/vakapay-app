@@ -491,6 +491,10 @@
     </div>
   </div>
 <main>
+  <div class="fila-limpiar">
+    <!-- Limpiar la actividad: solo la propia, no los grupos ni el chat -->
+    <button type="button" class="btn btn-outline btn-limpiar" id="btnLimpiarActividad" onclick="abrirLimpiarActividad()" aria-haspopup="dialog" title="Limpiar actividad" data-i18n-title="app.limpiar_actividad"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> <span data-i18n="app.limpiar_actividad_boton">Limpiar</span></button>
+  </div>
   <div id="activityList"><div class="no-items"><div class="ni"><svg class="u-c-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div data-i18n="app.sin_actividad_reciente">Sin actividad reciente</div></div></div>
 </main>
 </div>
@@ -1004,6 +1008,27 @@
       <button type="button" role="radio" data-idioma-opcion="auto" onclick="elegirIdioma(null)"><span><span data-i18n="idioma.auto">Automático</span><small data-i18n="idioma.auto_desc">El del móvil o del navegador</small></span></button>
       <button type="button" role="radio" data-idioma-opcion="es" onclick="elegirIdioma('es')"><span data-i18n="idioma.es" translate="no">Español</span></button>
       <button type="button" role="radio" data-idioma-opcion="en" onclick="elegirIdioma('en')" lang="en"><span data-i18n="idioma.en" translate="no">English</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- Limpiar actividad (pantalla Actividad) -->
+<div class="modal-overlay" id="modalLimpiarActividad" role="dialog" aria-modal="true" aria-labelledby="limpiarActividadTitulo" onclick="if(event.target===this)cerrarLimpiarActividad()">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <button class="modal-close u-c-text" onclick="cerrarLimpiarActividad()"><svg class="icono" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> <span data-i18n="app.cerrar">Cerrar</span></button>
+    <div class="modal-title" id="limpiarActividadTitulo"><svg class="u-va-middle u-mr-6" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg><span data-i18n="app.limpiar_actividad">Limpiar actividad</span></div>
+    <p class="u-fs-sm u-c-muted u-mb-10 u-lh-1_4" data-i18n="app.limpiar_actividad_nota">Solo se borra de tu actividad. Los grupos, los gastos y el chat no cambian, y los demás siguen viendo la suya.</p>
+    <div class="opciones-tema" role="radiogroup" aria-labelledby="limpiarActividadTitulo">
+      <button type="button" role="radio" data-limpiar="antiguos" onclick="elegirLimpieza('antiguos')"><span><span data-i18n="app.limpiar_antiguos">Lo de más de 30 días</span><small id="limpiarCuantosAntiguos"></small></span></button>
+      <button type="button" role="radio" data-limpiar="grupo" onclick="elegirLimpieza('grupo')"><span><span data-i18n="app.limpiar_de_un_grupo">Solo de un grupo</span><small id="limpiarCuantosGrupo"></small></span></button>
+      <!-- Qué grupo (si se entra desde un grupo, viene elegido) -->
+      <div class="field limpiar-grupo" id="limpiarGrupoCampo" hidden><select id="limpiarGrupo" aria-label="Grupo" data-i18n-aria-label="app.grupo_a_limpiar" onchange="elegirLimpieza('grupo'); contarLimpiezaGrupo()"></select></div>
+      <button type="button" role="radio" data-limpiar="todo" onclick="elegirLimpieza('todo')"><span><span data-i18n="app.limpiar_todo">Toda la actividad</span><small id="limpiarCuantosTodo"></small></span></button>
+    </div>
+    <div class="u-d-flex u-gap-10 u-mt-16">
+      <button type="button" class="btn btn-outline u-f-1" onclick="cerrarLimpiarActividad()" data-i18n="app.cancelar">Cancelar</button>
+      <button type="button" class="btn btn-peligro u-f-1" id="btnConfirmarLimpieza" onclick="confirmarLimpieza()" data-i18n="app.limpiar_actividad_boton">Limpiar</button>
     </div>
   </div>
 </div>

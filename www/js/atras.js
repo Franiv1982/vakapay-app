@@ -17,7 +17,7 @@ function manejarAtras() {
     // los dejaba ocultos para siempre, y al volver a abrirlos no aparecían pero
     // la página quedaba sin scroll.
     const cierres = { payModal: closePayModal, proofModal: closeProofModal, editModal: closeEditModal, friendModal: closeFriendModal,
-      modalMisDatos: cerrarVentanaCuenta, modalCobros: cerrarVentanaCuenta, modalApariencia: cerrarVentanaCuenta, modalIdioma: cerrarVentanaCuenta, avisosModal: cerrarAvisos };
+      modalMisDatos: cerrarVentanaCuenta, modalCobros: cerrarVentanaCuenta, modalApariencia: cerrarVentanaCuenta, modalIdioma: cerrarVentanaCuenta, avisosModal: cerrarAvisos, modalLimpiarActividad: cerrarLimpiarActividad };
     const openModal = [...document.querySelectorAll('.modal-overlay')]
       .find(m => getComputedStyle(m).display !== 'none');
     if (openModal) {

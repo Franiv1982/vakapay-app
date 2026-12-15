@@ -33,13 +33,17 @@ function renderActivity() {
     ? activity.filter(a => a.groupName === groups[currentGroupIdx].name)
     : activity;
 
+  // «Limpiar» solo si hay algo que limpiar
+  const filaLimpiar = document.querySelector('#page-actividad .fila-limpiar');
+  if (filaLimpiar) filaLimpiar.hidden = !activity.length;
+
   if (sub) sub.innerHTML = filterGroup
     ? t('actividad.grupo') + groups[currentGroupIdx].name
     : `<span class="u-c-text">${t('actividad.todas_las_acciones')}</span>`;
 
   if (filtered.length === 0 && cargandoInicial) { el.innerHTML = skFilas(5, false); return; }
   if (filtered.length === 0) {
-    el.innerHTML = `<div class="no-items"><div class="ni"><svg class="u-c-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="u-c-text">${t('actividad.sin_actividad')}` + (filterGroup ? t('actividad.en_este_grupo') : ' reciente') + '</div></div>';
+    el.innerHTML = `<div class="no-items"><div class="ni"><svg class="u-c-text" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="u-c-text">${t('actividad.sin_actividad')}` + (filterGroup ? t('actividad.en_este_grupo') : t('actividad.reciente')) + '</div></div>';
     return;
   }
 
@@ -94,7 +98,83 @@ function toggleActDay(id) {
 function formatRelTime(d){
   const diff=Date.now()-d.getTime();
   if(diff<60000)return t('actividad.ahora_mismo');
-  if(diff<3600000)return`Hace ${Math.floor(diff/60000)} min`;
-  if(diff<86400000)return`Hace ${Math.floor(diff/3600000)} h`;
+  if(diff<3600000)return t('actividad.hace_min', { n: Math.floor(diff/60000) });
+  if(diff<86400000)return t('actividad.hace_h', { n: Math.floor(diff/3600000) });
   return d.toLocaleDateString(idioma.locale());
+}
+
+// ═══ LIMPIAR ACTIVIDAD ═══════════════════════════════════════════════════
+// Borra solo la actividad propia: lo antiguo, lo de un grupo o todo.
+// Las cantidades las da el servidor (la app solo tiene los últimos avisos).
+let _limpieza = null;
+function _grupoFiltrado() {
+  return currentGroupIdx !== null && currentGroupIdx >= 0 && groups[currentGroupIdx] ? groups[currentGroupIdx].name : null;
+}
+const _nAvisos = x => (x === 1 ? t('actividad.un_aviso') : t('actividad.n_avisos', { n: x }));
+// Grupos que se pueden limpiar: los tuyos y los que salen en tu actividad (aunque ya no estés)
+function _gruposParaLimpiar() {
+  const nombres = new Set(groups.map(g => g.name));
+  activity.forEach(a => { if (a.groupName) nombres.add(a.groupName); });
+  return [...nombres].sort((a, b) => a.localeCompare(b));
+}
+async function abrirLimpiarActividad() {
+  const lista = _gruposParaLimpiar();
+  const sel = document.getElementById('limpiarGrupo');
+  sel.innerHTML = '';
+  lista.forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = n; sel.appendChild(o); });
+  const elegido = _grupoFiltrado();
+  if (elegido && lista.includes(elegido)) sel.value = elegido;
+  document.querySelector('[data-limpiar="grupo"]').hidden = !lista.length;
+  ['Antiguos', 'Grupo', 'Todo'].forEach(k => { document.getElementById('limpiarCuantos' + k).textContent = '…'; });
+  // Desde un grupo, lo natural es limpiar ese grupo; desde la vista general, lo antiguo
+  elegirLimpieza(elegido && lista.includes(elegido) ? 'grupo' : 'antiguos');
+  document.getElementById('modalLimpiarActividad').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => document.querySelector('#modalLimpiarActividad .opciones-tema .activa')?.focus({ preventScroll: true }), 50);
+  try {
+    const c = await vakaData.cuantosActividad(sel.value || null);
+    document.getElementById('limpiarCuantosAntiguos').textContent = _nAvisos(c.antiguos);
+    document.getElementById('limpiarCuantosGrupo').textContent = sel.value ? _nAvisos(c.del_grupo) : '';
+    document.getElementById('limpiarCuantosTodo').textContent = _nAvisos(c.total);
+  } catch (_) {
+    ['Antiguos', 'Grupo', 'Todo'].forEach(k => { document.getElementById('limpiarCuantos' + k).textContent = ''; });
+  }
+}
+async function contarLimpiezaGrupo() {
+  const g = document.getElementById('limpiarGrupo').value;
+  const el = document.getElementById('limpiarCuantosGrupo');
+  el.textContent = '…';
+  try { el.textContent = _nAvisos((await vakaData.cuantosActividad(g)).del_grupo); } catch (_) { el.textContent = ''; }
+}
+function elegirLimpieza(op) {
+  _limpieza = op;
+  document.querySelectorAll('[data-limpiar]').forEach(b => {
+    const si = b.dataset.limpiar === op;
+    b.classList.toggle('activa', si);
+    b.setAttribute('aria-checked', si ? 'true' : 'false');
+  });
+  // La lista de grupos solo se ve con «Solo de un grupo»
+  document.getElementById('limpiarGrupoCampo').hidden = op !== 'grupo';
+}
+function cerrarLimpiarActividad() {
+  document.getElementById('modalLimpiarActividad').classList.remove('open');
+  document.body.style.overflow = '';
+  document.getElementById('btnLimpiarActividad')?.focus({ preventScroll: true });
+}
+async function confirmarLimpieza() {
+  const btn = document.getElementById('btnConfirmarLimpieza');
+  const grupo = document.getElementById('limpiarGrupo').value;
+  if (_limpieza === 'grupo' && !grupo) return;
+  const opciones = _limpieza === 'antiguos' ? { dias: 30 } : _limpieza === 'grupo' ? { grupo } : {};
+  const fin = bloquearBoton(btn, t('actividad.limpiando'));
+  if (!fin) return;
+  try {
+    const r = await vakaData.limpiarActividad(opciones);
+    cerrarLimpiarActividad();
+    const n = r && typeof r.borrados === 'number' ? r.borrados : null;
+    toast(n === 0 ? t('actividad.nada_que_limpiar') : n === 1 ? t('actividad.limpiada_1') : n ? t('actividad.limpiada_n', { n }) : t('actividad.limpiada'), n === 0 ? 'i' : 's');
+    await refrescarActividad();
+  } catch (e) {
+    toast(textoError(e, t('actividad.no_se_pudo_limpiar')), 'e');
+  } finally { fin(); }
 }
