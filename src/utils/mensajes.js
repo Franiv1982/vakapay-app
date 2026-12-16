@@ -142,6 +142,7 @@ const PATRONES = {
     [/^Demasiados intentos desde esta conexión\. Vuelve a intentarlo en (\d+) minutos?\.$/,
       m => `Too many attempts from this connection. Try again in ${m} ${plural(m, 'minute')}.`],
     [/^Máximo (\d+) caracteres$/, n => `${n} characters max`],
+    [/^La contraseña puede tener como máximo (\d+) caracteres$/, n => `Your password can be ${n} characters at most`],
     [/^Tu cuenta está desactivada(?:: (.+?))?\. Si crees que es un error, contacta con el soporte de VakaPay\.$/,
       m => `Your account is disabled${m ? `: ${m}` : ''}. If you think this is a mistake, contact VakaPay support.`],
     [/^(.+) no tiene deudas pendientes en este grupo\. Puede que este pago ya se haya registrado\.$/,

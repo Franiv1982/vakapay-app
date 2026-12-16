@@ -12,13 +12,28 @@ const router = express.Router();
 // Emails siempre en minúsculas y sin espacios: "Ana@X.com " y "ana@x.com" son la misma cuenta
 const normEmail = e => String(e || '').trim().toLowerCase();
 const emailValido = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) && e.length <= 254;
-// Las mismas reglas que pide la app al registrarse o cambiar la contraseña:
-// mínimo 8 caracteres, con mayúscula, minúscula, número y símbolo. El servidor
-// las comprueba también, para que nadie se las salte llamando directamente a la API.
-const MIN_PASSWORD = 8;
-const passwordValida = p => typeof p === 'string' && p.length >= MIN_PASSWORD && p.length <= 200
-  && /[a-z]/.test(p) && /[A-Z]/.test(p) && /\d/.test(p) && /[^A-Za-z0-9]/.test(p);
+// Las mismas reglas que pide la app al registrarse o cambiar la contraseña
+// (public/login.html, clavePasa): de 8 a 64 caracteres, con mayúscula, minúscula,
+// número y símbolo. El servidor las comprueba también, para que nadie se las salte
+// llamando directamente a la API.
+//   · Letras de cualquier idioma: «Ñ» cuenta como mayúscula y «é» como minúscula.
+//   · Símbolo: cualquier carácter que no sea letra, número ni espacio (! € ¿ …).
+//     Los espacios se permiten, pero no cuentan como símbolo.
+//   · Máximo 64 caracteres (y 72 bytes): bcrypt solo usa los primeros 72 bytes.
+//   · Se unifica la forma de las tildes (NFC) antes de cifrar y al comprobar: una
+//     «é» se puede escribir de dos maneras según el teclado.
+const MIN_PASSWORD = 8, MAX_PASSWORD = 64;
+const normalizarClave = p => String(p).normalize('NFC');
+const passwordValida = (p) => {
+  if (typeof p !== 'string') return false;
+  const n = normalizarClave(p);
+  const largo = [...n].length;
+  return largo >= MIN_PASSWORD && largo <= MAX_PASSWORD && Buffer.byteLength(n, 'utf8') <= 72
+    && /\p{Ll}/u.test(n) && /\p{Lu}/u.test(n) && /\p{Nd}/u.test(n) && /[^\p{L}\p{N}\s]/u.test(n);
+};
 const ERROR_PASSWORD = `La contraseña debe tener al menos ${MIN_PASSWORD} caracteres, con una mayúscula, una minúscula, un número y un símbolo`;
+const ERROR_PASSWORD_LARGA = `La contraseña puede tener como máximo ${MAX_PASSWORD} caracteres`;
+const errorPassword = p => (typeof p === 'string' && ([...normalizarClave(p)].length > MAX_PASSWORD || Buffer.byteLength(normalizarClave(p), 'utf8') > 72) ? ERROR_PASSWORD_LARGA : ERROR_PASSWORD);
 const { validarTextoPerfil } = require('../utils/perfil');
 const { correoBienvenida, correoCodigo } = require('../utils/correos');
 const { idiomaDe } = require('../utils/eventos');
@@ -37,8 +52,8 @@ router.post('/register', async (req, res, next) => {
       return res.status(400).json({ error: 'Email y contraseña son obligatorios' });
     }
     if (!emailValido(email)) return res.status(400).json({ error: 'El email no es válido' });
-    if (!passwordValida(password)) return res.status(400).json({ error: ERROR_PASSWORD });
-    if (await seg.vecesFiltrada(password)) return res.status(400).json({ error: seg.ERROR_FILTRADA, campo: 'password' });
+    if (!passwordValida(password)) return res.status(400).json({ error: errorPassword(password) });
+    if (await seg.vecesFiltrada(normalizarClave(password))) return res.status(400).json({ error: seg.ERROR_FILTRADA, campo: 'password' });
     // Teléfono obligatorio, con prefijo y válido para su país
     const telefono = normalizarTelefono(req.body.tel);
     if (!telefono.ok) return res.status(400).json({ error: telefono.error, campo: 'tel' });
@@ -49,7 +64,7 @@ router.post('/register', async (req, res, next) => {
       return res.status(409).json({ error: 'Ya existe una cuenta con ese email' });
     }
 
-    const hash = bcrypt.hashSync(password, 10);
+    const hash = bcrypt.hashSync(normalizarClave(password), 10);
 
     const result = await db.query(`
       INSERT INTO users (nombre, apellido, email, password_hash, tel, terminos_aceptados_en)
@@ -107,7 +122,10 @@ router.post('/login', async (req, res, next) => {
     }
 
     // Una cuenta sin contraseña guardada no puede entrar con ninguna
-    const valid = !!user && !!user.password_hash && bcrypt.compareSync(String(password), user.password_hash);
+    // Primero con las tildes unificadas; si no, tal cual (contraseñas guardadas antes de unificarlas)
+    const valid = !!user && !!user.password_hash && String(password).length <= 200
+      && (bcrypt.compareSync(normalizarClave(password), user.password_hash)
+        || (normalizarClave(password) !== String(password) && bcrypt.compareSync(String(password), user.password_hash)));
     if (!valid) {
       // Fallo de esta conexión (también si el email no existe: así no se distingue)
       const r = await db.query(`
@@ -408,14 +426,14 @@ router.post('/reset-password', async (req, res, next) => {
     }
 
     // 1. Verificar nuevamente que el código sea válido y no haya expirado
-    if (!passwordValida(newPassword)) return res.status(400).json({ error: ERROR_PASSWORD });
-    if (await seg.vecesFiltrada(newPassword)) return res.status(400).json({ error: seg.ERROR_FILTRADA });
+    if (!passwordValida(newPassword)) return res.status(400).json({ error: errorPassword(newPassword) });
+    if (await seg.vecesFiltrada(normalizarClave(newPassword))) return res.status(400).json({ error: seg.ERROR_FILTRADA });
     const check = await comprobarCodigo(email, codigo, ipCliente(req));
     if (check.error) return res.status(check.status).json({ error: check.error });
     const user = check.user;
 
     // 2. Cifrar la nueva contraseña con bcrypt
-    const hash = bcrypt.hashSync(newPassword, 10);
+    const hash = bcrypt.hashSync(normalizarClave(newPassword), 10);
 
     // 3. Actualizar la contraseña en la base de datos y limpiar los campos de OTP
     await db.query(
