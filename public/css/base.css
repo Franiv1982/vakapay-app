@@ -61,7 +61,8 @@ main{flex:1;max-width:660px;margin:0 auto;padding:18px 14px 90px 14px;position:r
 
 /* ── SECTION TITLES ── */
 .sec-title{display:flex;align-items:center;gap:8px;margin:24px 0 12px;transition:opacity .3s}
-.sec-title .num{width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--on-gold);font-weight:900;font-size:var(--fs-base);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sec-title .sec-ico{display:flex;align-items:center;justify-content:center;width:22px;height:22px;flex-shrink:0;color:var(--gold-text)}
+.sec-title .sec-ico svg{width:20px;height:20px}
 .sec-title h2{font-size:var(--fs-md);font-weight:800;letter-spacing:.9px;text-transform:uppercase}
 
 /* ── CARD ── */
