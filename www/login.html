@@ -418,7 +418,7 @@
         
         <div class="auth-form u-d-flex u-dir-column u-mt-16">
             <div class="input-group">
-                <input type="password" id="new-pass" placeholder="Nueva contraseña (mín. 8 caracteres)" class="auth-input" autocomplete="new-password" oninput="checkNewPassFields()" data-i18n-placeholder="login.nueva_contrasena_min_8_caracteres">
+                <input type="password" id="new-pass" maxlength="64" placeholder="Nueva contraseña (mín. 8 caracteres)" class="auth-input" autocomplete="new-password" oninput="checkNewPassFields()" data-i18n-placeholder="login.nueva_contrasena_min_8_caracteres">
                 <span class="toggle-password" aria-label="Mostrar u ocultar la contraseña" onclick="togglePass('new-pass', this)" data-i18n-aria-label="login.mostrar_u_ocultar_la_contrasena"><svg class="icono" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
                 <div class="u-mt-8 u-t-left" id="new-pass-rules" style="display:none">
                     <div class="u-fs-sm u-c-danger u-mb-4" id="new-rule-len" data-i18n="login.minimo_8_caracteres">✗ Mínimo 8 caracteres</div>
@@ -485,7 +485,7 @@
                 <span id="err-tel" class="error-message u-top-54"></span>
             </div>
             <div class="input-group">
-                <input type="password" id="reg-pass" placeholder="Contraseña (mín. 8 caracteres)" class="auth-input" autocomplete="new-password" oninput="checkRegistroFields()" data-i18n-placeholder="login.contrasena_min_8_caracteres">
+                <input type="password" id="reg-pass" maxlength="64" placeholder="Contraseña (mín. 8 caracteres)" class="auth-input" autocomplete="new-password" oninput="checkRegistroFields()" data-i18n-placeholder="login.contrasena_min_8_caracteres">
                 <span class="toggle-password" aria-label="Mostrar u ocultar la contraseña" onclick="togglePass('reg-pass', this)" data-i18n-aria-label="login.mostrar_u_ocultar_la_contrasena"><svg class="icono" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
                 <span id="err-pass" class="error-message"></span>
                 <div class="u-mt-8 u-t-left" id="pass-rules" style="display:none">
@@ -509,6 +509,20 @@
 </div>
 
 <script>
+// ── Reglas de la contraseña (las mismas que comprueba el servidor, src/routes/auth.js) ──
+// De 8 a 64 caracteres, con mayúscula, minúscula, número y símbolo. Valen letras de
+// cualquier idioma (Ñ, é…); símbolo es todo lo que no sea letra, número ni espacio.
+function reglasClave(v) {
+  const n = String(v || '').normalize('NFC');
+  const largo = [...n].length;
+  return {
+    largo: largo >= 8 && largo <= 64 && new TextEncoder().encode(n).length <= 72,
+    mayuscula: /\p{Lu}/u.test(n), minuscula: /\p{Ll}/u.test(n),
+    numero: /\p{Nd}/u.test(n), simbolo: /[^\p{L}\p{N}\s]/u.test(n),
+  };
+}
+function clavePasa(v) { const r = reglasClave(v); return r.largo && r.mayuscula && r.minuscula && r.numero && r.simbolo; }
+
         // --- 1. UTILIDADES DE NAVEGACIÓN Y VISTA ---
 function switchPage(id) {
     clearErrors();
@@ -680,7 +694,7 @@ function checkNewPassFields() {
     const btn = document.getElementById('btnGuardarPassword');
     if (!btn) return;
 
-    const passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
+    const passRegex = { test: clavePasa };
     const esValida = passRegex.test(pass) && (pass === confirm);
 
     btn.disabled = !esValida;
@@ -776,7 +790,7 @@ async function handleRegistro() {
         hasError = true;
     }
     
-    const passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
+    const passRegex = { test: clavePasa };
     if (!passRegex.test(pass)) {
         showError('reg-pass', 'err-pass', t('login_js.minimo_8_caracteres_mayuscula_minusc'));
         hasError = true;
@@ -880,13 +894,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 el.style.color = ok ? 'var(--success)' : 'var(--danger)';
                 el.textContent = (ok ? '✓ ' : '✗ ') + el.textContent.slice(2);
             };
-            check('rule-len',   v.length >= 8);
-            check('rule-upper', /[A-Z]/.test(v));
-            check('rule-lower', /[a-z]/.test(v));
-            check('rule-num',   /\d/.test(v));
-            check('rule-sym',   /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(v));
+            const r = reglasClave(v);
+            check('rule-len',   r.largo);
+            check('rule-upper', r.mayuscula);
+            check('rule-lower', r.minuscula);
+            check('rule-num',   r.numero);
+            check('rule-sym',   r.simbolo);
 
-            const passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
+            const passRegex = { test: clavePasa };
             if (passRegex.test(v)) {
                 this.classList.remove('input-error');
                 const err = document.getElementById('err-pass');
@@ -934,11 +949,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     el.textContent = (ok ? '✓ ' : '✗ ') + el.textContent.slice(2);
                 }
             };
-            check('new-rule-len',   v.length >= 8);
-            check('new-rule-upper', /[A-Z]/.test(v));
-            check('new-rule-lower', /[a-z]/.test(v));
-            check('new-rule-num',   /\d/.test(v));
-            check('new-rule-sym',   /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(v));
+            const r = reglasClave(v);
+            check('new-rule-len',   r.largo);
+            check('new-rule-upper', r.mayuscula);
+            check('new-rule-lower', r.minuscula);
+            check('new-rule-num',   r.numero);
+            check('new-rule-sym',   r.simbolo);
         });
     }
 
@@ -1139,8 +1155,9 @@ function checkLoginFields() {
     const btn = document.getElementById('btnEntrar');
     if (!btn) return;
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
-    const ok = emailRegex.test(email) && passRegex.test(pass);
+    // Para entrar solo se pide la longitud mínima (siempre fue 8): el resto de reglas
+    // son para crearla, y las contraseñas antiguas pueden no cumplir las de ahora
+    const ok = emailRegex.test(email) && pass.length >= 8;
     btn.disabled = !ok;   // el aspecto apagado lo pone .btn-primary:disabled
 }
 function checkRegistroFields() {

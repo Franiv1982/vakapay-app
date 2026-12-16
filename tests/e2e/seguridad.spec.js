@@ -1,5 +1,5 @@
 // Seguridad de las sesiones, límite por IP y contraseñas filtradas
-const { test, expect, crearUsuario, entrar, CLAVE } = require('./ayudas');
+const { test, expect, crearUsuario, entrar, CLAVE, WEB } = require('./ayudas');
 
 const API = () => process.env.VP_API_PRUEBAS + '/api/v1';
 const aleatorio = () => Math.random().toString(36).slice(2, 8);
@@ -113,4 +113,34 @@ test('#148 APK: sigue con el token de siempre (no usa cookies)', async ({ reques
   const web = await request.fetch(`${API()}/auth/login`, { method: 'POST', data: { email, password: CLAVE }, headers: { 'X-Sesion': 'cookie' } });
   expect((await web.json()).token).toBe('cookie');
   expect(web.headers()['set-cookie']).toContain('vp_sesion=');
+});
+
+const movil = () => '+34 6' + String(Math.floor(Math.random() * 1e8)).padStart(8, '0');
+
+test('reglas de la contraseña: letras de cualquier idioma, cualquier símbolo, máximo 64 y tildes unificadas', async ({ page, request }) => {
+  const registrar = async (password) => (await request.fetch(`${API()}/auth/register`, { method: 'POST',
+    data: { nombre: 'Clave', apellido: '', email: `clave.${aleatorio()}@prueba.test`, password, tel: movil(), terminos: true } }));
+  // Valen: € como símbolo, Ñ como mayúscula, una frase con espacios
+  expect((await registrar('Clave€2024')).status()).toBe(201);
+  expect((await registrar('ÑANDÚ grande 7!')).status()).toBe(201);
+  // No valen: espacio como único «símbolo», ñ como «símbolo», más de 64
+  expect((await registrar('Hola Mundo1')).status()).toBe(400);
+  expect((await registrar('Contraseña1')).status()).toBe(400);
+  const larga = await registrar('Aa1!' + 'x'.repeat(61));
+  expect(larga.status()).toBe(400);
+  expect((await larga.json()).error).toBe('La contraseña puede tener como máximo 64 caracteres');
+
+  // La misma «é» escrita de dos formas (compuesta y descompuesta) entra igual
+  const email = `tilde.${aleatorio()}@prueba.test`;
+  const compuesta = 'Café!2024'.normalize('NFC'), descompuesta = 'Café!2024'.normalize('NFD');
+  expect(compuesta).not.toBe(descompuesta);
+  expect((await request.fetch(`${API()}/auth/register`, { method: 'POST', data: { nombre: 'Tilde', apellido: '', email, password: compuesta, tel: movil(), terminos: true } })).status()).toBe(201);
+  expect((await request.fetch(`${API()}/auth/login`, { method: 'POST', data: { email, password: descompuesta } })).status()).toBe(200);
+
+  // En la pantalla de registro, «€» marca el símbolo en verde
+  await page.goto(`${WEB}/login.html`);
+  await page.getByRole('button', { name: 'Regístrate' }).click();
+  await page.fill('#reg-pass', 'Clave€2024');
+  await expect(page.locator('#rule-sym')).toHaveText(/^✓/);
+  await expect(page.locator('#reg-pass')).toHaveAttribute('maxlength', '64');
 });
